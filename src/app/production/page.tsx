@@ -42,6 +42,18 @@ interface LotRow {
   rejection_qty?: number;
   shortage_qty?: number;
   received_date?: string;
+  brand?: string;
+  style_description?: string;
+  fabric_no?: string;
+  fabric_batch?: string;
+  fabric_shrinkage?: string;
+  balance_fabric_qty?: string;
+  width?: string;
+  roll_no?: string;
+  size_ratio?: Record<string, number>;
+  avg?: string;
+  line_incharge?: string;
+  hod?: string;
 }
 
 interface FabricBatch {
@@ -399,11 +411,13 @@ export default function ProductionPage() {
   const [activeFilter, setActiveFilter] = useState<'ALL' | 'SPLIT' | 'VERIFIED' | 'STITCHING' | 'HN' | 'CH-2' | 'NF'>('ALL');
   const [groupBy, setGroupBy] = useState<'none' | 'master' | 'worker' | 'factory' | 'status'>('none');
 
-  // Scanner
-  const [registerImage, setRegisterImage] = useState<string>('/lot-register-sample-upright.jpg');
+  // Scanner (Cutting Format)
+  const [registerImage, setRegisterImage] = useState<string>('');
   const [zoomLevel, setZoomLevel] = useState<number>(1);
   const [rotation, setRotation] = useState<number>(0);
   const [extractedRows, setExtractedRows] = useState<LotRow[]>([]);
+  const [ocrMeta, setOcrMeta] = useState<any | null>(null);
+  const [ocrError, setOcrError] = useState<string | null>(null);
   const [isScanning, setIsScanning] = useState(false);
   const [ocrSuccess, setOcrSuccess] = useState(false);
   const [commitSuccess, setCommitSuccess] = useState(false);
@@ -826,8 +840,13 @@ export default function ProductionPage() {
 
   // OCR
   const runOCR = async (imageSrc: string) => {
+    if (!imageSrc) {
+      setOcrError('Please upload a Cutting Format sheet photo first.');
+      return;
+    }
     setIsScanning(true);
     setOcrSuccess(false);
+    setOcrError(null);
     setCommitSuccess(false);
     try {
       const res = await fetch('/api/production/ocr', {
@@ -836,17 +855,19 @@ export default function ProductionPage() {
         body: JSON.stringify({ image: imageSrc })
       });
       const data = await res.json();
-      if (data.success) { setExtractedRows(data.data); setOcrSuccess(true); }
-    } catch (err) {
-      console.error('OCR error:', err);
+      if (data.success) {
+        setExtractedRows(data.data || []);
+        setOcrMeta(data.sheet_meta || null);
+        setOcrSuccess(true);
+      } else {
+        setOcrError(data.error || 'AI scan failed.');
+      }
+    } catch (err: any) {
+      setOcrError(err?.message || 'Network error while scanning sheet.');
     } finally {
       setIsScanning(false);
     }
   };
-
-  useEffect(() => {
-    if (extractedRows.length === 0) runOCR('/lot-register-sample-upright.jpg');
-  }, []);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -1428,14 +1449,15 @@ export default function ProductionPage() {
                     <table className="w-full text-xs">
                       <thead>
                         <tr style={{ background: '#f9fafb' }}>
-                          {['Lot #', 'Date', 'Code', 'Master', 'Factory', 'Tailor', 'Size', 'Pcs', 'Wt(kg)', 'Rate', 'Wage', 'Status'].map(h => (
+                          {['S.No / Lot #', 'Date', 'Brand & Style', 'Colour', 'Size Ratio', 'Fabric / Roll', 'Cut Qty', 'Master / Tailor', 'Rate', 'Wage', 'Status'].map(h => (
                             <th key={h} className="px-3 py-3 text-left font-semibold uppercase tracking-wider text-slate-500" style={{ fontSize: 10 }}>{h}</th>
                           ))}
                         </tr>
                       </thead>
                       <tbody>
                         {groupLots.map((lot, i) => {
-                          const st = STATUS_CONFIG[lot.status || 'verified'];
+                          const st = STATUS_CONFIG[lot.status || 'cutting'];
+                          const ratioEntries = lot.size_ratio ? Object.entries(lot.size_ratio) : [];
                           return (
                             <tr key={i} className="border-t hover:bg-indigo-50/30 transition" style={{ borderColor: '#f3f4f6' }}>
                               <td className="px-3 py-2.5">
@@ -1445,18 +1467,38 @@ export default function ProductionPage() {
                                 </div>
                               </td>
                               <td className="px-3 py-2.5 text-slate-500 whitespace-nowrap">{lot.date}</td>
-                              <td className="px-3 py-2.5 font-mono font-bold" style={{ color: '#6366f1' }}>{lot.code}</td>
-                              <td className="px-3 py-2.5 font-medium text-slate-700">{lot.master}</td>
                               <td className="px-3 py-2.5">
-                                <span className="px-2 py-0.5 rounded-lg font-bold text-[10px]" style={{ background: '#f1f5f9', color: '#475569' }}>{lot.factory}</span>
+                                {lot.brand && <div className="text-[10px] font-bold uppercase text-slate-400">{lot.brand}</div>}
+                                <div className="font-mono font-bold" style={{ color: '#6366f1' }}>{lot.code}</div>
+                                {lot.style_description && <div className="text-[10px] text-slate-500">{lot.style_description}</div>}
                               </td>
+                              <td className="px-3 py-2.5 font-bold text-slate-800">{lot.colour || '—'}</td>
+                              <td className="px-3 py-2.5">
+                                {ratioEntries.length > 0 ? (
+                                  <div className="flex flex-wrap gap-1">
+                                    {ratioEntries.map(([sz, q]) => (
+                                      <span key={sz} className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-mono text-[10px] font-bold">
+                                        {sz}:{q}
+                                      </span>
+                                    ))}
+                                  </div>
+                                ) : (
+                                  <span className="text-slate-600">{lot.size}</span>
+                                )}
+                              </td>
+                              <td className="px-3 py-2.5 text-slate-600">
+                                <div>{lot.fabric_no || '—'}</div>
+                                {(lot.fabric_batch || lot.roll_no) && (
+                                  <div className="text-[10px] text-slate-400">
+                                    {[lot.fabric_batch, lot.roll_no ? `Roll ${lot.roll_no}` : ''].filter(Boolean).join(' · ')}
+                                  </div>
+                                )}
+                              </td>
+                              <td className="px-3 py-2.5 font-black text-slate-900">{lot.pieces} pcs</td>
                               <td className="px-3 py-2.5">
                                 <div className="font-medium text-slate-800">{lot.worker_name}</div>
-                                {lot.worker_hindi && <div className="text-[10px] text-slate-400">{lot.worker_hindi}</div>}
+                                <div className="text-[10px] text-slate-400">{lot.master}</div>
                               </td>
-                              <td className="px-3 py-2.5 text-slate-600">{lot.size}</td>
-                              <td className="px-3 py-2.5 font-bold text-slate-900">{lot.pieces}</td>
-                              <td className="px-3 py-2.5 text-slate-600">{lot.weight}</td>
                               <td className="px-3 py-2.5 text-slate-600">₹{lot.stitching_rate}</td>
                               <td className="px-3 py-2.5 font-bold" style={{ color: '#10b981' }}>₹{lot.wage_earned}</td>
                               <td className="px-3 py-2.5">
@@ -1534,15 +1576,15 @@ export default function ProductionPage() {
           ══════════════════════════════════════════════════════════════════ */}
           {!loading && activeView === 'scanner' && (
             <div className="px-3 sm:px-6 pb-8 pt-4">
-              <div className="grid grid-cols-5 gap-5 h-[calc(100vh-220px)]">
+              <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 lg:h-[calc(100vh-220px)]">
                 {/* Left: Image Panel */}
-                <div className="col-span-2 rounded-2xl overflow-hidden border flex flex-col" style={{ background: '#0a0e1a', borderColor: '#1e293b' }}>
+                <div className="lg:col-span-2 rounded-2xl overflow-hidden border flex flex-col min-h-[320px]" style={{ background: '#0a0e1a', borderColor: '#1e293b' }}>
                   <div className="px-4 py-3 border-b flex items-center justify-between" style={{ borderColor: '#1e293b' }}>
                     <div className="flex items-center gap-2">
                       <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
                         <Camera className="w-3.5 h-3.5 text-white" />
                       </div>
-                      <span className="text-xs font-bold text-white">Lot Register Image</span>
+                      <span className="text-xs font-bold text-white">Cutting Format Sheet</span>
                     </div>
                     <input type="file" ref={fileInputRef} onChange={handleFileUpload} accept="image/*" className="hidden" />
                     <button
@@ -1550,17 +1592,29 @@ export default function ProductionPage() {
                       className="text-xs px-3 py-1.5 rounded-lg font-semibold"
                       style={{ background: 'rgba(99,102,241,0.2)', color: '#a5b4fc', border: '1px solid rgba(99,102,241,0.3)' }}
                     >
-                      <Upload className="w-3 h-3 inline mr-1" />Upload
+                      <Upload className="w-3 h-3 inline mr-1" />Upload Sheet
                     </button>
                   </div>
-                  <div className="flex-1 overflow-hidden relative">
-                    {registerImage && (
+                  <div className="flex-1 overflow-hidden relative flex items-center justify-center p-4">
+                    {registerImage ? (
                       <img
                         src={registerImage}
-                        alt="Register"
+                        alt="Cutting Format Sheet"
                         className="w-full h-full object-contain transition-transform"
                         style={{ transform: `scale(${zoomLevel}) rotate(${rotation}deg)` }}
                       />
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="w-full h-full min-h-[220px] rounded-2xl border-2 border-dashed border-slate-700 hover:border-indigo-500 flex flex-col items-center justify-center text-center p-6 transition"
+                      >
+                        <Upload className="w-8 h-8 text-indigo-400 mb-2" />
+                        <div className="text-xs font-bold text-white">Upload Cutting Format Photo</div>
+                        <div className="text-[11px] text-slate-400 mt-1">
+                          Reads S. No., Brand, Style Name, Fabric No., Colour &amp; Size Ratio (18–48)
+                        </div>
+                      </button>
                     )}
                     {isScanning && (
                       <div className="absolute inset-0 flex items-center justify-center" style={{ background: 'rgba(10,14,26,0.85)' }}>
@@ -1569,7 +1623,7 @@ export default function ProductionPage() {
                             <Sparkles className="w-6 h-6 text-white" />
                           </div>
                           <div className="text-sm font-bold text-white">Gemini AI Scanning…</div>
-                          <div className="text-xs text-indigo-300 mt-1">Extracting lot data</div>
+                          <div className="text-xs text-indigo-300 mt-1">Extracting Cutting Format rows &amp; size ratios</div>
                         </div>
                       </div>
                     )}
@@ -1583,23 +1637,31 @@ export default function ProductionPage() {
                 </div>
 
                 {/* Right: OCR Results */}
-                <div className="col-span-3 flex flex-col gap-4">
+                <div className="lg:col-span-3 flex flex-col gap-4">
                   {/* Controls */}
-                  <div className="rounded-2xl p-4 border flex items-center gap-3" style={{ background: '#fff', borderColor: '#e5e7eb' }}>
+                  <div className="rounded-2xl p-4 border flex flex-wrap items-center gap-3" style={{ background: '#fff', borderColor: '#e5e7eb' }}>
                     <button
                       onClick={() => runOCR(registerImage)}
-                      disabled={isScanning}
+                      disabled={isScanning || !registerImage}
                       className="flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm text-white transition disabled:opacity-50"
                       style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}
                     >
                       <Sparkles className="w-4 h-4" />
                       {isScanning ? 'Scanning…' : 'Run AI Scan'}
                     </button>
+                    {ocrError && (
+                      <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700">
+                        <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                        <span>{ocrError}</span>
+                      </div>
+                    )}
                     {ocrSuccess && extractedRows.length > 0 && (
                       <>
                         <div className="flex items-center gap-2 px-3 py-2 rounded-xl" style={{ background: '#f0fdf4', border: '1px solid #bbf7d0' }}>
                           <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                          <span className="text-xs font-semibold text-emerald-700">{extractedRows.length} rows extracted</span>
+                          <span className="text-xs font-semibold text-emerald-700">
+                            {extractedRows.length} colour rows · {extractedRows.reduce((s, r) => s + (Number(r.pieces) || 0), 0)} pcs
+                          </span>
                         </div>
                         <button
                           onClick={handleCommitLots}
@@ -1607,48 +1669,95 @@ export default function ProductionPage() {
                           style={{ background: '#10b981' }}
                         >
                           <Check className="w-4 h-4" />
-                          {commitSuccess ? 'Saved!' : 'Commit to ERP'}
+                          {commitSuccess ? 'Saved!' : 'Commit to Production Lots'}
                         </button>
                       </>
                     )}
                   </div>
 
+                  {/* Cutting Format Header Metadata */}
+                  {ocrMeta && (
+                    <div className="rounded-2xl border p-4 bg-white grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs" style={{ borderColor: '#e5e7eb' }}>
+                      <div><span className="text-slate-400 block text-[10px] uppercase">S. No. / Challan</span><b className="font-mono text-slate-900">#{ocrMeta.challan_no}</b></div>
+                      <div><span className="text-slate-400 block text-[10px] uppercase">Date</span><b className="text-slate-900">{ocrMeta.date}</b></div>
+                      <div><span className="text-slate-400 block text-[10px] uppercase">Brand</span><b className="text-slate-900">{ocrMeta.brand || '—'}</b></div>
+                      <div><span className="text-slate-400 block text-[10px] uppercase">Style Name</span><b className="font-mono text-indigo-600">{ocrMeta.style_name || '—'}</b></div>
+                      <div><span className="text-slate-400 block text-[10px] uppercase">Fabric No.</span><b className="text-slate-900">{ocrMeta.fabric_no || '—'}</b></div>
+                      <div><span className="text-slate-400 block text-[10px] uppercase">Fabric Batch</span><b className="text-slate-900">{ocrMeta.fabric_batch || '—'}</b></div>
+                      <div><span className="text-slate-400 block text-[10px] uppercase">Cutting Master / Line</span><b className="text-slate-900">{ocrMeta.cutting_master || ocrMeta.line_incharge || '—'}</b></div>
+                      <div><span className="text-slate-400 block text-[10px] uppercase">Total Cut Pcs</span><b className="text-emerald-600 font-black">{ocrMeta.grand_total} pcs</b></div>
+                    </div>
+                  )}
+
                   {/* Extracted Table */}
                   <div className="flex-1 rounded-2xl border overflow-hidden" style={{ background: '#fff', borderColor: '#e5e7eb' }}>
                     <div className="px-5 py-3 border-b" style={{ borderColor: '#f3f4f6', background: '#f9fafb' }}>
-                      <span className="text-xs font-bold text-slate-700">AI-Extracted Lot Data</span>
+                      <span className="text-xs font-bold text-slate-700">AI-Extracted Cutting Format Rows</span>
                     </div>
-                    <div className="overflow-auto max-h-[calc(100vh-380px)]">
+                    <div className="overflow-auto max-h-[calc(100vh-420px)]">
                       <table className="w-full text-xs">
                         <thead>
                           <tr style={{ background: '#f9fafb' }}>
-                            {['Lot#', 'Tailor', 'Code', 'Pcs', 'Wt', 'Rate', 'Wage', 'Split'].map(h => (
+                            {['S.No', 'Colour / Fabric', 'Width', 'Roll No', 'Size Ratio', 'Total Cut Qty', 'Avg', 'Rate (₹)', 'Worker'].map(h => (
                               <th key={h} className="px-3 py-2.5 text-left font-semibold uppercase tracking-wider text-slate-500" style={{ fontSize: 10 }}>{h}</th>
                             ))}
                           </tr>
                         </thead>
                         <tbody>
                           {extractedRows.length === 0 && !isScanning && (
-                            <tr><td colSpan={8} className="text-center py-12 text-slate-400 text-xs">Run AI scan to extract lot data</td></tr>
+                            <tr><td colSpan={9} className="text-center py-12 text-slate-400 text-xs">Upload a Cutting Format sheet photo to extract rows &amp; size ratios</td></tr>
                           )}
-                          {extractedRows.map((row, i) => (
-                            <tr key={i} className="border-t hover:bg-indigo-50/30 transition" style={{ borderColor: '#f3f4f6' }}>
-                              <td className="px-3 py-2">
-                                <span className="font-mono font-black text-[11px] px-2 py-0.5 rounded-lg" style={{ background: '#1e293b', color: '#fff' }}>#{row.lot_no}</span>
-                              </td>
-                              <td className="px-3 py-2 font-medium text-slate-800">{row.worker_name}</td>
-                              <td className="px-3 py-2 font-mono" style={{ color: '#6366f1' }}>{row.code}</td>
-                              <td className="px-3 py-2 font-bold">{row.pieces}</td>
-                              <td className="px-3 py-2 text-slate-600">{row.weight}</td>
-                              <td className="px-3 py-2 text-slate-600">₹{row.stitching_rate}</td>
-                              <td className="px-3 py-2 font-bold" style={{ color: '#10b981' }}>₹{row.wage_earned}</td>
-                              <td className="px-3 py-2">
-                                {row.split_part && (
-                                  <span className="text-[9px] px-1.5 py-0.5 rounded font-bold" style={{ background: '#f5f3ff', color: '#7c3aed' }}>{row.split_part}</span>
-                                )}
-                              </td>
-                            </tr>
-                          ))}
+                          {extractedRows.map((row, i) => {
+                            const ratioEntries = row.size_ratio ? Object.entries(row.size_ratio) : [];
+                            return (
+                              <tr key={i} className="border-t hover:bg-indigo-50/30 transition" style={{ borderColor: '#f3f4f6' }}>
+                                <td className="px-3 py-2">
+                                  <span className="font-mono font-black text-[11px] px-2 py-0.5 rounded-lg" style={{ background: '#1e293b', color: '#fff' }}>#{row.lot_no}</span>
+                                </td>
+                                <td className="px-3 py-2 font-bold text-slate-900">{row.colour}</td>
+                                <td className="px-3 py-2 text-slate-500">{row.width || '—'}</td>
+                                <td className="px-3 py-2 text-slate-500">{row.roll_no || '—'}</td>
+                                <td className="px-3 py-2">
+                                  {ratioEntries.length > 0 ? (
+                                    <div className="flex flex-wrap gap-1">
+                                      {ratioEntries.map(([sz, q]) => (
+                                        <span key={sz} className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-mono text-[10px] font-bold">
+                                          {sz}:{q}
+                                        </span>
+                                      ))}
+                                    </div>
+                                  ) : (
+                                    <span>{row.size}</span>
+                                  )}
+                                </td>
+                                <td className="px-3 py-2 font-black text-emerald-700">{row.pieces}</td>
+                                <td className="px-3 py-2 text-slate-500">{row.avg || '—'}</td>
+                                <td className="px-3 py-2">
+                                  <input
+                                    type="number"
+                                    value={row.stitching_rate}
+                                    onChange={(e) => {
+                                      const val = Number(e.target.value) || 0;
+                                      setExtractedRows(prev => prev.map((r, idx) => idx === i ? { ...r, stitching_rate: val, wage_earned: val * (Number(r.pieces) || 0) } : r));
+                                    }}
+                                    className="w-16 px-2 py-1 rounded-lg border text-xs font-bold"
+                                    style={{ borderColor: '#e5e7eb' }}
+                                  />
+                                </td>
+                                <td className="px-3 py-2">
+                                  <input
+                                    value={row.worker_name}
+                                    onChange={(e) => {
+                                      const val = e.target.value;
+                                      setExtractedRows(prev => prev.map((r, idx) => idx === i ? { ...r, worker_name: val } : r));
+                                    }}
+                                    className="w-24 px-2 py-1 rounded-lg border text-xs font-medium"
+                                    style={{ borderColor: '#e5e7eb' }}
+                                  />
+                                </td>
+                              </tr>
+                            );
+                          })}
                         </tbody>
                       </table>
                     </div>

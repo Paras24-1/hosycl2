@@ -1,26 +1,40 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
+import { readStore } from '@/lib/storage';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
 
-function extractJsonArray(text: string): any[] {
-  if (!text) return [];
+function extractJsonObject(text: string): any {
+  if (!text) return null;
   try {
     const clean = text.replace(/```json|```/g, '').trim();
-    return JSON.parse(clean);
-  } catch (e1) {
-    const start = text.indexOf('[');
-    const end = text.lastIndexOf(']');
+    const parsed = JSON.parse(clean);
+    return Array.isArray(parsed) ? { rows: parsed } : parsed;
+  } catch {
+    const start = text.indexOf('{');
+    const end = text.lastIndexOf('}');
     if (start !== -1 && end !== -1 && end > start) {
       try {
         return JSON.parse(text.substring(start, end + 1));
-      } catch (e2) {
-        console.error('Failed to parse JSON substring:', e2);
+      } catch {
+        return null;
       }
     }
-    return [];
+    return null;
   }
+}
+
+function normalizeDate(raw: string): string {
+  const s = (raw || '').trim();
+  if (!s) return new Date().toISOString().slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+  if (m) {
+    const dd = m[1].padStart(2, '0');
+    const mm = m[2].padStart(2, '0');
+    const yy = m[3].length === 2 ? `20${m[3]}` : m[3];
+    return `${yy}-${mm}-${dd}`;
+  }
+  return s;
 }
 
 export async function POST(req: Request) {
@@ -28,229 +42,184 @@ export async function POST(req: Request) {
     const body = await req.json();
     const rawImage = body.image;
 
+    if (!GEMINI_API_KEY) {
+      return NextResponse.json(
+        { success: false, error: 'GEMINI_API_KEY is not configured in Vercel Environment Variables.' },
+        { status: 500 }
+      );
+    }
+
     if (!rawImage) {
       return NextResponse.json({ success: false, error: 'No image provided' }, { status: 400 });
     }
 
-    // Load available workers, rates and odoo products
-    const ratesPath = path.join(process.cwd(), 'src/data/production/rates.json');
-    const workersPath = path.join(process.cwd(), 'src/data/production/workers.json');
-    const odooPath = path.join(process.cwd(), 'src/data/production/odoo_products_cleaned.json');
-    
-    const rates = fs.existsSync(ratesPath) ? JSON.parse(fs.readFileSync(ratesPath, 'utf-8')) : [];
-    const workers = fs.existsSync(workersPath) ? JSON.parse(fs.readFileSync(workersPath, 'utf-8')) : [];
-    const odooProducts = fs.existsSync(odooPath) ? JSON.parse(fs.readFileSync(odooPath, 'utf-8')) : [];
+    const base64Data = rawImage.includes(',') ? rawImage.split(',')[1] : rawImage;
+    const mimeMatch = rawImage.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,/);
+    const mimeType = mimeMatch ? mimeMatch[1] : 'image/jpeg';
 
-    // Helper to match Odoo Product
-    const matchOdooProduct = (rawCode: string, size?: string) => {
-      if (!rawCode) return odooProducts[0] || { name: 'GV-30/34-AOBF', stitching_rate: 14.0 };
-      const clean = rawCode.toUpperCase().replace(/[^A-Z0-9]/g, '');
-      const sz = (size || '').toUpperCase().trim();
+    const prompt = `You are an expert garment factory Cutting Format OCR reader.
+Examine this Cutting Format sheet carefully and extract all header details and every filled colour/fabric row.
+Note:
+- Top-left box has: "S. No." (challan/lot number, e.g. 1096), "Brand" (e.g. Weekdays), "Style Name" (e.g. W.D.M. P#006), "Style Description" (e.g. Bottom Rib), "Fabric No." (e.g. 4way), "Fabric Shrinkage", "Balance Fabric Qty."
+- Handwritten notes above or in the header may mention "Fabric Batch #..." and "Date: DD/MM/YY" (e.g. 21/11/26).
+- Table columns: "S. No", "Style / Fabric No" (Colour name e.g. Black, M. Gray, L. Gray, N. Blue, D. Gray, Olive), "Width", "Roll No", "Size Ratio" columns (18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48), "Total Cut Qty.", "Avg.".
+- Bottom signatures: "Signature Cutting Master", "Signature Line Incharge", "Signature of HOD", and "Total" (e.g. 366 pcs).
+- Only include non-empty size columns in each row's "sizes" object (ignore blank/dash/x cells).
 
-      // 1. Direct or substring match
-      for (const p of odooProducts) {
-        const pClean = p.name.toUpperCase().replace(/[^A-Z0-9]/g, '');
-        if (pClean.includes(clean) || clean.includes(pClean)) {
-          return p;
-        }
-      }
+Return ONLY a single JSON object (no markdown) with this exact structure:
+{
+  "challan_no": "1096",
+  "date": "2026-11-21",
+  "brand": "Weekdays",
+  "style_name": "W.D.M. P#006",
+  "style_description": "Bottom Rib",
+  "fabric_no": "4way",
+  "fabric_batch": "#006 + #007",
+  "fabric_shrinkage": "",
+  "balance_fabric_qty": "",
+  "cutting_master": "",
+  "line_incharge": "",
+  "hod": "",
+  "rows": [
+    {
+      "colour": "Black",
+      "width": "",
+      "roll_no": "",
+      "sizes": { "38": 22, "40": 22, "44": 22 },
+      "total_cut_qty": 66,
+      "avg": ""
+    }
+  ],
+  "grand_total": 366
+}`;
 
-      // 2. Specific factory shorthand mappings
-      if (clean.includes('VELVET') || clean.includes('COAT') || clean.includes('COT')) {
-        const found = odooProducts.find((p: any) => p.name.includes('COAT') && (sz ? p.name.includes(sz) : true));
-        if (found) return found;
-      }
-      if (clean.includes('DARK') || clean.includes('WP')) {
-        const found = odooProducts.find((p: any) => p.name.includes('DARK FOMA') && (sz ? p.name.includes(sz) : true));
-        if (found) return found;
-      }
-      if (clean.includes('AOBF')) {
-        const found = odooProducts.find((p: any) => p.name.includes('AOBF') && (sz ? p.name.includes(sz) : true));
-        if (found) return found;
-      }
-      if (clean.includes('BHALU')) {
-        const found = odooProducts.find((p: any) => p.name.includes('BHALU'));
-        if (found) return found;
-      }
-
-      return odooProducts[0] || { name: rawCode, stitching_rate: 14.0 };
+    const payload = {
+      contents: [
+        {
+          parts: [
+            { text: prompt },
+            { inline_data: { mime_type: mimeType, data: base64Data } },
+          ],
+        },
+      ],
+      generationConfig: {
+        response_mime_type: 'application/json',
+      },
     };
 
-    // Helper to map worker
-    const matchWorker = (rawName: string) => {
-      const clean = (rawName || '').trim();
-      const uClean = clean.toUpperCase();
-
-      for (const w of workers) {
-        if (uClean === w.name.toUpperCase() || uClean.includes(w.name.toUpperCase()) || w.name.toUpperCase().includes(uClean)) {
-          return { id: w.id, name: w.name, hindi_name: w.hindi_name };
-        }
-        if (w.hindi_name && (clean.includes(w.hindi_name) || w.hindi_name.includes(clean))) {
-          return { id: w.id, name: w.name, hindi_name: w.hindi_name };
-        }
-      }
-
-      const capitalized = clean.charAt(0).toUpperCase() + clean.slice(1);
-      return {
-        id: `w_${clean.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
-        name: capitalized.toUpperCase(),
-        hindi_name: capitalized
-      };
-    };
-
-    // Prepare Base64 Image
-    let base64Data = '';
-    let mimeType = 'image/jpeg';
-
-    if (rawImage.startsWith('data:')) {
-      const commaIdx = rawImage.indexOf(',');
-      const meta = rawImage.substring(0, commaIdx);
-      base64Data = rawImage.substring(commaIdx + 1);
-      const match = meta.match(/data:([^;]+);base64/);
-      if (match) mimeType = match[1];
-    } else if (rawImage.startsWith('/')) {
-      const filePath = path.join(process.cwd(), 'public', rawImage.slice(1));
-      if (fs.existsSync(filePath)) {
-        base64Data = fs.readFileSync(filePath).toString('base64');
-      }
-    } else {
-      base64Data = rawImage;
-    }
-
-    let parsedLots: any[] = [];
-
-    if (base64Data && GEMINI_API_KEY) {
-      try {
-        const prompt = `You are an expert production clerk for LineStitch Factory, a garment manufacturing factory in Ludhiana, Punjab.
-Examine this handwritten factory Lot Register sheet carefully.
-
-Columns on the register sheet:
-- Col 1: Date (e.g. 20/10/26, 22/10/26, 21/10/26, 23/10/26) -> convert to YYYY-MM-DD
-- Col 2: Lot No (4-digit integer e.g. 3241, 3242, 3258... DO NOT truncate)
-- Col 3: Code (garment design shorthand e.g. '36 COAT DOT VELVET', 'XXL DARK W/P', '24 WP', '28 WP', 'AOBF')
-- Col 4: Master (Cutting Master name e.g. 'HARINATH', 'RANJEET', 'DARSHAN')
-- Col 5: Factory (Factory Unit e.g. 'HN', 'CH-2', 'NF')
-- Col 6: Size (e.g. '36', 'XXL', '30/34', '24/28', 'XL')
-- Col 7: Weight (roll weight in kg e.g. 18.700, 21.000, 44.500)
-- Col 8: Pic (total pieces cut e.g. 48, 51, 150)
-- Col 9: Colour (e.g. 'FALSA', 'MEHNDI', 'L-GREY', 'RANI', 'MRN', 'RED', 'COFFEE', 'MOUSE', 'RUST')
-- Col 10: Right column with Tailor / Worker and Challan Number in parentheses.
-
-CRITICAL: MULTI-TAILOR / SPLIT LOT DETECTION:
-Look closely at the right column. Sometimes a single lot is stitched by MORE THAN ONE tailor.
-For example, for Lot 3258 (which has 150 total pieces):
-The right column shows: '50 Mukesh (25)' AND '100 Satpal (25)'!
-This means:
-- 50 pcs were stitched by tailor Mukesh (Challan 25)
-- 100 pcs were stitched by tailor Satpal (Challan 25)
-Total pieces = 50 + 100 = 150!
-
-Whenever a lot is split among multiple tailors:
-Output a separate JSON entry for EACH tailor with their specific piece count:
-- Entry 1: lot_no: 3258, pieces: 50, worker_name: 'MUKESH', challan_no: 25, split_part: '1/2'
-- Entry 2: lot_no: 3258, pieces: 100, worker_name: 'SATPAL', challan_no: 25, split_part: '2/2'
-Both entries must share the same lot_no, date, code, master ('DARSHAN'), factory ('NF'), size ('XL'), and colour ('MRN').
-
-For single-tailor lots, set split_part: null.
-
-Extract every row from top to bottom. Return ONLY a valid JSON array of objects with keys:
-lot_no, date, code, master, factory, size, weight, pieces, colour, worker_name, challan_no, split_part`;
-
-        if (!GEMINI_API_KEY) {
-          return NextResponse.json({ success: false, error: 'GEMINI_API_KEY is not configured in Vercel Environment Variables.' }, { status: 500 });
-        }
-
-        const payload = {
-          contents: [{
-            parts: [
-              { text: prompt },
-              {
-                inline_data: {
-                  mime_type: mimeType,
-                  data: base64Data
-                }
-              }
-            ]
-          }],
-          generationConfig: {
-            response_mime_type: 'application/json'
-          }
-        };
-
-        let lastErr = '';
-        for (const model of ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.0-flash']) {
-          const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
-          const res = await fetch(geminiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-
-          const result = await res.json();
-          if (res.ok) {
-            const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (text) {
-              parsedLots = extractJsonArray(text);
-              if (parsedLots.length > 0) break;
-            }
-          } else {
-            lastErr = result?.error?.message || `Gemini HTTP ${res.status}`;
-          }
-        }
-        if (parsedLots.length === 0 && lastErr) {
-          return NextResponse.json({ success: false, error: `AI Scan error: ${lastErr}` }, { status: 502 });
-        }
-      } catch (geminiErr) {
-        console.error('Gemini extraction error:', geminiErr);
+    let parsed: any = null;
+    let lastErr = '';
+    for (const model of ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.0-flash']) {
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+      const res = await fetch(geminiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = await res.json();
+      if (res.ok) {
+        const text = result.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        parsed = extractJsonObject(text);
+        if (parsed && Array.isArray(parsed.rows) && parsed.rows.length > 0) break;
+      } else {
+        lastErr = result?.error?.message || `Gemini HTTP ${res.status}`;
       }
     }
 
-    if (!parsedLots || parsedLots.length === 0) {
-      return NextResponse.json({ success: false, error: 'Could not extract rows from image. Please ensure photo is clear and well-lit.' }, { status: 422 });
+    if (!parsed || !Array.isArray(parsed.rows) || parsed.rows.length === 0) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: lastErr || 'Could not extract Cutting Format rows from image. Ensure photo is clear and well-lit.',
+        },
+        { status: lastErr ? 502 : 422 }
+      );
     }
 
-    // Enrich rows
-    const enrichedRows = parsedLots.map((lot: any, idx: number) => {
-      const rawCode = lot.code || 'AOBF';
-      const odooProd = matchOdooProduct(rawCode, lot.size);
-      const workerInfo = matchWorker(lot.worker_name);
-      const pieces = Number(lot.pieces) || 0;
-      const rate = odooProd.stitching_rate || 14.0;
-      const weight = Number(lot.weight) || 0;
+    // Look up Product Master rate if matching style exists
+    const customProducts = await readStore<any[]>('jobwork:products', 'custom_products.json', []).catch(() => []);
+    const styleName = String(parsed.style_name || parsed.style_code || 'STYLE').trim();
+    const matchedProd = customProducts.find(
+      (p: any) => String(p.code || '').trim().toUpperCase() === styleName.toUpperCase()
+    );
+    const defaultRate = Number(matchedProd?.job_work_rate) || 0;
+
+    const challanNum = Number(String(parsed.challan_no || '').replace(/\D/g, '')) || 1;
+    const normDate = normalizeDate(parsed.date);
+
+    const enrichedRows = parsed.rows.map((r: any, idx: number) => {
+      const sizesObj: Record<string, number> = {};
+      if (r.sizes && typeof r.sizes === 'object') {
+        Object.entries(r.sizes).forEach(([sz, qty]) => {
+          const n = Number(qty) || 0;
+          if (n > 0) sizesObj[String(sz).trim()] = n;
+        });
+      }
+      const computedSum = Object.values(sizesObj).reduce((s, v) => s + v, 0);
+      const totalCutQty = Number(r.total_cut_qty) || computedSum;
+      const sizeLabels = Object.keys(sizesObj);
 
       return {
-        temp_id: `row-${idx + 1}-${Date.now()}`,
-        lot_no: Number(lot.lot_no) || (idx + 1),
-        date: lot.date || new Date().toISOString().slice(0, 10),
-        detected_code: rawCode,
-        code: odooProd.name || rawCode,
-        master: (lot.master || 'HARINATH').toUpperCase(),
-        factory: (lot.factory || 'HN').toUpperCase(),
-        size: lot.size || '30/34',
-        weight: weight,
-        pieces: pieces,
-        colour: (lot.colour || 'MIX').toUpperCase(),
-        worker_id: workerInfo.id,
-        worker_name: workerInfo.name,
-        worker_hindi: workerInfo.hindi_name,
-        challan_no: Number(lot.challan_no) || 11,
-        stitching_rate: rate,
-        wage_earned: pieces * rate,
-        split_part: lot.split_part || null,
-        is_split: !!lot.split_part,
-        status: 'verified'
+        temp_id: `cf-${idx + 1}-${Date.now()}`,
+        lot_no: challanNum,
+        challan_no: challanNum,
+        date: normDate,
+        brand: String(parsed.brand || '').trim(),
+        code: styleName,
+        style_description: String(parsed.style_description || '').trim(),
+        fabric_no: String(parsed.fabric_no || '').trim(),
+        fabric_batch: String(parsed.fabric_batch || '').trim(),
+        fabric_shrinkage: String(parsed.fabric_shrinkage || '').trim(),
+        balance_fabric_qty: String(parsed.balance_fabric_qty || '').trim(),
+        master: String(parsed.cutting_master || 'CUTTING MASTER').trim().toUpperCase(),
+        line_incharge: String(parsed.line_incharge || '').trim(),
+        hod: String(parsed.hod || '').trim(),
+        factory: String(parsed.brand || 'MAIN').trim().toUpperCase(),
+        colour: String(r.colour || 'MIX').trim(),
+        width: String(r.width || '').trim(),
+        roll_no: String(r.roll_no || '').trim(),
+        size_ratio: sizesObj,
+        size: sizeLabels.length > 0 ? sizeLabels.join(' / ') : 'MIX',
+        avg: String(r.avg || '').trim(),
+        weight: 0,
+        pieces: totalCutQty,
+        given_qty: totalCutQty,
+        received_qty: 0,
+        worker_name: String(parsed.line_incharge || 'UNASSIGNED').trim().toUpperCase(),
+        stitching_rate: defaultRate,
+        wage_earned: totalCutQty * defaultRate,
+        status: 'cutting',
+        split_part: `${idx + 1}/${parsed.rows.length}`,
+        is_split: false,
       };
     });
 
+    const sheetMeta = {
+      challan_no: String(parsed.challan_no || challanNum),
+      date: normDate,
+      brand: String(parsed.brand || ''),
+      style_name: styleName,
+      style_description: String(parsed.style_description || ''),
+      fabric_no: String(parsed.fabric_no || ''),
+      fabric_batch: String(parsed.fabric_batch || ''),
+      fabric_shrinkage: String(parsed.fabric_shrinkage || ''),
+      balance_fabric_qty: String(parsed.balance_fabric_qty || ''),
+      cutting_master: String(parsed.cutting_master || ''),
+      line_incharge: String(parsed.line_incharge || ''),
+      hod: String(parsed.hod || ''),
+      grand_total: Number(parsed.grand_total) || enrichedRows.reduce((s: number, r: any) => s + r.pieces, 0),
+    };
+
     return NextResponse.json({
       success: true,
+      sheet_meta: sheetMeta,
       data: enrichedRows,
       summary: {
         total_rows: enrichedRows.length,
         total_pieces: enrichedRows.reduce((a: number, b: any) => a + b.pieces, 0),
-        total_weight: enrichedRows.reduce((a: number, b: any) => a + b.weight, 0).toFixed(3),
-        total_wages: enrichedRows.reduce((a: number, b: any) => a + b.wage_earned, 0)
-      }
+        total_weight: '0.000',
+        total_wages: enrichedRows.reduce((a: number, b: any) => a + b.wage_earned, 0),
+      },
     });
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
