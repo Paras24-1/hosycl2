@@ -1,1 +1,340 @@
-[]
+[
+  {
+    "id": "w_harinath",
+    "name": "HARINATH",
+    "hindi_name": "हरिनाथ",
+    "role": "Master / Cutting",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_sotam",
+    "name": "SOTAM",
+    "hindi_name": "सोतम",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_umesh",
+    "name": "UMESH",
+    "hindi_name": "ओमेश / ओमी",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_subodh",
+    "name": "SUBODH",
+    "hindi_name": "सुबोध",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_amresh",
+    "name": "AMRESH",
+    "hindi_name": "अमरेश",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_kalu",
+    "name": "KALU",
+    "hindi_name": "कालू",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_abrar",
+    "name": "ABRAR",
+    "hindi_name": "अबरार",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_abrar_pack",
+    "name": "ABRAR PACKING",
+    "hindi_name": "अबरार पैकिंग",
+    "role": "Packing",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_angad_pack",
+    "name": "ANGAD PACKING",
+    "hindi_name": "अंगद पैकिंग",
+    "role": "Packing",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_akash",
+    "name": "AKASH",
+    "hindi_name": "आकाश",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_akbar",
+    "name": "AKBAR",
+    "hindi_name": "अकबर",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_alam",
+    "name": "ALAM",
+    "hindi_name": "आलम",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_ankush",
+    "name": "ANKUSH",
+    "hindi_name": "अंकुश",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_azad",
+    "name": "AZAD",
+    "hindi_name": "आजाद",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_badshah",
+    "name": "BADSHAH",
+    "hindi_name": "बादशाह",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_basant",
+    "name": "BASANT",
+    "hindi_name": "बसंत",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_darshan",
+    "name": "DARSHAN",
+    "hindi_name": "दर्शन",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_dilshad",
+    "name": "DILSHAD",
+    "hindi_name": "दिलशाद",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_kaif",
+    "name": "KAIF",
+    "hindi_name": "कैफ",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_kaka_emb",
+    "name": "KAKA EMB",
+    "hindi_name": "काका एम्ब",
+    "role": "Embroidery",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_manoj",
+    "name": "MANOJ",
+    "hindi_name": "मनोज",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_nandlal",
+    "name": "NANDLAL",
+    "hindi_name": "नंदलाल",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_nasheed",
+    "name": "NASHEED",
+    "hindi_name": "नशीद",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_nikesh",
+    "name": "NIKESH",
+    "hindi_name": "निकेश",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_noor",
+    "name": "NOOR",
+    "hindi_name": "नूर",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_prem",
+    "name": "PREM",
+    "hindi_name": "प्रेम",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_ranjit",
+    "name": "RANJIT",
+    "hindi_name": "रणजीत",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_ratan_pack",
+    "name": "RATAN PACKING",
+    "hindi_name": "रतन पैकिंग",
+    "role": "Packing",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_ravinder",
+    "name": "RAVINDER",
+    "hindi_name": "रविंदर",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_santosh",
+    "name": "SANTOSH",
+    "hindi_name": "संतोष",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_satpal",
+    "name": "SATPAL",
+    "hindi_name": "सतपाल",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_shiva",
+    "name": "SHIVA",
+    "hindi_name": "शिवा",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_shyam",
+    "name": "SHYAM",
+    "hindi_name": "श्याम",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_vikram",
+    "name": "VIKRAM",
+    "hindi_name": "विक्रम",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_vinod",
+    "name": "VINOD",
+    "hindi_name": "विनोद",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_vipan",
+    "name": "VIPAN",
+    "hindi_name": "विपन",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_mithlesh",
+    "name": "MITHLESH",
+    "hindi_name": "मिथिलेश",
+    "role": "Stitcher",
+    "phone": "",
+    "active": true
+  },
+  {
+    "id": "w_tarsingh",
+    "name": "TARSINGH",
+    "hindi_name": "तरसिंह",
+    "role": "Stitcher"
+  },
+  {
+    "id": "w_nanchal",
+    "name": "NANCHAL",
+    "hindi_name": "नांचल",
+    "role": "Stitcher"
+  },
+  {
+    "id": "w_azar",
+    "name": "AZAR",
+    "hindi_name": "अज़ार",
+    "role": "Stitcher"
+  },
+  {
+    "id": "w_dharminder",
+    "name": "DHARMINDER",
+    "hindi_name": "धर्मिंदर",
+    "role": "Stitcher"
+  },
+  {
+    "id": "w_dilip",
+    "name": "DILIP",
+    "hindi_name": "दिलीप",
+    "role": "Stitcher"
+  },
+  {
+    "id": "w_bikram",
+    "name": "BIKRAM",
+    "hindi_name": "बिक्रम",
+    "role": "Stitcher"
+  },
+  {
+    "id": "w_mukesh",
+    "name": "MUKESH",
+    "hindi_name": "मुकेश",
+    "role": "Stitcher"
+  }
+]

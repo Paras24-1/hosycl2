@@ -94,10 +94,10 @@ export default function ErpGate({
               </span>
             </div>
             <h1 className="text-2xl font-black tracking-tight text-white">
-              JobWork Pro ERP
+              DS Bajaj ERP Suite
             </h1>
             <p className="text-xs text-slate-400 max-w-xs mx-auto">
-              Garment Job-Work Lots, Contractors, Day Book, Payments &amp; Product Master
+              Confidential Factory Lot Registers, Labour Wages, Bag Challans &amp; Party Ledgers
             </p>
           </div>
 
@@ -249,7 +249,7 @@ export default function ErpGate({
           <div className="flex items-center space-x-2 flex-shrink-0">
             <div className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full ${role === 'owner' ? 'bg-amber-400' : 'bg-emerald-400'} animate-pulse`} />
             <span className="font-extrabold text-slate-200 text-[11px] sm:text-xs">
-              {role === 'owner' ? '👑 OWNER' : '👔 MANAGER'}
+              {role === 'owner' ? '👑 OWNER PORTAL' : '👔 FACTORY MANAGER'}
             </span>
             <span className="text-slate-500 hidden sm:inline">•</span>
             <span className="text-slate-400 hidden sm:inline">{user?.name}</span>
@@ -266,7 +266,7 @@ export default function ErpGate({
               }`}
             >
               <Factory className="w-3.5 h-3.5" />
-              <span>Production</span>
+              <span>Factory Production</span>
             </Link>
 
             <Link
@@ -278,7 +278,7 @@ export default function ErpGate({
               }`}
             >
               <Truck className="w-3.5 h-3.5" />
-              <span>Dispatch</span>
+              <span>Dispatch &amp; Accounts</span>
             </Link>
 
             {role === 'owner' && (
@@ -298,13 +298,20 @@ export default function ErpGate({
 
           {/* Exit / Lock Button */}
           <div className="flex items-center space-x-2 flex-shrink-0">
+            <Link
+              href="/"
+              className="text-slate-400 hover:text-white transition flex items-center space-x-1 px-2 py-1"
+            >
+              <ArrowLeft className="w-3 h-3" />
+              <span className="hidden md:inline">Showroom</span>
+            </Link>
             <button
               onClick={logout}
               className="flex items-center space-x-1 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 px-2 sm:px-2.5 py-1 rounded-md font-bold transition"
-              title="Lock ERP session"
+              title="Lock session and return to public mode"
             >
               <LogOut className="w-3 h-3" />
-              <span>Lock</span>
+              <span>Lock ERP</span>
             </button>
           </div>
         </div>

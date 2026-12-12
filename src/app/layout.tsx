@@ -5,9 +5,9 @@ import { AuthProvider } from '@/context/AuthContext';
 import LayoutShell from '@/components/LayoutShell';
 
 export const metadata: Metadata = {
-  title: 'LineStitch ERP | Garment Manufacturing & Piece-Rate System',
+  title: 'DS Bajaj & Sons | Ludhiana Winterwear Manufacturer & Digital Wholesale Showroom',
   description:
-    'Garment Manufacturing ERP — Cutting Format Challans, Operation-Wise Piece Rates, Operator Split Checksums, Payroll & AI Sheet Scanner.',
+    'Official Digital Wholesale Showroom of DS Bajaj & Sons (Est. 2004). Direct Ludhiana manufacturers of Gents, Ladies & Kids Winterwear with backward integrated fabric manufacturing.',
 };
 
 export default function RootLayout({
