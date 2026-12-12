@@ -434,6 +434,25 @@ export default function ProductionPage() {
   const [manStatus, setManStatus] = useState<'cutting' | 'stitching' | 'verified' | 'bagged'>('cutting');
   const [isSavingManualLot, setIsSavingManualLot] = useState(false);
 
+  // Fabric Purchase Bill AI Scanner
+  const [showFabScanModal, setShowFabScanModal] = useState(false);
+  const [fabScanImage, setFabScanImage] = useState('');
+  const [isScanningFabBill, setIsScanningFabBill] = useState(false);
+  const [fabScanError, setFabScanError] = useState<string | null>(null);
+  const [scannedInvoice, setScannedInvoice] = useState<{
+    supplier_name: string;
+    supplier_phone?: string;
+    supplier_location?: string;
+    invoice_no: string;
+    date: string;
+    grand_total: number;
+    items: Array<{ fabric_name: string; qty: number; unit: string; rate_per_unit: number; amount: number }>;
+  } | null>(null);
+  const [fabScanStatus, setFabScanStatus] = useState<'received' | 'in_transit'>('received');
+  const [fabScanCreditDays, setFabScanCreditDays] = useState('30');
+  const [isApprovingFabBill, setIsApprovingFabBill] = useState(false);
+  const fabBillInputRef = useRef<HTMLInputElement>(null);
+
   // Search & Filter
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<'ALL' | 'SPLIT' | 'VERIFIED' | 'STITCHING' | 'HN' | 'CH-2' | 'NF'>('ALL');
@@ -945,6 +964,116 @@ export default function ProductionPage() {
       }
     } finally {
       setIsSavingManualLot(false);
+    }
+  };
+
+  const runFabricBillScan = async (imageSrc: string) => {
+    if (!imageSrc) return;
+    setIsScanningFabBill(true);
+    setFabScanError(null);
+    try {
+      const res = await fetch('/api/production/ocr', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image: imageSrc, scanType: 'fabric_invoice' }),
+      });
+      const json = await res.json();
+      if (json.success && json.invoice) {
+        setScannedInvoice(json.invoice);
+      } else {
+        setFabScanError(json.error || 'Could not scan purchase bill.');
+      }
+    } catch (err: any) {
+      setFabScanError(err?.message || 'Network error while scanning bill.');
+    } finally {
+      setIsScanningFabBill(false);
+    }
+  };
+
+  const handleFabricBillUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const dataUrl = ev.target?.result as string;
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 1600;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        const compressed = ctx ? (ctx.drawImage(img, 0, 0, w, h), canvas.toDataURL('image/jpeg', 0.82)) : dataUrl;
+        setFabScanImage(compressed);
+        runFabricBillScan(compressed);
+      };
+      img.onerror = () => {
+        setFabScanImage(dataUrl);
+        runFabricBillScan(dataUrl);
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleApproveFabricBill = async () => {
+    if (!scannedInvoice || scannedInvoice.items.length === 0) return;
+    setIsApprovingFabBill(true);
+    try {
+      const supName = (scannedInvoice.supplier_name || '').trim();
+      if (supName) {
+        await fetch('/api/production/fabric', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'add_vendor',
+            name: supName,
+            phone: scannedInvoice.supplier_phone || '',
+            location: scannedInvoice.supplier_location || '',
+          }),
+        }).catch(() => null);
+      }
+
+      for (const item of scannedInvoice.items) {
+        const qty = Number(item.qty) || 0;
+        if (qty <= 0 || !item.fabric_name.trim()) continue;
+        const unitNorm = ['mtr', 'kg', 'yards'].includes(item.unit) ? item.unit : 'mtr';
+        const noteExtra = item.unit === 'pcs' ? ` (${qty} pcs)` : '';
+        await fetch('/api/production/fabric', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fabric_name: item.fabric_name.trim(),
+            supplier: supName,
+            unit: unitNorm,
+            purchased_mtr: qty,
+            rate_per_mtr: Number(item.rate_per_unit) || 0,
+            date: scannedInvoice.date || new Date().toISOString().slice(0, 10),
+            credit_days: Number(fabScanCreditDays) || 30,
+            stock_status: fabScanStatus,
+            notes: `Inv #${scannedInvoice.invoice_no || 'N/A'}${noteExtra}`,
+          }),
+        });
+      }
+
+      showToast(`Added ${scannedInvoice.items.length} item(s) from Bill #${scannedInvoice.invoice_no || ''} to Fabric Stock!`);
+      setShowFabScanModal(false);
+      setScannedInvoice(null);
+      setFabScanImage('');
+      await fetchData();
+    } finally {
+      setIsApprovingFabBill(false);
     }
   };
 
@@ -2310,6 +2439,16 @@ export default function ProductionPage() {
                       className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold text-indigo-700 bg-indigo-50 border-indigo-200 hover:bg-indigo-100"
                     >
                       <Plus className="w-4 h-4" /> Add Fabric Vendor
+                    </button>
+                    <button
+                      onClick={() => {
+                        setFabScanError(null);
+                        setShowFabScanModal(true);
+                      }}
+                      className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white shadow-sm"
+                      style={{ background: 'linear-gradient(135deg,#0ea5e9,#0284c7)' }}
+                    >
+                      <Sparkles className="w-4 h-4" /> Scan Bill (AI)
                     </button>
                     <button
                       onClick={() => {
@@ -4276,6 +4415,212 @@ export default function ProductionPage() {
                   </button>
                 </div>
               </form>
+            </div>
+          </div>
+        )}
+
+        {/* Fabric Purchase Bill AI Scanner Modal */}
+        {showFabScanModal && (
+          <div className="fixed inset-0 z-[230] flex items-center justify-center p-3 sm:p-4" style={{ background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)' }}>
+            <div className="w-full max-w-2xl rounded-2xl border overflow-hidden bg-white shadow-2xl" style={{ borderColor: '#e5e7eb' }}>
+              <div className="px-5 py-4 border-b flex items-center justify-between" style={{ background: '#0a0e1a' }}>
+                <div>
+                  <div className="text-sm font-bold text-white flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-sky-400" />
+                    Scan Purchase Bill / Tax Invoice (AI)
+                  </div>
+                  <div className="text-[11px] text-sky-300">Review extracted supplier &amp; items before approving into Fabric Stock</div>
+                </div>
+                <button onClick={() => setShowFabScanModal(false)}><X className="w-4 h-4 text-slate-400 hover:text-white" /></button>
+              </div>
+              <div className="p-4 sm:p-5 space-y-4 max-h-[82vh] overflow-y-auto text-xs">
+                <div className="flex flex-wrap items-center gap-3">
+                  <input type="file" ref={fabBillInputRef} onChange={handleFabricBillUpload} accept="image/*" className="hidden" />
+                  <button
+                    type="button"
+                    onClick={() => fabBillInputRef.current?.click()}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-white"
+                    style={{ background: 'linear-gradient(135deg,#0ea5e9,#0284c7)' }}
+                  >
+                    <Upload className="w-3.5 h-3.5" /> {fabScanImage ? 'Upload Another Bill' : 'Upload Bill Photo'}
+                  </button>
+                  {isScanningFabBill && (
+                    <span className="inline-flex items-center gap-1.5 font-bold text-indigo-600">
+                      <Sparkles className="w-3.5 h-3.5 animate-pulse" /> AI reading invoice…
+                    </span>
+                  )}
+                  {fabScanError && (
+                    <span className="text-rose-600 font-semibold">{fabScanError}</span>
+                  )}
+                </div>
+
+                {fabScanImage && !scannedInvoice && !isScanningFabBill && (
+                  <img src={fabScanImage} alt="Uploaded Bill" className="max-h-56 rounded-xl border mx-auto object-contain" />
+                )}
+
+                {scannedInvoice && (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-slate-50 border" style={{ borderColor: '#e5e7eb' }}>
+                      <div>
+                        <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Supplier / Mill</label>
+                        <input
+                          value={scannedInvoice.supplier_name}
+                          onChange={(e) => setScannedInvoice({ ...scannedInvoice, supplier_name: e.target.value })}
+                          className="w-full px-2.5 py-1.5 rounded-lg border bg-white font-bold"
+                          style={{ borderColor: '#e5e7eb' }}
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Invoice No.</label>
+                        <input
+                          value={scannedInvoice.invoice_no}
+                          onChange={(e) => setScannedInvoice({ ...scannedInvoice, invoice_no: e.target.value })}
+                          className="w-full px-2.5 py-1.5 rounded-lg border bg-white font-mono font-bold"
+                          style={{ borderColor: '#e5e7eb' }}
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[10px] font-bold text-slate-500 uppercase block mb-1">Bill Date</label>
+                        <input
+                          type="date"
+                          value={scannedInvoice.date}
+                          onChange={(e) => setScannedInvoice({ ...scannedInvoice, date: e.target.value })}
+                          className="w-full px-2.5 py-1.5 rounded-lg border bg-white"
+                          style={{ borderColor: '#e5e7eb' }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div>
+                        <label className="text-[11px] font-semibold text-slate-700 mb-1 block">Delivery / Stock Status</label>
+                        <div className="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setFabScanStatus('received')}
+                            className={`py-2 px-2.5 rounded-xl border font-bold ${fabScanStatus === 'received' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700'}`}
+                          >
+                            ✓ Received in Godown
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setFabScanStatus('in_transit')}
+                            className={`py-2 px-2.5 rounded-xl border font-bold ${fabScanStatus === 'in_transit' ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-700'}`}
+                          >
+                            🚚 In Transit
+                          </button>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="text-[11px] font-semibold text-slate-700 mb-1 block">Credit Days</label>
+                        <input type="number" min="0" value={fabScanCreditDays} onChange={(e) => setFabScanCreditDays(e.target.value)} className="w-full px-3 py-2 rounded-xl border font-bold" style={{ borderColor: '#e5e7eb' }} />
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border overflow-x-auto" style={{ borderColor: '#e5e7eb' }}>
+                      <table className="w-full text-xs">
+                        <thead>
+                          <tr style={{ background: '#f9fafb' }}>
+                            {['Item / Fabric Name', 'Qty', 'Unit', 'Rate (₹)', 'Remove'].map((h) => (
+                              <th key={h} className="px-3 py-2 text-left text-[10px] font-semibold text-slate-500 uppercase">{h}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {scannedInvoice.items.map((item, idx) => (
+                            <tr key={idx}>
+                              <td className="px-3 py-2">
+                                <input
+                                  value={item.fabric_name}
+                                  onChange={(e) => {
+                                    const next = [...scannedInvoice.items];
+                                    next[idx] = { ...next[idx], fabric_name: e.target.value };
+                                    setScannedInvoice({ ...scannedInvoice, items: next });
+                                  }}
+                                  className="w-full min-w-[160px] px-2 py-1 rounded border font-semibold"
+                                  style={{ borderColor: '#e5e7eb' }}
+                                />
+                              </td>
+                              <td className="px-3 py-2">
+                                <input
+                                  type="number"
+                                  step="any"
+                                  value={item.qty}
+                                  onChange={(e) => {
+                                    const next = [...scannedInvoice.items];
+                                    next[idx] = { ...next[idx], qty: Number(e.target.value) || 0 };
+                                    setScannedInvoice({ ...scannedInvoice, items: next });
+                                  }}
+                                  className="w-16 px-2 py-1 rounded border font-bold"
+                                  style={{ borderColor: '#e5e7eb' }}
+                                />
+                              </td>
+                              <td className="px-3 py-2">
+                                <select
+                                  value={item.unit}
+                                  onChange={(e) => {
+                                    const next = [...scannedInvoice.items];
+                                    next[idx] = { ...next[idx], unit: e.target.value };
+                                    setScannedInvoice({ ...scannedInvoice, items: next });
+                                  }}
+                                  className="px-2 py-1 rounded border bg-white"
+                                  style={{ borderColor: '#e5e7eb' }}
+                                >
+                                  <option value="mtr">mtr</option>
+                                  <option value="kg">kg</option>
+                                  <option value="yards">yards</option>
+                                  <option value="pcs">pcs</option>
+                                </select>
+                              </td>
+                              <td className="px-3 py-2">
+                                <input
+                                  type="number"
+                                  step="any"
+                                  value={item.rate_per_unit}
+                                  onChange={(e) => {
+                                    const next = [...scannedInvoice.items];
+                                    next[idx] = { ...next[idx], rate_per_unit: Number(e.target.value) || 0 };
+                                    setScannedInvoice({ ...scannedInvoice, items: next });
+                                  }}
+                                  className="w-20 px-2 py-1 rounded border font-bold"
+                                  style={{ borderColor: '#e5e7eb' }}
+                                />
+                              </td>
+                              <td className="px-3 py-2">
+                                <button
+                                  type="button"
+                                  onClick={() => setScannedInvoice({ ...scannedInvoice, items: scannedInvoice.items.filter((_, i) => i !== idx) })}
+                                  className="p-1 text-rose-500 hover:bg-rose-50 rounded"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="text-xs font-bold text-slate-600">
+                        Bill Total (incl. GST): <b className="text-emerald-700">₹{Number(scannedInvoice.grand_total || 0).toLocaleString('en-IN')}</b>
+                      </span>
+                      <div className="flex gap-2">
+                        <button type="button" onClick={() => setShowFabScanModal(false)} className="px-4 py-2 rounded-xl border font-semibold text-slate-600" style={{ borderColor: '#e5e7eb' }}>Cancel</button>
+                        <button
+                          type="button"
+                          disabled={isApprovingFabBill || scannedInvoice.items.length === 0}
+                          onClick={handleApproveFabricBill}
+                          className="px-4 py-2 rounded-xl text-white font-bold disabled:opacity-60"
+                          style={{ background: 'linear-gradient(135deg,#10b981,#059669)' }}
+                        >
+                          {isApprovingFabBill ? 'Saving…' : '✓ Approve & Add to Fabric Stock'}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         )}

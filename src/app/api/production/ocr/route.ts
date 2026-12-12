@@ -41,6 +41,7 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     const rawImage = body.image;
+    const scanType = body.scanType || 'cutting';
 
     if (!GEMINI_API_KEY) {
       return NextResponse.json(
@@ -56,6 +57,68 @@ export async function POST(req: Request) {
     const base64Data = rawImage.includes(',') ? rawImage.split(',')[1] : rawImage;
     const mimeMatch = rawImage.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,/);
     const mimeType = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+
+    if (scanType === 'fabric_invoice') {
+      const invPrompt = `You are an expert Indian garment & textile Tax Invoice / Purchase Bill OCR reader.
+Examine this Tax Invoice / Bill carefully and extract the supplier details, invoice metadata, and every line item.
+Return ONLY a single JSON object (no markdown) with this exact structure:
+{
+  "supplier_name": "SHREE BALAJEE DYEING HOUSE",
+  "supplier_phone": "9471110999",
+  "supplier_location": "RANCHI",
+  "invoice_no": "U/26-27/2434",
+  "date": "2026-11-03",
+  "cgst": 37.79,
+  "sgst": 37.79,
+  "grand_total": 1587,
+  "items": [
+    {
+      "fabric_name": "34 SIZE BAGGY WOSTED",
+      "hsn": "62034990",
+      "qty": 2,
+      "unit": "pcs",
+      "rate_per_unit": 325,
+      "discount_pct": 4.76,
+      "amount": 619.06
+    }
+  ]
+}
+Notes:
+- Convert invoice Date (e.g. 3-Nov-26 or 03/11/2026) to YYYY-MM-DD.
+- Normalize unit to lowercase: "mtr", "kg", "yards", or "pcs" (if invoice says PCS/NOS/PIECES use "pcs"; if MTR/METERS use "mtr"; if KGS/KG use "kg"; if YDS/YARDS use "yards").`;
+
+      const invPayload = {
+        contents: [{ parts: [{ text: invPrompt }, { inline_data: { mime_type: mimeType, data: base64Data } }] }],
+        generationConfig: { response_mime_type: 'application/json' },
+      };
+
+      let invParsed: any = null;
+      let invErr = '';
+      for (const model of ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.0-flash']) {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`,
+          { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(invPayload) }
+        );
+        const result = await res.json();
+        if (res.ok) {
+          const text = result.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          invParsed = extractJsonObject(text);
+          if (invParsed && Array.isArray(invParsed.items) && invParsed.items.length > 0) break;
+        } else {
+          invErr = result?.error?.message || `Gemini HTTP ${res.status}`;
+        }
+      }
+
+      if (!invParsed || !Array.isArray(invParsed.items) || invParsed.items.length === 0) {
+        return NextResponse.json(
+          { success: false, error: invErr || 'Could not extract items from bill image.' },
+          { status: invErr ? 502 : 422 }
+        );
+      }
+
+      invParsed.date = normalizeDate(invParsed.date);
+      return NextResponse.json({ success: true, invoice: invParsed });
+    }
 
     const prompt = `You are an expert garment factory Cutting Format OCR reader.
 Examine this Cutting Format sheet carefully and extract all header details and every filled colour/fabric row.
