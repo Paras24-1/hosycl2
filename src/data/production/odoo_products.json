@@ -1,0 +1,4521 @@
+[
+  {
+    "id": 240,
+    "name": "18 20 22 JACKET",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 277,
+    "name": "1NO. MILANCH FABRIC",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 63,
+    "name": "2 NO MILANCH FOMA fabric",
+    "default_code": false,
+    "list_price": 0.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      4,
+      "FABRIC"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 185,
+    "name": "20 HAIR SUIT",
+    "default_code": false,
+    "list_price": 11.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 197,
+    "name": "22 BHALU PRINT",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 184,
+    "name": "22,24,26  HAIR SUIT",
+    "default_code": false,
+    "list_price": 13.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 269,
+    "name": "22/26/36 BHALU PRINT",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 245,
+    "name": "24/28 1NO MILANCH CFEMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 264,
+    "name": "24/282NO-MILANCH SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 200,
+    "name": "26 BHALU PRINT",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 241,
+    "name": "30 32 34 JACKET",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 247,
+    "name": "30/34 2NO DARKW/Z JORDAN P",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 265,
+    "name": "30/342NO-MILANCH SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 201,
+    "name": "32 BHALU PRINT",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 244,
+    "name": "36 LADYTPU CAP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 248,
+    "name": "36-2NO. DARK-CG-TH-EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 257,
+    "name": "36-DARK-FOMA COTY",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 259,
+    "name": "36-NO2-SGKP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 266,
+    "name": "362NO-MILANCH SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 267,
+    "name": "3XL-GTPUBAN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 186,
+    "name": "B-SERIES FREE SIZE BAN COTY",
+    "default_code": false,
+    "list_price": 19.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 1,
+    "name": "Booking Fees",
+    "default_code": false,
+    "list_price": 50.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "service"
+  },
+  {
+    "id": 282,
+    "name": "CH2-24/28 1NO MILANCH EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 281,
+    "name": "CH2-24/28 1NO MILANCH EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 300,
+    "name": "CH2-24/28 2NO CAPGULLA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 151,
+    "name": "CH2-24/28 DARK FOMA 1NO W/Z",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 133,
+    "name": "CH2-24/28 DARK FOMA 1NO ZIPPER",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 138,
+    "name": "CH2-24/28-APPLE LFP 1NO",
+    "default_code": false,
+    "list_price": 0.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 160,
+    "name": "CH2-24/28-APPLE LFP 2NO",
+    "default_code": false,
+    "list_price": 10.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 279,
+    "name": "CH2-30/34 1NO MILANCH EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 278,
+    "name": "CH2-30/34 1NO MILANCH EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 297,
+    "name": "CH2-30/34 2NO CAPGULLA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 134,
+    "name": "CH2-30/34 DARK FOMA 1NO  W/Z",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 143,
+    "name": "CH2-30/34-APPLE LFP 1NO",
+    "default_code": false,
+    "list_price": 0.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 122,
+    "name": "CH2-30/34-DARK FOMA-1NO-PRINTZIP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 280,
+    "name": "CH2-36 1NO MILANCH EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 298,
+    "name": "CH2-36 2NO CAPGULLA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 353,
+    "name": "CH2-36 W/Z JORDAN SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 137,
+    "name": "CH2-36-APPLE LFP 1NO",
+    "default_code": false,
+    "list_price": 0.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 136,
+    "name": "CH2-36-DARK FOMA 1NO W/Z",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 123,
+    "name": "CH2-36-DARK FOMA-1NO-PRINTZIP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 301,
+    "name": "CH2-3XL MILANCH EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 167,
+    "name": "CH2-3XL-DARK-1NO-PRINT ZIP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 189,
+    "name": "CH2-XL-DARK FOMA-1NO-PRINTZIP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 295,
+    "name": "CH2-XXL 1NO MILANCH",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 125,
+    "name": "CH2-XXL-1NO.DARK W/Z-PRINT",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 170,
+    "name": "CH2-XXL-APPLE LFP 1NO",
+    "default_code": false,
+    "list_price": 0.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 161,
+    "name": "CH2-XXL-DARK BASIC CG 2NO",
+    "default_code": false,
+    "list_price": 15.2,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 124,
+    "name": "CH2-XXL-DARK FOMA-1NO-PRINTZIP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 129,
+    "name": "CH2-XXL-FLEECE W/Z",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      20,
+      "GENTS FLEECE"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 152,
+    "name": "CH2-XXL-LADY SS",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 7,
+    "name": "DARK FOMA 1No. FABRIC",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      4,
+      "FABRIC"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 27,
+    "name": "DARK FOMA 2No. FABRIC",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      4,
+      "FABRIC"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 16,
+    "name": "DOT FOMA 2No. Fabric",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      4,
+      "FABRIC"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 234,
+    "name": "FABRIC",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 53,
+    "name": "FFP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 112,
+    "name": "FLEECE FABRIC",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      4,
+      "FABRIC"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 182,
+    "name": "G.K  COLLER COTY XL",
+    "default_code": false,
+    "list_price": 22.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 11,
+    "name": "GENTS TPU FABRIC",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      4,
+      "FABRIC"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 181,
+    "name": "GK COLLER COTY XXL",
+    "default_code": false,
+    "list_price": 24.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 319,
+    "name": "GV-24/28 DOT 2 SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 324,
+    "name": "GV-24/28 FOMA MILANCH SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 95,
+    "name": "GV-24/28-2NO. AOBF",
+    "default_code": false,
+    "list_price": 11.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      13,
+      "GIRL FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 275,
+    "name": "GV-24/28-2NO.AOA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 93,
+    "name": "GV-24/28-2NO.AOA",
+    "default_code": false,
+    "list_price": 11.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      13,
+      "GIRL FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 99,
+    "name": "GV-24/28-DOTKPB",
+    "default_code": false,
+    "list_price": 10.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      10,
+      "BOYS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 323,
+    "name": "GV-30/34 FOMA MILANCH SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 206,
+    "name": "GV-30/34-2NO DOT SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 108,
+    "name": "GV-30/34-AOA",
+    "default_code": false,
+    "list_price": 12.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      13,
+      "GIRL FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 97,
+    "name": "GV-30/34-AOBF",
+    "default_code": false,
+    "list_price": 12.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      13,
+      "GIRL FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 85,
+    "name": "GV-30/34-DOTKPB",
+    "default_code": false,
+    "list_price": 11.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      10,
+      "BOYS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 273,
+    "name": "GV-36 AOBF",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 325,
+    "name": "GV-36 FOMA MILANCH SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 148,
+    "name": "GV-36-AOA",
+    "default_code": false,
+    "list_price": 13.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      12,
+      "LADY FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 101,
+    "name": "GV-36-DOT KPB",
+    "default_code": false,
+    "list_price": 12.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      10,
+      "BOYS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 221,
+    "name": "GV-36-DOT SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 342,
+    "name": "GV-3XL DOT SP LAPPA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 190,
+    "name": "GV-3XL-2.NO DOT CG",
+    "default_code": false,
+    "list_price": 16.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 180,
+    "name": "GV-3XL-2.NO DOT SG",
+    "default_code": false,
+    "list_price": 16.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 307,
+    "name": "GV-3XL-DARK SG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 76,
+    "name": "GV-3XL-DOTKPB",
+    "default_code": false,
+    "list_price": 16.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      11,
+      "GENTS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 217,
+    "name": "GV-4XL-DOT-KPB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 146,
+    "name": "GV-L-XL-XXL MILANGE 2NO.  EMB",
+    "default_code": false,
+    "list_price": 15.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 326,
+    "name": "GV-L/XL/XXL FOMA MILANCH LAPPA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 145,
+    "name": "GV-XL-2NO.LADY STICKER",
+    "default_code": false,
+    "list_price": 15.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 80,
+    "name": "GV-XL-AOA",
+    "default_code": false,
+    "list_price": 14.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      12,
+      "LADY FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 71,
+    "name": "GV-XL-AOBF",
+    "default_code": false,
+    "list_price": 14.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      12,
+      "LADY FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 209,
+    "name": "GV-XL-DOT2 NO. KPB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 345,
+    "name": "GV-XXL DOT FOMA SG SP LAPPA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 339,
+    "name": "GV-XXL DOT SP LAPPA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 140,
+    "name": "GV-XXL-2.NO DARK SG",
+    "default_code": false,
+    "list_price": 16.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 164,
+    "name": "GV-XXL-2.NO DOT SG DELETE KRNA",
+    "default_code": false,
+    "list_price": 15.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 208,
+    "name": "GV-XXL-2NO.LADY STICKER",
+    "default_code": false,
+    "list_price": 15.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 128,
+    "name": "GV-XXL-AOA",
+    "default_code": false,
+    "list_price": 15.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      12,
+      "LADY FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 72,
+    "name": "GV-XXL-AOBF",
+    "default_code": false,
+    "list_price": 15.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      12,
+      "LADY FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 121,
+    "name": "GV-XXL-DOTCG2NO",
+    "default_code": false,
+    "list_price": 15.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      11,
+      "GENTS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 75,
+    "name": "GV-XXL-DOTKPB",
+    "default_code": false,
+    "list_price": 15.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      11,
+      "GENTS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 227,
+    "name": "HN- 24/28 CAPGULLA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 226,
+    "name": "HN- 30/34 CAPGULLA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 223,
+    "name": "HN- XXL-COATEMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 274,
+    "name": "HN-24/28 2N0-LADY APPLE",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 276,
+    "name": "HN-24/28 2NO-LADY APPLE",
+    "default_code": false,
+    "list_price": 0.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 15,
+    "name": "HN-24/28 2NO. DOTSP",
+    "default_code": false,
+    "list_price": 10.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      10,
+      "BOYS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 291,
+    "name": "HN-24/28 DARK2NO SG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 92,
+    "name": "HN-24/28 GOL GALA JORDAN PRINT SP",
+    "default_code": false,
+    "list_price": 11.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 155,
+    "name": "HN-24/28 MILANGE 2NO. EMB",
+    "default_code": false,
+    "list_price": 10.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 316,
+    "name": "HN-24/28 W/Z K.P",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 116,
+    "name": "HN-24/28-1N0, APPLE LFP",
+    "default_code": false,
+    "list_price": 0.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      6,
+      "GIRL FOMA-1NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 33,
+    "name": "HN-24/28-FTPUCG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      14,
+      "FRONT TPU"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 29,
+    "name": "HN-24/28-FTPUTG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      14,
+      "FRONT TPU"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 261,
+    "name": "HN-24/282NO-DARK CG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 82,
+    "name": "HN-28-COAT PLAIN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      15,
+      "BELT COAT"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 40,
+    "name": "HN-28-COAT-ARMG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      15,
+      "BELT COAT"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 224,
+    "name": "HN-28-COATEMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 37,
+    "name": "HN-28-COATVG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      15,
+      "BELT COAT"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 289,
+    "name": "HN-30/34 2NO DARK S G",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 288,
+    "name": "HN-30/34 2NO DARK S GULLA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 290,
+    "name": "HN-30/34 2NO DARK S G\\",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 340,
+    "name": "HN-30/34 2NO DARK S G\\",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 333,
+    "name": "HN-30/34 2NO LADY FLEECE AO",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 19,
+    "name": "HN-30/34 2NO. DARK-W/Z",
+    "default_code": false,
+    "list_price": 12.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      10,
+      "BOYS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 45,
+    "name": "HN-30/34 2NO. DOTSP",
+    "default_code": false,
+    "list_price": 11.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      10,
+      "BOYS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 90,
+    "name": "HN-30/34 APPLE LFP",
+    "default_code": false,
+    "list_price": 11.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      13,
+      "GIRL FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 91,
+    "name": "HN-30/34 BUTERFLY LFP",
+    "default_code": false,
+    "list_price": 11.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      13,
+      "GIRL FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 287,
+    "name": "HN-30/34 DARK 2NO S GULLA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 351,
+    "name": "HN-30/34 DARK W/Z JORDAN PRINT",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 302,
+    "name": "HN-30/34 FFST",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 294,
+    "name": "HN-30/34 FTPU TG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 293,
+    "name": "HN-30/34 FTPU TG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 329,
+    "name": "HN-30/34 L FLEECE ZIPPAR KPB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 150,
+    "name": "HN-30/34 MILANGE 2 NO. EMB",
+    "default_code": false,
+    "list_price": 11.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 81,
+    "name": "HN-30/34- 2NO. DARK-CG-TH-EMB",
+    "default_code": false,
+    "list_price": 13.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      10,
+      "BOYS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 127,
+    "name": "HN-30/34-1NO-APPLE LADYSP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 69,
+    "name": "HN-30/34-AOA",
+    "default_code": false,
+    "list_price": 12.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      13,
+      "GIRL FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 73,
+    "name": "HN-30/34-AOBF",
+    "default_code": false,
+    "list_price": 12.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      13,
+      "GIRL FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 215,
+    "name": "HN-30/34-CAPGULLA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 254,
+    "name": "HN-30/34-DARK 1NO W/Z PRINT",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 258,
+    "name": "HN-30/34-DARKCG 2NO",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 232,
+    "name": "HN-30/34-DARKKP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 314,
+    "name": "HN-30/34-FLEECE W/Z",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 309,
+    "name": "HN-30/34-FLEECE W/Z",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 310,
+    "name": "HN-30/34-FLEECE W/Z",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 31,
+    "name": "HN-30/34-FTPUCG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      14,
+      "FRONT TPU"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 28,
+    "name": "HN-30/34-FTPUTG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      14,
+      "FRONT TPU"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 87,
+    "name": "HN-32-COAT PLAIN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      15,
+      "BELT COAT"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 70,
+    "name": "HN-32-COAT-ARMG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      15,
+      "BELT COAT"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 225,
+    "name": "HN-32-COATEMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 67,
+    "name": "HN-32-COATVG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      15,
+      "BELT COAT"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 228,
+    "name": "HN-36 2NO DARK W/Z KP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 318,
+    "name": "HN-36 2NO FLEECE STICKER",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 334,
+    "name": "HN-36 2NO LADY FLEECE AO",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 284,
+    "name": "HN-36 2NO-DARK SG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 192,
+    "name": "HN-36 2NO. DARK-W/Z",
+    "default_code": false,
+    "list_price": 13.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      10,
+      "BOYS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 89,
+    "name": "HN-36 DARK-W/Z JORDAN PRINT SP",
+    "default_code": false,
+    "list_price": 13.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      10,
+      "BOYS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 337,
+    "name": "HN-36 FLEECE W/Z EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 330,
+    "name": "HN-36 L FLEECE EMB KPB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 156,
+    "name": "HN-36 MILANGE 2NO.  EMB",
+    "default_code": false,
+    "list_price": 12.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 231,
+    "name": "HN-36-APGULLA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 168,
+    "name": "HN-36-COAT-ARMG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      15,
+      "BELT COAT"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 233,
+    "name": "HN-36-COATEMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 154,
+    "name": "HN-36-COATVG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      15,
+      "BELT COAT"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 255,
+    "name": "HN-36-DARK 1NO W/Z PRINT",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 251,
+    "name": "HN-36-DARK1NO.SIDEPOCKET",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 308,
+    "name": "HN-36-FFSTG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 32,
+    "name": "HN-36-FTPUCG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      14,
+      "FRONT TPU"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 30,
+    "name": "HN-36-FTPUTG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      14,
+      "FRONT TPU"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 312,
+    "name": "HN-36-sapFLEECE ZIPPER",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 142,
+    "name": "HN-36=DARKCG 2NO",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 331,
+    "name": "HN-3XL 2NO COAT HEAVY",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 322,
+    "name": "HN-3XL SAIF FLEECE LADY",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 352,
+    "name": "HN-3XL W/Z SAIF FLEECE",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 230,
+    "name": "HN-3XL-AOA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 313,
+    "name": "HN-3XL-COAT TWO BAKKEL",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 43,
+    "name": "HN-3XL-COATARMG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      15,
+      "BELT COAT"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 219,
+    "name": "HN-3XL-COATDOTPLAN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 214,
+    "name": "HN-3XL-COATEMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 163,
+    "name": "HN-3XL-COATVG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 25,
+    "name": "HN-3XL-DOTKPB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      11,
+      "GENTS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 36,
+    "name": "HN-3XL-FFCG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 35,
+    "name": "HN-3XL-FFSG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 47,
+    "name": "HN-3XL-FTPU-SG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      14,
+      "FRONT TPU"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 207,
+    "name": "HN-3XL-FTPUCG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      14,
+      "FRONT TPU"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 44,
+    "name": "HN-3XL-FTPUTG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      14,
+      "FRONT TPU"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 107,
+    "name": "HN-3XL-R/V CG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      11,
+      "GENTS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 102,
+    "name": "HN-3XL-R/V SG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      11,
+      "GENTS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 173,
+    "name": "HN-3XL-WHEEL COAT PLAIN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 252,
+    "name": "HN-COMPUTERCOTY",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 5,
+    "name": "HN-DFC-XXL",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      18,
+      "FOMA COTY"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 10,
+    "name": "HN-GTPU-BAN-XXL",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 8,
+    "name": "HN-HCRACK-XXL",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 65,
+    "name": "HN-L-XL-XXL MILANGE EMB",
+    "default_code": false,
+    "list_price": 15.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 14,
+    "name": "HN-LADYSSZIP-3XL",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 12,
+    "name": "HN-LADYSSZIP-XXL",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 344,
+    "name": "HN-XXL 1NO COAT EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 346,
+    "name": "HN-XXL 1NO COAT PRINT",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 41,
+    "name": "HN-XXL 1NO COAT PRINT",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 283,
+    "name": "HN-XXL 1NO DARKZIP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 336,
+    "name": "HN-XXL 2NO COLLER COTY PEMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 335,
+    "name": "HN-XXL 2NO LADY FLEECE AO",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 350,
+    "name": "HN-XXL 2NO W/Z BACK FRONT PRINT",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 179,
+    "name": "HN-XXL BELTCOAT FOX FAR",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 94,
+    "name": "HN-XXL BUTERFLY LFP",
+    "default_code": false,
+    "list_price": 14.5,
+    "standard_price": 0.0,
+    "categ_id": [
+      12,
+      "LADY FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 348,
+    "name": "HN-XXL COATVG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 292,
+    "name": "HN-XXL GENTS W/Z FLEECE",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 349,
+    "name": "HN-XXL GOL GALA JORDAN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 66,
+    "name": "HN-XXL- 2NO. DARK-CG-TH-EMB",
+    "default_code": false,
+    "list_price": 17.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 59,
+    "name": "HN-XXL- 2NO. DARK-W/Z-KP",
+    "default_code": false,
+    "list_price": 17.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 56,
+    "name": "HN-XXL- 2NO. DARK-W/Z-SP",
+    "default_code": false,
+    "list_price": 15.7,
+    "standard_price": 0.0,
+    "categ_id": [
+      11,
+      "GENTS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 58,
+    "name": "HN-XXL- 2NO. DARK-W/Z-SPP",
+    "default_code": false,
+    "list_price": 15.7,
+    "standard_price": 0.0,
+    "categ_id": [
+      11,
+      "GENTS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 195,
+    "name": "HN-XXL- DARK 2NO SIDEGP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 83,
+    "name": "HN-XXL- LADIES 1NO B/F APPLE",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 113,
+    "name": "HN-XXL-1NO.LADYDP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      9,
+      "LADY FOMA-1NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 39,
+    "name": "HN-XXL-AOA",
+    "default_code": false,
+    "list_price": 15.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 57,
+    "name": "HN-XXL-COAT PLAIN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      15,
+      "BELT COAT"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 338,
+    "name": "HN-XXL-COAT TWO BAKKEL",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 55,
+    "name": "HN-XXL-COAT-ARMG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      15,
+      "BELT COAT"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 249,
+    "name": "HN-XXL-COAT-DOTVELVET",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 193,
+    "name": "HN-XXL-DARK 2NO",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 194,
+    "name": "HN-XXL-DARK-2N0 KG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 253,
+    "name": "HN-XXL-DARK1NO W/Z PRINT",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 149,
+    "name": "HN-XXL-DOT LINE COTY",
+    "default_code": false,
+    "list_price": 18.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 24,
+    "name": "HN-XXL-DOTKPB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      11,
+      "GENTS FOMA-2NO."
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 21,
+    "name": "HN-XXL-FFCG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 49,
+    "name": "HN-XXL-FFP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 23,
+    "name": "HN-XXL-FFSG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 42,
+    "name": "HN-XXL-FFSTG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 147,
+    "name": "HN-XXL-FLEECE EMB ZIP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      20,
+      "GENTS FLEECE"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 204,
+    "name": "HN-XXL-FLEECE FRONT BACK",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 135,
+    "name": "HN-XXL-FTPU CENTERG EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      14,
+      "FRONT TPU"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 130,
+    "name": "HN-XXL-FTPU SIDEG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 54,
+    "name": "HN-XXL-FTPUCG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      14,
+      "FRONT TPU"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 26,
+    "name": "HN-XXL-FTPUTG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      14,
+      "FRONT TPU"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 303,
+    "name": "HN-XXL-LADY FLEECE STICKER",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 111,
+    "name": "HN-XXL-LADYFLEECE W/Z",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      20,
+      "GENTS FLEECE"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 17,
+    "name": "HN-XXL-LPC",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 104,
+    "name": "HN-XXL-MAR",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 105,
+    "name": "HN-XXL-MAT",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 106,
+    "name": "HN-XXL-MATARDANACOTY",
+    "default_code": false,
+    "list_price": 19.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 48,
+    "name": "HN-XXL-R/V-SG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 34,
+    "name": "HN-XXL-R/VCG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 317,
+    "name": "HN-XXL-SAIF FLEECE ZIP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 60,
+    "name": "HN-XXL-WHEEL COAT PLAN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 9,
+    "name": "HONEY COMB FABRIC",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      4,
+      "FABRIC"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 183,
+    "name": "HONEYCOMB COTY",
+    "default_code": false,
+    "list_price": 9.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 191,
+    "name": "JACQUARD COTY",
+    "default_code": false,
+    "list_price": 19.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 174,
+    "name": "K-seriesBANcoty xl size-shop",
+    "default_code": false,
+    "list_price": 21.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 268,
+    "name": "L/XL/XXL 2NO MILANCH SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 78,
+    "name": "LADY TPU FABRIC",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      4,
+      "FABRIC"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 238,
+    "name": "M-JACKET",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 321,
+    "name": "NF-24/28 FP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 320,
+    "name": "NF-24/28 FRONT PRINT",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 205,
+    "name": "NF-24/28-1NO APPLE B/F",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 213,
+    "name": "NF-24/28-GENTS TPU B/F CAP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 109,
+    "name": "NF-24/28-TPUBAN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 332,
+    "name": "NF-30/34 1NO MILANCH C/F EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 341,
+    "name": "NF-30/34 2NO DARK SG",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 315,
+    "name": "NF-30/34 APPLE LFP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 177,
+    "name": "NF-30/34 APPLE LFP B/F 1NO",
+    "default_code": false,
+    "list_price": 0.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 299,
+    "name": "NF-30/34 FFST",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 220,
+    "name": "NF-30/34-GTPU CAP B/F",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 139,
+    "name": "NF-30/34-LADYTPU BAN",
+    "default_code": false,
+    "list_price": 15.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 196,
+    "name": "NF-30/34-LADYTPU CAP",
+    "default_code": false,
+    "list_price": 16.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 96,
+    "name": "NF-30/34-TPU CAP SIDE POCKET",
+    "default_code": false,
+    "list_price": 16.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 178,
+    "name": "NF-30/34-TPU R/V BAN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 110,
+    "name": "NF-30/34-TPUBAN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 270,
+    "name": "NF-36 LFP2N0- APPLE",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 271,
+    "name": "NF-36 LFP2NO-APPLE",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 222,
+    "name": "NF-36-GTPU CAP B/F",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 77,
+    "name": "NF-36-GTPUBAN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 210,
+    "name": "NF-36-LADY-1NO. B/F APPLE",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 141,
+    "name": "NF-36-LADYTPU BAN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 84,
+    "name": "NF-36-TPU CAP SIDE POCKET",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 176,
+    "name": "NF-36-TPU R/V BAN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 328,
+    "name": "NF-3XL 1NO FOMA MILANCH EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 305,
+    "name": "NF-3XL TPU CAP B/F",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 131,
+    "name": "NF-3XL-TPU CAP SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 117,
+    "name": "NF-3XL-TPUBAN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 171,
+    "name": "NF-3XL/TPU SIDE ZIP CAP R/V",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 262,
+    "name": "NF-3XL1NO-B/F APPLE",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 169,
+    "name": "NF-3XLTPU SIDE ZIP BAN R/V",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 306,
+    "name": "NF-4XL TPU CAP B/F",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 132,
+    "name": "NF-4XL-TPU CAP SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 211,
+    "name": "NF-4XL-TPU-R/V-BAN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 212,
+    "name": "NF-4XL-TPU-R/V-CAP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 118,
+    "name": "NF-4XL-TPUBAN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 311,
+    "name": "NF-L-XL-XXL- GTPU CAP BLACK FAR",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 88,
+    "name": "NF-L-XL-XXL-TPU BAN SIDE ZIP R/V",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 98,
+    "name": "NF-L-XL-XXL-TPU CAP SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 86,
+    "name": "NF-L/XL/XXL-GTPUBAN",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 114,
+    "name": "NF-L/XL/XXL/TPU SIDE ZIP CAP R/V",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 100,
+    "name": "NF-XL BUTERFLY LFP",
+    "default_code": false,
+    "list_price": 13.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 327,
+    "name": "NF-XL LTPU GLASIER FAR",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 347,
+    "name": "NF-XL MILANCH C/F EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 79,
+    "name": "NF-XL-APPLE-FP",
+    "default_code": false,
+    "list_price": 13.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 256,
+    "name": "NF-XL-LADY-1NO. B/F APPLE",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 115,
+    "name": "NF-XL-LADYDP",
+    "default_code": false,
+    "list_price": 14.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 153,
+    "name": "NF-XL-LADYTPU BAN",
+    "default_code": false,
+    "list_price": 18.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 157,
+    "name": "NF-XL-LADYTPU CAP",
+    "default_code": false,
+    "list_price": 19.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 162,
+    "name": "NF-XL-TPU LADYCAP SHERPA FAR",
+    "default_code": false,
+    "list_price": 21.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 296,
+    "name": "NF-XXL 1NO GENTS W/Z",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 343,
+    "name": "NF-XXL 1NO MILANCH EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 304,
+    "name": "NF-XXL 2NO DARKW/Z",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 272,
+    "name": "NF-XXL 2NO-LDP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 120,
+    "name": "NF-XXL APPLE LFP",
+    "default_code": false,
+    "list_price": 14.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 286,
+    "name": "NF-XXL LADY FLEECE W/Z STICKER",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 285,
+    "name": "NF-XXL LADY FLEECE ZIP SIDE EMB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 202,
+    "name": "NF-XXL LADY TPU GLACIER FAR CAP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 235,
+    "name": "NF-XXL-1NO LADY EMBOSS",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 166,
+    "name": "NF-XXL-LADY FOMA APPLE 1NO B/F",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 119,
+    "name": "NF-XXL-LADYTPU BAN",
+    "default_code": false,
+    "list_price": 19.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 103,
+    "name": "NF-XXL-LADYTPUCAP",
+    "default_code": false,
+    "list_price": 20.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 158,
+    "name": "NF-XXL-TPU LADYCAP SHERPA FAR",
+    "default_code": false,
+    "list_price": 22.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 263,
+    "name": "NF-XXL2NO-FB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 18,
+    "name": "Polo Coty Fabric",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 38,
+    "name": "ROUND PLAIN COAT FABRIC",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      4,
+      "FABRIC"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 199,
+    "name": "S",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 187,
+    "name": "S SERIES COLLER COTY XL",
+    "default_code": false,
+    "list_price": 23.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 188,
+    "name": "S SERIES COLLER COTY XXL",
+    "default_code": false,
+    "list_price": 25.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 198,
+    "name": "SELF",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 159,
+    "name": "SHERPA FAR",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 52,
+    "name": "SHOP-3XL-DOTKPB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 51,
+    "name": "SHOP-XXL-AOA",
+    "default_code": false,
+    "list_price": 15.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 50,
+    "name": "SHOP-XXL-DOTKPB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 13,
+    "name": "SUPER SOFT FABRIC",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      4,
+      "FABRIC"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 237,
+    "name": "TAX",
+    "default_code": false,
+    "list_price": 0.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 61,
+    "name": "WHEEL COAT PLAN FABRIC",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": [
+      4,
+      "FABRIC"
+    ],
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 239,
+    "name": "XL-JACKET-INDIAFUR",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 260,
+    "name": "XL-LADY2NO-AOA",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 243,
+    "name": "XXL W/Z KPB",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 242,
+    "name": "XXL W/Z SP",
+    "default_code": false,
+    "list_price": 1.0,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  },
+  {
+    "id": 175,
+    "name": "k sersies coller coty xl",
+    "default_code": false,
+    "list_price": 21.5,
+    "standard_price": 0.0,
+    "categ_id": false,
+    "uom_id": [
+      1,
+      "Units"
+    ],
+    "type": "consu"
+  }
+]

@@ -1,0 +1,2319 @@
+[
+  {
+    "id": 240,
+    "name": "18 20 22 JACKET",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 277,
+    "name": "1NO. MILANCH FABRIC",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 63,
+    "name": "2 NO MILANCH FOMA fabric",
+    "category": "FABRIC",
+    "stitching_rate": 14.0,
+    "odoo_price": 0.0
+  },
+  {
+    "id": 185,
+    "name": "20 HAIR SUIT",
+    "category": "Finished Garment",
+    "stitching_rate": 11.0,
+    "odoo_price": 11.0
+  },
+  {
+    "id": 197,
+    "name": "22 BHALU PRINT",
+    "category": "Finished Garment",
+    "stitching_rate": 8.5,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 184,
+    "name": "22,24,26  HAIR SUIT",
+    "category": "Finished Garment",
+    "stitching_rate": 13.0,
+    "odoo_price": 13.0
+  },
+  {
+    "id": 269,
+    "name": "22/26/36 BHALU PRINT",
+    "category": "Finished Garment",
+    "stitching_rate": 8.5,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 245,
+    "name": "24/28 1NO MILANCH CFEMB",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 264,
+    "name": "24/282NO-MILANCH SP",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 200,
+    "name": "26 BHALU PRINT",
+    "category": "Finished Garment",
+    "stitching_rate": 8.5,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 241,
+    "name": "30 32 34 JACKET",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 247,
+    "name": "30/34 2NO DARKW/Z JORDAN P",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 265,
+    "name": "30/342NO-MILANCH SP",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 201,
+    "name": "32 BHALU PRINT",
+    "category": "Finished Garment",
+    "stitching_rate": 8.5,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 244,
+    "name": "36 LADYTPU CAP",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 248,
+    "name": "36-2NO. DARK-CG-TH-EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 257,
+    "name": "36-DARK-FOMA COTY",
+    "category": "Finished Garment",
+    "stitching_rate": 18.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 259,
+    "name": "36-NO2-SGKP",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 266,
+    "name": "362NO-MILANCH SP",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 267,
+    "name": "3XL-GTPUBAN",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 186,
+    "name": "B-SERIES FREE SIZE BAN COTY",
+    "category": "Finished Garment",
+    "stitching_rate": 19.0,
+    "odoo_price": 19.0
+  },
+  {
+    "id": 1,
+    "name": "Booking Fees",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 50.0
+  },
+  {
+    "id": 282,
+    "name": "CH2-24/28 1NO MILANCH EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 281,
+    "name": "CH2-24/28 1NO MILANCH EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 300,
+    "name": "CH2-24/28 2NO CAPGULLA",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 151,
+    "name": "CH2-24/28 DARK FOMA 1NO W/Z",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 133,
+    "name": "CH2-24/28 DARK FOMA 1NO ZIPPER",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 138,
+    "name": "CH2-24/28-APPLE LFP 1NO",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 0.0
+  },
+  {
+    "id": 160,
+    "name": "CH2-24/28-APPLE LFP 2NO",
+    "category": "Finished Garment",
+    "stitching_rate": 10.5,
+    "odoo_price": 10.5
+  },
+  {
+    "id": 279,
+    "name": "CH2-30/34 1NO MILANCH EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 278,
+    "name": "CH2-30/34 1NO MILANCH EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 297,
+    "name": "CH2-30/34 2NO CAPGULLA",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 134,
+    "name": "CH2-30/34 DARK FOMA 1NO  W/Z",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 143,
+    "name": "CH2-30/34-APPLE LFP 1NO",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 0.0
+  },
+  {
+    "id": 122,
+    "name": "CH2-30/34-DARK FOMA-1NO-PRINTZIP",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 280,
+    "name": "CH2-36 1NO MILANCH EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 298,
+    "name": "CH2-36 2NO CAPGULLA",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 353,
+    "name": "CH2-36 W/Z JORDAN SP",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 137,
+    "name": "CH2-36-APPLE LFP 1NO",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 0.0
+  },
+  {
+    "id": 136,
+    "name": "CH2-36-DARK FOMA 1NO W/Z",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 123,
+    "name": "CH2-36-DARK FOMA-1NO-PRINTZIP",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 301,
+    "name": "CH2-3XL MILANCH EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 167,
+    "name": "CH2-3XL-DARK-1NO-PRINT ZIP",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 189,
+    "name": "CH2-XL-DARK FOMA-1NO-PRINTZIP",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 295,
+    "name": "CH2-XXL 1NO MILANCH",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 125,
+    "name": "CH2-XXL-1NO.DARK W/Z-PRINT",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 170,
+    "name": "CH2-XXL-APPLE LFP 1NO",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 0.0
+  },
+  {
+    "id": 161,
+    "name": "CH2-XXL-DARK BASIC CG 2NO",
+    "category": "Finished Garment",
+    "stitching_rate": 15.2,
+    "odoo_price": 15.2
+  },
+  {
+    "id": 124,
+    "name": "CH2-XXL-DARK FOMA-1NO-PRINTZIP",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 129,
+    "name": "CH2-XXL-FLEECE W/Z",
+    "category": "GENTS FLEECE",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 152,
+    "name": "CH2-XXL-LADY SS",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 7,
+    "name": "DARK FOMA 1No. FABRIC",
+    "category": "FABRIC",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 27,
+    "name": "DARK FOMA 2No. FABRIC",
+    "category": "FABRIC",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 16,
+    "name": "DOT FOMA 2No. Fabric",
+    "category": "FABRIC",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 234,
+    "name": "FABRIC",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 53,
+    "name": "FFP",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 112,
+    "name": "FLEECE FABRIC",
+    "category": "FABRIC",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 182,
+    "name": "G.K  COLLER COTY XL",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 22.0
+  },
+  {
+    "id": 11,
+    "name": "GENTS TPU FABRIC",
+    "category": "FABRIC",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 181,
+    "name": "GK COLLER COTY XXL",
+    "category": "Finished Garment",
+    "stitching_rate": 24.0,
+    "odoo_price": 24.0
+  },
+  {
+    "id": 319,
+    "name": "GV-24/28 DOT 2 SP",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 324,
+    "name": "GV-24/28 FOMA MILANCH SP",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 95,
+    "name": "GV-24/28-2NO. AOBF",
+    "category": "GIRL FOMA-2NO.",
+    "stitching_rate": 11.5,
+    "odoo_price": 11.5
+  },
+  {
+    "id": 275,
+    "name": "GV-24/28-2NO.AOA",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 93,
+    "name": "GV-24/28-2NO.AOA",
+    "category": "GIRL FOMA-2NO.",
+    "stitching_rate": 11.5,
+    "odoo_price": 11.5
+  },
+  {
+    "id": 99,
+    "name": "GV-24/28-DOTKPB",
+    "category": "BOYS FOMA-2NO.",
+    "stitching_rate": 10.5,
+    "odoo_price": 10.5
+  },
+  {
+    "id": 323,
+    "name": "GV-30/34 FOMA MILANCH SP",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 206,
+    "name": "GV-30/34-2NO DOT SP",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 108,
+    "name": "GV-30/34-AOA",
+    "category": "GIRL FOMA-2NO.",
+    "stitching_rate": 12.5,
+    "odoo_price": 12.5
+  },
+  {
+    "id": 97,
+    "name": "GV-30/34-AOBF",
+    "category": "GIRL FOMA-2NO.",
+    "stitching_rate": 12.5,
+    "odoo_price": 12.5
+  },
+  {
+    "id": 85,
+    "name": "GV-30/34-DOTKPB",
+    "category": "BOYS FOMA-2NO.",
+    "stitching_rate": 11.5,
+    "odoo_price": 11.5
+  },
+  {
+    "id": 273,
+    "name": "GV-36 AOBF",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 325,
+    "name": "GV-36 FOMA MILANCH SP",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 148,
+    "name": "GV-36-AOA",
+    "category": "LADY FOMA-2NO.",
+    "stitching_rate": 13.5,
+    "odoo_price": 13.5
+  },
+  {
+    "id": 101,
+    "name": "GV-36-DOT KPB",
+    "category": "BOYS FOMA-2NO.",
+    "stitching_rate": 12.5,
+    "odoo_price": 12.5
+  },
+  {
+    "id": 221,
+    "name": "GV-36-DOT SP",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 342,
+    "name": "GV-3XL DOT SP LAPPA",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 190,
+    "name": "GV-3XL-2.NO DOT CG",
+    "category": "Finished Garment",
+    "stitching_rate": 16.5,
+    "odoo_price": 16.5
+  },
+  {
+    "id": 180,
+    "name": "GV-3XL-2.NO DOT SG",
+    "category": "Finished Garment",
+    "stitching_rate": 16.5,
+    "odoo_price": 16.5
+  },
+  {
+    "id": 307,
+    "name": "GV-3XL-DARK SG",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 76,
+    "name": "GV-3XL-DOTKPB",
+    "category": "GENTS FOMA-2NO.",
+    "stitching_rate": 16.5,
+    "odoo_price": 16.5
+  },
+  {
+    "id": 217,
+    "name": "GV-4XL-DOT-KPB",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 146,
+    "name": "GV-L-XL-XXL MILANGE 2NO.  EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 15.5,
+    "odoo_price": 15.5
+  },
+  {
+    "id": 326,
+    "name": "GV-L/XL/XXL FOMA MILANCH LAPPA",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 145,
+    "name": "GV-XL-2NO.LADY STICKER",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 15.0
+  },
+  {
+    "id": 80,
+    "name": "GV-XL-AOA",
+    "category": "LADY FOMA-2NO.",
+    "stitching_rate": 14.5,
+    "odoo_price": 14.5
+  },
+  {
+    "id": 71,
+    "name": "GV-XL-AOBF",
+    "category": "LADY FOMA-2NO.",
+    "stitching_rate": 14.5,
+    "odoo_price": 14.5
+  },
+  {
+    "id": 209,
+    "name": "GV-XL-DOT2 NO. KPB",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 345,
+    "name": "GV-XXL DOT FOMA SG SP LAPPA",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 339,
+    "name": "GV-XXL DOT SP LAPPA",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 140,
+    "name": "GV-XXL-2.NO DARK SG",
+    "category": "Finished Garment",
+    "stitching_rate": 16.5,
+    "odoo_price": 16.5
+  },
+  {
+    "id": 164,
+    "name": "GV-XXL-2.NO DOT SG DELETE KRNA",
+    "category": "Finished Garment",
+    "stitching_rate": 15.5,
+    "odoo_price": 15.5
+  },
+  {
+    "id": 208,
+    "name": "GV-XXL-2NO.LADY STICKER",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 15.0
+  },
+  {
+    "id": 128,
+    "name": "GV-XXL-AOA",
+    "category": "LADY FOMA-2NO.",
+    "stitching_rate": 15.5,
+    "odoo_price": 15.5
+  },
+  {
+    "id": 72,
+    "name": "GV-XXL-AOBF",
+    "category": "LADY FOMA-2NO.",
+    "stitching_rate": 15.5,
+    "odoo_price": 15.5
+  },
+  {
+    "id": 121,
+    "name": "GV-XXL-DOTCG2NO",
+    "category": "GENTS FOMA-2NO.",
+    "stitching_rate": 15.0,
+    "odoo_price": 15.0
+  },
+  {
+    "id": 75,
+    "name": "GV-XXL-DOTKPB",
+    "category": "GENTS FOMA-2NO.",
+    "stitching_rate": 15.5,
+    "odoo_price": 15.5
+  },
+  {
+    "id": 227,
+    "name": "HN- 24/28 CAPGULLA",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 226,
+    "name": "HN- 30/34 CAPGULLA",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 223,
+    "name": "HN- XXL-COATEMB",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 274,
+    "name": "HN-24/28 2N0-LADY APPLE",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 276,
+    "name": "HN-24/28 2NO-LADY APPLE",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 0.0
+  },
+  {
+    "id": 15,
+    "name": "HN-24/28 2NO. DOTSP",
+    "category": "BOYS FOMA-2NO.",
+    "stitching_rate": 10.5,
+    "odoo_price": 10.5
+  },
+  {
+    "id": 291,
+    "name": "HN-24/28 DARK2NO SG",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 92,
+    "name": "HN-24/28 GOL GALA JORDAN PRINT SP",
+    "category": "Finished Garment",
+    "stitching_rate": 11.5,
+    "odoo_price": 11.5
+  },
+  {
+    "id": 155,
+    "name": "HN-24/28 MILANGE 2NO. EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 10.5,
+    "odoo_price": 10.5
+  },
+  {
+    "id": 316,
+    "name": "HN-24/28 W/Z K.P",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 116,
+    "name": "HN-24/28-1N0, APPLE LFP",
+    "category": "GIRL FOMA-1NO.",
+    "stitching_rate": 12.0,
+    "odoo_price": 0.0
+  },
+  {
+    "id": 33,
+    "name": "HN-24/28-FTPUCG",
+    "category": "FRONT TPU",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 29,
+    "name": "HN-24/28-FTPUTG",
+    "category": "FRONT TPU",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 261,
+    "name": "HN-24/282NO-DARK CG",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 82,
+    "name": "HN-28-COAT PLAIN",
+    "category": "BELT COAT",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 40,
+    "name": "HN-28-COAT-ARMG",
+    "category": "BELT COAT",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 224,
+    "name": "HN-28-COATEMB",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 37,
+    "name": "HN-28-COATVG",
+    "category": "BELT COAT",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 289,
+    "name": "HN-30/34 2NO DARK S G",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 288,
+    "name": "HN-30/34 2NO DARK S GULLA",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 290,
+    "name": "HN-30/34 2NO DARK S G\\",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 340,
+    "name": "HN-30/34 2NO DARK S G\\",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 333,
+    "name": "HN-30/34 2NO LADY FLEECE AO",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 19,
+    "name": "HN-30/34 2NO. DARK-W/Z",
+    "category": "BOYS FOMA-2NO.",
+    "stitching_rate": 12.5,
+    "odoo_price": 12.5
+  },
+  {
+    "id": 45,
+    "name": "HN-30/34 2NO. DOTSP",
+    "category": "BOYS FOMA-2NO.",
+    "stitching_rate": 11.5,
+    "odoo_price": 11.5
+  },
+  {
+    "id": 90,
+    "name": "HN-30/34 APPLE LFP",
+    "category": "GIRL FOMA-2NO.",
+    "stitching_rate": 11.5,
+    "odoo_price": 11.5
+  },
+  {
+    "id": 91,
+    "name": "HN-30/34 BUTERFLY LFP",
+    "category": "GIRL FOMA-2NO.",
+    "stitching_rate": 11.5,
+    "odoo_price": 11.5
+  },
+  {
+    "id": 287,
+    "name": "HN-30/34 DARK 2NO S GULLA",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 351,
+    "name": "HN-30/34 DARK W/Z JORDAN PRINT",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 302,
+    "name": "HN-30/34 FFST",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 294,
+    "name": "HN-30/34 FTPU TG",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 293,
+    "name": "HN-30/34 FTPU TG",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 329,
+    "name": "HN-30/34 L FLEECE ZIPPAR KPB",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 150,
+    "name": "HN-30/34 MILANGE 2 NO. EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 11.5,
+    "odoo_price": 11.5
+  },
+  {
+    "id": 81,
+    "name": "HN-30/34- 2NO. DARK-CG-TH-EMB",
+    "category": "BOYS FOMA-2NO.",
+    "stitching_rate": 13.0,
+    "odoo_price": 13.0
+  },
+  {
+    "id": 127,
+    "name": "HN-30/34-1NO-APPLE LADYSP",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 69,
+    "name": "HN-30/34-AOA",
+    "category": "GIRL FOMA-2NO.",
+    "stitching_rate": 12.5,
+    "odoo_price": 12.5
+  },
+  {
+    "id": 73,
+    "name": "HN-30/34-AOBF",
+    "category": "GIRL FOMA-2NO.",
+    "stitching_rate": 12.5,
+    "odoo_price": 12.5
+  },
+  {
+    "id": 215,
+    "name": "HN-30/34-CAPGULLA",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 254,
+    "name": "HN-30/34-DARK 1NO W/Z PRINT",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 258,
+    "name": "HN-30/34-DARKCG 2NO",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 232,
+    "name": "HN-30/34-DARKKP",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 314,
+    "name": "HN-30/34-FLEECE W/Z",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 309,
+    "name": "HN-30/34-FLEECE W/Z",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 310,
+    "name": "HN-30/34-FLEECE W/Z",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 31,
+    "name": "HN-30/34-FTPUCG",
+    "category": "FRONT TPU",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 28,
+    "name": "HN-30/34-FTPUTG",
+    "category": "FRONT TPU",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 87,
+    "name": "HN-32-COAT PLAIN",
+    "category": "BELT COAT",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 70,
+    "name": "HN-32-COAT-ARMG",
+    "category": "BELT COAT",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 225,
+    "name": "HN-32-COATEMB",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 67,
+    "name": "HN-32-COATVG",
+    "category": "BELT COAT",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 228,
+    "name": "HN-36 2NO DARK W/Z KP",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 318,
+    "name": "HN-36 2NO FLEECE STICKER",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 334,
+    "name": "HN-36 2NO LADY FLEECE AO",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 284,
+    "name": "HN-36 2NO-DARK SG",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 192,
+    "name": "HN-36 2NO. DARK-W/Z",
+    "category": "BOYS FOMA-2NO.",
+    "stitching_rate": 13.5,
+    "odoo_price": 13.5
+  },
+  {
+    "id": 89,
+    "name": "HN-36 DARK-W/Z JORDAN PRINT SP",
+    "category": "BOYS FOMA-2NO.",
+    "stitching_rate": 13.5,
+    "odoo_price": 13.5
+  },
+  {
+    "id": 337,
+    "name": "HN-36 FLEECE W/Z EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 330,
+    "name": "HN-36 L FLEECE EMB KPB",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 156,
+    "name": "HN-36 MILANGE 2NO.  EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 12.5,
+    "odoo_price": 12.5
+  },
+  {
+    "id": 231,
+    "name": "HN-36-APGULLA",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 168,
+    "name": "HN-36-COAT-ARMG",
+    "category": "BELT COAT",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 233,
+    "name": "HN-36-COATEMB",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 154,
+    "name": "HN-36-COATVG",
+    "category": "BELT COAT",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 255,
+    "name": "HN-36-DARK 1NO W/Z PRINT",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 251,
+    "name": "HN-36-DARK1NO.SIDEPOCKET",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 308,
+    "name": "HN-36-FFSTG",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 32,
+    "name": "HN-36-FTPUCG",
+    "category": "FRONT TPU",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 30,
+    "name": "HN-36-FTPUTG",
+    "category": "FRONT TPU",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 312,
+    "name": "HN-36-sapFLEECE ZIPPER",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 142,
+    "name": "HN-36=DARKCG 2NO",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 331,
+    "name": "HN-3XL 2NO COAT HEAVY",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 322,
+    "name": "HN-3XL SAIF FLEECE LADY",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 352,
+    "name": "HN-3XL W/Z SAIF FLEECE",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 230,
+    "name": "HN-3XL-AOA",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 313,
+    "name": "HN-3XL-COAT TWO BAKKEL",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 43,
+    "name": "HN-3XL-COATARMG",
+    "category": "BELT COAT",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 219,
+    "name": "HN-3XL-COATDOTPLAN",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 214,
+    "name": "HN-3XL-COATEMB",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 163,
+    "name": "HN-3XL-COATVG",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 25,
+    "name": "HN-3XL-DOTKPB",
+    "category": "GENTS FOMA-2NO.",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 36,
+    "name": "HN-3XL-FFCG",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 35,
+    "name": "HN-3XL-FFSG",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 47,
+    "name": "HN-3XL-FTPU-SG",
+    "category": "FRONT TPU",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 207,
+    "name": "HN-3XL-FTPUCG",
+    "category": "FRONT TPU",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 44,
+    "name": "HN-3XL-FTPUTG",
+    "category": "FRONT TPU",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 107,
+    "name": "HN-3XL-R/V CG",
+    "category": "GENTS FOMA-2NO.",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 102,
+    "name": "HN-3XL-R/V SG",
+    "category": "GENTS FOMA-2NO.",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 173,
+    "name": "HN-3XL-WHEEL COAT PLAIN",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 252,
+    "name": "HN-COMPUTERCOTY",
+    "category": "Finished Garment",
+    "stitching_rate": 18.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 5,
+    "name": "HN-DFC-XXL",
+    "category": "FOMA COTY",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 10,
+    "name": "HN-GTPU-BAN-XXL",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 8,
+    "name": "HN-HCRACK-XXL",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 65,
+    "name": "HN-L-XL-XXL MILANGE EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 15.5,
+    "odoo_price": 15.5
+  },
+  {
+    "id": 14,
+    "name": "HN-LADYSSZIP-3XL",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 12,
+    "name": "HN-LADYSSZIP-XXL",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 344,
+    "name": "HN-XXL 1NO COAT EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 346,
+    "name": "HN-XXL 1NO COAT PRINT",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 41,
+    "name": "HN-XXL 1NO COAT PRINT",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 283,
+    "name": "HN-XXL 1NO DARKZIP",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 336,
+    "name": "HN-XXL 2NO COLLER COTY PEMB",
+    "category": "Finished Garment",
+    "stitching_rate": 18.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 335,
+    "name": "HN-XXL 2NO LADY FLEECE AO",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 350,
+    "name": "HN-XXL 2NO W/Z BACK FRONT PRINT",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 179,
+    "name": "HN-XXL BELTCOAT FOX FAR",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 94,
+    "name": "HN-XXL BUTERFLY LFP",
+    "category": "LADY FOMA-2NO.",
+    "stitching_rate": 14.5,
+    "odoo_price": 14.5
+  },
+  {
+    "id": 348,
+    "name": "HN-XXL COATVG",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 292,
+    "name": "HN-XXL GENTS W/Z FLEECE",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 349,
+    "name": "HN-XXL GOL GALA JORDAN",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 66,
+    "name": "HN-XXL- 2NO. DARK-CG-TH-EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 17.0,
+    "odoo_price": 17.0
+  },
+  {
+    "id": 59,
+    "name": "HN-XXL- 2NO. DARK-W/Z-KP",
+    "category": "Finished Garment",
+    "stitching_rate": 17.0,
+    "odoo_price": 17.0
+  },
+  {
+    "id": 56,
+    "name": "HN-XXL- 2NO. DARK-W/Z-SP",
+    "category": "GENTS FOMA-2NO.",
+    "stitching_rate": 15.7,
+    "odoo_price": 15.7
+  },
+  {
+    "id": 58,
+    "name": "HN-XXL- 2NO. DARK-W/Z-SPP",
+    "category": "GENTS FOMA-2NO.",
+    "stitching_rate": 15.7,
+    "odoo_price": 15.7
+  },
+  {
+    "id": 195,
+    "name": "HN-XXL- DARK 2NO SIDEGP",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 83,
+    "name": "HN-XXL- LADIES 1NO B/F APPLE",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 113,
+    "name": "HN-XXL-1NO.LADYDP",
+    "category": "LADY FOMA-1NO.",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 39,
+    "name": "HN-XXL-AOA",
+    "category": "Finished Garment",
+    "stitching_rate": 15.5,
+    "odoo_price": 15.5
+  },
+  {
+    "id": 57,
+    "name": "HN-XXL-COAT PLAIN",
+    "category": "BELT COAT",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 338,
+    "name": "HN-XXL-COAT TWO BAKKEL",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 55,
+    "name": "HN-XXL-COAT-ARMG",
+    "category": "BELT COAT",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 249,
+    "name": "HN-XXL-COAT-DOTVELVET",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 193,
+    "name": "HN-XXL-DARK 2NO",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 194,
+    "name": "HN-XXL-DARK-2N0 KG",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 253,
+    "name": "HN-XXL-DARK1NO W/Z PRINT",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 149,
+    "name": "HN-XXL-DOT LINE COTY",
+    "category": "Finished Garment",
+    "stitching_rate": 18.0,
+    "odoo_price": 18.0
+  },
+  {
+    "id": 24,
+    "name": "HN-XXL-DOTKPB",
+    "category": "GENTS FOMA-2NO.",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 21,
+    "name": "HN-XXL-FFCG",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 49,
+    "name": "HN-XXL-FFP",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 23,
+    "name": "HN-XXL-FFSG",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 42,
+    "name": "HN-XXL-FFSTG",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 147,
+    "name": "HN-XXL-FLEECE EMB ZIP",
+    "category": "GENTS FLEECE",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 204,
+    "name": "HN-XXL-FLEECE FRONT BACK",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 135,
+    "name": "HN-XXL-FTPU CENTERG EMB",
+    "category": "FRONT TPU",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 130,
+    "name": "HN-XXL-FTPU SIDEG",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 54,
+    "name": "HN-XXL-FTPUCG",
+    "category": "FRONT TPU",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 26,
+    "name": "HN-XXL-FTPUTG",
+    "category": "FRONT TPU",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 303,
+    "name": "HN-XXL-LADY FLEECE STICKER",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 111,
+    "name": "HN-XXL-LADYFLEECE W/Z",
+    "category": "GENTS FLEECE",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 17,
+    "name": "HN-XXL-LPC",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 104,
+    "name": "HN-XXL-MAR",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 105,
+    "name": "HN-XXL-MAT",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 106,
+    "name": "HN-XXL-MATARDANACOTY",
+    "category": "Finished Garment",
+    "stitching_rate": 19.0,
+    "odoo_price": 19.0
+  },
+  {
+    "id": 48,
+    "name": "HN-XXL-R/V-SG",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 34,
+    "name": "HN-XXL-R/VCG",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 317,
+    "name": "HN-XXL-SAIF FLEECE ZIP",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 60,
+    "name": "HN-XXL-WHEEL COAT PLAN",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 9,
+    "name": "HONEY COMB FABRIC",
+    "category": "FABRIC",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 183,
+    "name": "HONEYCOMB COTY",
+    "category": "Finished Garment",
+    "stitching_rate": 9.5,
+    "odoo_price": 9.5
+  },
+  {
+    "id": 191,
+    "name": "JACQUARD COTY",
+    "category": "Finished Garment",
+    "stitching_rate": 19.5,
+    "odoo_price": 19.5
+  },
+  {
+    "id": 174,
+    "name": "K-seriesBANcoty xl size-shop",
+    "category": "Finished Garment",
+    "stitching_rate": 21.5,
+    "odoo_price": 21.5
+  },
+  {
+    "id": 268,
+    "name": "L/XL/XXL 2NO MILANCH SP",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 78,
+    "name": "LADY TPU FABRIC",
+    "category": "FABRIC",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 238,
+    "name": "M-JACKET",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 321,
+    "name": "NF-24/28 FP",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 320,
+    "name": "NF-24/28 FRONT PRINT",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 205,
+    "name": "NF-24/28-1NO APPLE B/F",
+    "category": "Finished Garment",
+    "stitching_rate": 12.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 213,
+    "name": "NF-24/28-GENTS TPU B/F CAP",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 109,
+    "name": "NF-24/28-TPUBAN",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 332,
+    "name": "NF-30/34 1NO MILANCH C/F EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 341,
+    "name": "NF-30/34 2NO DARK SG",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 315,
+    "name": "NF-30/34 APPLE LFP",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 177,
+    "name": "NF-30/34 APPLE LFP B/F 1NO",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 0.0
+  },
+  {
+    "id": 299,
+    "name": "NF-30/34 FFST",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 220,
+    "name": "NF-30/34-GTPU CAP B/F",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 139,
+    "name": "NF-30/34-LADYTPU BAN",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 15.0
+  },
+  {
+    "id": 196,
+    "name": "NF-30/34-LADYTPU CAP",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 16.0
+  },
+  {
+    "id": 96,
+    "name": "NF-30/34-TPU CAP SIDE POCKET",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 16.0
+  },
+  {
+    "id": 178,
+    "name": "NF-30/34-TPU R/V BAN",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 110,
+    "name": "NF-30/34-TPUBAN",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 270,
+    "name": "NF-36 LFP2N0- APPLE",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 271,
+    "name": "NF-36 LFP2NO-APPLE",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 222,
+    "name": "NF-36-GTPU CAP B/F",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 77,
+    "name": "NF-36-GTPUBAN",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 210,
+    "name": "NF-36-LADY-1NO. B/F APPLE",
+    "category": "Finished Garment",
+    "stitching_rate": 15.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 141,
+    "name": "NF-36-LADYTPU BAN",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 84,
+    "name": "NF-36-TPU CAP SIDE POCKET",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 176,
+    "name": "NF-36-TPU R/V BAN",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 328,
+    "name": "NF-3XL 1NO FOMA MILANCH EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 305,
+    "name": "NF-3XL TPU CAP B/F",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 131,
+    "name": "NF-3XL-TPU CAP SP",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 117,
+    "name": "NF-3XL-TPUBAN",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 171,
+    "name": "NF-3XL/TPU SIDE ZIP CAP R/V",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 262,
+    "name": "NF-3XL1NO-B/F APPLE",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 169,
+    "name": "NF-3XLTPU SIDE ZIP BAN R/V",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 306,
+    "name": "NF-4XL TPU CAP B/F",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 132,
+    "name": "NF-4XL-TPU CAP SP",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 211,
+    "name": "NF-4XL-TPU-R/V-BAN",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 212,
+    "name": "NF-4XL-TPU-R/V-CAP",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 118,
+    "name": "NF-4XL-TPUBAN",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 311,
+    "name": "NF-L-XL-XXL- GTPU CAP BLACK FAR",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 88,
+    "name": "NF-L-XL-XXL-TPU BAN SIDE ZIP R/V",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 98,
+    "name": "NF-L-XL-XXL-TPU CAP SP",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 86,
+    "name": "NF-L/XL/XXL-GTPUBAN",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 114,
+    "name": "NF-L/XL/XXL/TPU SIDE ZIP CAP R/V",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 100,
+    "name": "NF-XL BUTERFLY LFP",
+    "category": "Finished Garment",
+    "stitching_rate": 13.5,
+    "odoo_price": 13.5
+  },
+  {
+    "id": 327,
+    "name": "NF-XL LTPU GLASIER FAR",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 347,
+    "name": "NF-XL MILANCH C/F EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 79,
+    "name": "NF-XL-APPLE-FP",
+    "category": "Finished Garment",
+    "stitching_rate": 13.5,
+    "odoo_price": 13.5
+  },
+  {
+    "id": 256,
+    "name": "NF-XL-LADY-1NO. B/F APPLE",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 115,
+    "name": "NF-XL-LADYDP",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 14.0
+  },
+  {
+    "id": 153,
+    "name": "NF-XL-LADYTPU BAN",
+    "category": "Finished Garment",
+    "stitching_rate": 18.5,
+    "odoo_price": 18.5
+  },
+  {
+    "id": 157,
+    "name": "NF-XL-LADYTPU CAP",
+    "category": "Finished Garment",
+    "stitching_rate": 19.5,
+    "odoo_price": 19.5
+  },
+  {
+    "id": 162,
+    "name": "NF-XL-TPU LADYCAP SHERPA FAR",
+    "category": "Finished Garment",
+    "stitching_rate": 21.0,
+    "odoo_price": 21.0
+  },
+  {
+    "id": 296,
+    "name": "NF-XXL 1NO GENTS W/Z",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 343,
+    "name": "NF-XXL 1NO MILANCH EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 304,
+    "name": "NF-XXL 2NO DARKW/Z",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 272,
+    "name": "NF-XXL 2NO-LDP",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 120,
+    "name": "NF-XXL APPLE LFP",
+    "category": "Finished Garment",
+    "stitching_rate": 14.5,
+    "odoo_price": 14.5
+  },
+  {
+    "id": 286,
+    "name": "NF-XXL LADY FLEECE W/Z STICKER",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 285,
+    "name": "NF-XXL LADY FLEECE ZIP SIDE EMB",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 202,
+    "name": "NF-XXL LADY TPU GLACIER FAR CAP",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 235,
+    "name": "NF-XXL-1NO LADY EMBOSS",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 166,
+    "name": "NF-XXL-LADY FOMA APPLE 1NO B/F",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 119,
+    "name": "NF-XXL-LADYTPU BAN",
+    "category": "Finished Garment",
+    "stitching_rate": 19.5,
+    "odoo_price": 19.5
+  },
+  {
+    "id": 103,
+    "name": "NF-XXL-LADYTPUCAP",
+    "category": "Finished Garment",
+    "stitching_rate": 20.5,
+    "odoo_price": 20.5
+  },
+  {
+    "id": 158,
+    "name": "NF-XXL-TPU LADYCAP SHERPA FAR",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 22.0
+  },
+  {
+    "id": 263,
+    "name": "NF-XXL2NO-FB",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 18,
+    "name": "Polo Coty Fabric",
+    "category": "Finished Garment",
+    "stitching_rate": 18.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 38,
+    "name": "ROUND PLAIN COAT FABRIC",
+    "category": "FABRIC",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 199,
+    "name": "S",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 187,
+    "name": "S SERIES COLLER COTY XL",
+    "category": "Finished Garment",
+    "stitching_rate": 23.0,
+    "odoo_price": 23.0
+  },
+  {
+    "id": 188,
+    "name": "S SERIES COLLER COTY XXL",
+    "category": "Finished Garment",
+    "stitching_rate": 25.0,
+    "odoo_price": 25.0
+  },
+  {
+    "id": 198,
+    "name": "SELF",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 159,
+    "name": "SHERPA FAR",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 52,
+    "name": "SHOP-3XL-DOTKPB",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 51,
+    "name": "SHOP-XXL-AOA",
+    "category": "Finished Garment",
+    "stitching_rate": 15.5,
+    "odoo_price": 15.5
+  },
+  {
+    "id": 50,
+    "name": "SHOP-XXL-DOTKPB",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 13,
+    "name": "SUPER SOFT FABRIC",
+    "category": "FABRIC",
+    "stitching_rate": 14.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 237,
+    "name": "TAX",
+    "category": "Finished Garment",
+    "stitching_rate": 14.0,
+    "odoo_price": 0.0
+  },
+  {
+    "id": 61,
+    "name": "WHEEL COAT PLAN FABRIC",
+    "category": "FABRIC",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 239,
+    "name": "XL-JACKET-INDIAFUR",
+    "category": "Finished Garment",
+    "stitching_rate": 22.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 260,
+    "name": "XL-LADY2NO-AOA",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 243,
+    "name": "XXL W/Z KPB",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 242,
+    "name": "XXL W/Z SP",
+    "category": "Finished Garment",
+    "stitching_rate": 16.0,
+    "odoo_price": 1.0
+  },
+  {
+    "id": 175,
+    "name": "k sersies coller coty xl",
+    "category": "Finished Garment",
+    "stitching_rate": 21.5,
+    "odoo_price": 21.5
+  }
+]

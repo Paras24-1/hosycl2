@@ -1,0 +1,12 @@
+[
+  {
+    "id": "USR-OWNER",
+    "name": "Owner",
+    "role": "owner",
+    "pin": "1984",
+    "canEdit": true,
+    "canDelete": true,
+    "canPay": true,
+    "active": true
+  }
+]

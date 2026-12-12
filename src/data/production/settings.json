@@ -1,0 +1,9 @@
+{
+  "telegram_bot_token": "",
+  "telegram_bot_username": "DSBajajFactoryBot",
+  "telegram_authorized_chat_ids": [],
+  "notifications_enabled": true,
+  "default_stitching_rate": 14.0,
+  "factory_name": "DS Bajaj & Sons - Factory Operations",
+  "unit_address": "Old Madhopuri Chowk, Hazuri Road, Ludhiana - 141008"
+}
