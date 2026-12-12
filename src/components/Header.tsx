@@ -34,31 +34,18 @@ export default function Header() {
           <div className="flex items-center gap-4 overflow-x-auto whitespace-nowrap scrollbar-none">
             <span className="flex items-center gap-1.5 text-indigo-200">
               <ShieldCheck className="w-3.5 h-3.5 text-indigo-400 flex-shrink-0" />
-              Ludhiana Factory Direct · Est. 2004
+              Your Business Name · Direct Manufacturing
             </span>
             <span className="text-indigo-500">•</span>
-            <span className="text-indigo-200">In-House Fabric & Garment Manufacturing</span>
+            <span className="text-indigo-200">Production ERP &amp; Digital Showroom</span>
             <span className="text-indigo-500">•</span>
-            <span className="text-amber-300 font-bold">Wholesale MOQ ₹30,000</span>
-            <span className="text-indigo-500">•</span>
-            <span className="text-emerald-400 font-bold">100% Free Packing</span>
+            <span className="text-amber-300 font-bold">Custom Branding Ready</span>
           </div>
           <div className="flex items-center gap-3 flex-shrink-0">
-            <a
-              href={`tel:+91${COMPANY_INFO.primaryPhone}`}
-              className="flex items-center gap-1 text-white hover:text-amber-300 transition font-bold"
-            >
+            <span className="flex items-center gap-1 text-white font-bold">
               <Phone className="w-3 h-3 text-amber-400" />
-              +91 {COMPANY_INFO.primaryPhone}
-            </a>
-            <span className="text-indigo-600 hidden sm:inline">|</span>
-            <a
-              href={`tel:+91${COMPANY_INFO.secondaryPhone}`}
-              className="hidden sm:flex items-center gap-1 text-indigo-300 hover:text-white transition"
-            >
-              <Phone className="w-3 h-3" />
-              +91 {COMPANY_INFO.secondaryPhone}
-            </a>
+              {COMPANY_INFO.primaryPhone ? `+91 ${COMPANY_INFO.primaryPhone}` : '+91 XXXXX-XXXXX'}
+            </span>
           </div>
         </div>
       </div>
@@ -78,19 +65,14 @@ export default function Header() {
           {/* Brand */}
           <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
             <div
-              className="w-11 h-11 rounded-2xl flex items-center justify-center overflow-hidden flex-shrink-0 shadow-sm border border-indigo-100 transition group-hover:shadow-md"
-              style={{ background: 'linear-gradient(135deg,#4f46e5,#7c3aed)' }}
+              className="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 border-2 border-dashed border-indigo-400 bg-indigo-50 text-indigo-700 font-black text-[9px] text-center leading-tight px-1 transition group-hover:bg-indigo-100"
             >
-              <img
-                src={COMPANY_INFO.logoEmblem}
-                alt="LineStitch Factory"
-                className="w-full h-full object-cover rounded-2xl opacity-90"
-              />
+              YOUR LOGO
             </div>
             <div className="hidden sm:block">
               <div className="flex items-center gap-2">
                 <span className="text-base font-black tracking-tight text-slate-900 group-hover:text-indigo-700 transition leading-none">
-                  LineStitch Factory
+                  {COMPANY_INFO.name}
                 </span>
                 <span
                   className="text-[10px] font-black px-1.5 py-0.5 rounded-md border leading-none"
@@ -100,7 +82,7 @@ export default function Header() {
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 font-medium mt-0.5 leading-none">
-                Garment Manufacturing & Wholesale
+                {COMPANY_INFO.tagline}
               </p>
             </div>
           </Link>

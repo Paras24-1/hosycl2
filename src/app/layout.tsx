@@ -5,9 +5,9 @@ import { AuthProvider } from '@/context/AuthContext';
 import LayoutShell from '@/components/LayoutShell';
 
 export const metadata: Metadata = {
-  title: 'LineStitch Factory | Ludhiana Winterwear Manufacturer & Digital Wholesale Showroom',
+  title: 'Your Business Name | Production ERP & Digital Showroom',
   description:
-    'Official Digital Wholesale Showroom of LineStitch Factory (Est. 2004). Direct Ludhiana manufacturers of Gents, Ladies & Kids Winterwear with backward integrated fabric manufacturing.',
+    'Factory Production ERP, Fabric & Warehouse Stock, Product Master, Day Book & Digital Wholesale Showroom.',
 };
 
 export default function RootLayout({

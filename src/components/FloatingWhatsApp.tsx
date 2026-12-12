@@ -52,18 +52,14 @@ export default function FloatingWhatsApp() {
           {/* Header */}
           <div className="bg-emerald-600 p-4 text-white flex justify-between items-center">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-full bg-white/20 p-1 flex items-center justify-center">
-                <img 
-                  src={COMPANY_INFO.logoEmblem} 
-                  alt="DSB" 
-                  className="w-full h-full rounded-full object-cover"
-                />
+              <div className="w-10 h-10 rounded-full bg-white/20 border border-dashed border-white/60 flex items-center justify-center text-[8px] font-black text-center leading-tight px-1">
+                YOUR LOGO
               </div>
               <div>
-                <h4 className="font-extrabold text-sm leading-tight">LineStitch Factory</h4>
+                <h4 className="font-extrabold text-sm leading-tight">{COMPANY_INFO.name}</h4>
                 <p className="text-[11px] text-emerald-100 flex items-center gap-1 mt-0.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-                  Direct Wholesale Sales (Online)
+                  Direct Sales Support
                 </p>
               </div>
             </div>

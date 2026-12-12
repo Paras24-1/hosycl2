@@ -9,31 +9,31 @@ export const ALL_PRODUCTS: Product[] = (productsData as Product[]).map((p, idx) 
 export const CATEGORIES = [
   {
     slug: 'all',
-    name: 'All Winterwear',
+    name: 'All Products',
     shortName: 'All',
     count: ALL_PRODUCTS.length,
-    description: 'Complete 2026/27 Winter Wholesale Range'
+    description: 'Complete Product Catalog'
   },
   {
     slug: 'gents',
-    name: 'Gents Collection',
-    shortName: 'Gents',
+    name: 'Category 1',
+    shortName: 'Category 1',
     count: ALL_PRODUCTS.filter(p => p.category_slug === 'gents').length,
-    description: 'Heavy & Halka Foma, Fleece, Windcheaters & Jackets'
+    description: 'Custom Product Line 1'
   },
   {
     slug: 'ladies',
-    name: 'Ladies Collection',
-    shortName: 'Ladies',
+    name: 'Category 2',
+    shortName: 'Category 2',
     count: ALL_PRODUCTS.filter(p => p.category_slug === 'ladies').length,
-    description: 'Cardigans, Hair Knits, Heavy Foma, Fleece & TPU'
+    description: 'Custom Product Line 2'
   },
   {
     slug: 'kids',
-    name: 'Kids & Boys Wear',
-    shortName: 'Kids & Boys',
+    name: 'Category 3',
+    shortName: 'Category 3',
     count: ALL_PRODUCTS.filter(p => p.category_slug === 'kids').length,
-    description: 'Boys Foma Heavy, Windcheaters, Bhalu Rompers & Sets'
+    description: 'Custom Product Line 3'
   }
 ];
 
