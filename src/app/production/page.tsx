@@ -406,6 +406,34 @@ export default function ProductionPage() {
   const [isSavingProduct, setIsSavingProduct] = useState(false);
   const prodImageInputRef = useRef<HTMLInputElement>(null);
 
+  // Manual Cutting Lot Modal
+  const [showManualLotModal, setShowManualLotModal] = useState(false);
+  const [manLotNo, setManLotNo] = useState('');
+  const [manDate, setManDate] = useState(new Date().toISOString().slice(0, 10));
+  const [manBrand, setManBrand] = useState('');
+  const [manCode, setManCode] = useState('');
+  const [manStyleDesc, setManStyleDesc] = useState('');
+  const [manFabricNo, setManFabricNo] = useState('');
+  const [manFabricBatch, setManFabricBatch] = useState('');
+  const [manColour, setManColour] = useState('');
+  const [manWidth, setManWidth] = useState('');
+  const [manRollNo, setManRollNo] = useState('');
+  const [manSizeRatio, setManSizeRatio] = useState<Record<string, string>>({
+    '36': '',
+    '38': '',
+    '40': '',
+    '42': '',
+    '44': '',
+    '46': '',
+  });
+  const [manPieces, setManPieces] = useState('');
+  const [manMaster, setManMaster] = useState('');
+  const [manWorker, setManWorker] = useState('');
+  const [manRate, setManRate] = useState('');
+  const [manAvg, setManAvg] = useState('');
+  const [manStatus, setManStatus] = useState<'cutting' | 'stitching' | 'verified' | 'bagged'>('cutting');
+  const [isSavingManualLot, setIsSavingManualLot] = useState(false);
+
   // Search & Filter
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<'ALL' | 'SPLIT' | 'VERIFIED' | 'STITCHING' | 'HN' | 'CH-2' | 'NF'>('ALL');
@@ -836,6 +864,90 @@ export default function ProductionPage() {
     await fetchData();
   };
 
+  const openManualLotModal = () => {
+    const maxLot = lots.reduce((m, l) => Math.max(m, Number(l.lot_no) || 0), 1000);
+    setManLotNo(String(maxLot + 1));
+    setManDate(new Date().toISOString().slice(0, 10));
+    setManBrand('');
+    setManCode(customProducts[0]?.code || '');
+    setManStyleDesc('');
+    setManFabricNo('');
+    setManFabricBatch('');
+    setManColour('');
+    setManWidth('');
+    setManRollNo('');
+    setManSizeRatio({ '36': '', '38': '', '40': '', '42': '', '44': '', '46': '' });
+    setManPieces('');
+    setManMaster('');
+    setManWorker('');
+    setManRate(customProducts[0]?.job_work_rate ? String(customProducts[0].job_work_rate) : '');
+    setManAvg('');
+    setManStatus('cutting');
+    setShowManualLotModal(true);
+  };
+
+  const handleSaveManualLot = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const ratioObj: Record<string, number> = {};
+    Object.entries(manSizeRatio).forEach(([sz, val]) => {
+      const n = Number(val) || 0;
+      if (n > 0) ratioObj[sz] = n;
+    });
+    const ratioSum = Object.values(ratioObj).reduce((s, v) => s + v, 0);
+    const totalQty = ratioSum > 0 ? ratioSum : (Number(manPieces) || 0);
+    if (!manLotNo.trim() || !manCode.trim() || totalQty <= 0) {
+      showToast('Enter S.No / Lot #, Style Name, and Cut Qty (or Size Ratio)');
+      return;
+    }
+    const rate = Number(manRate) || 0;
+    const lotNum = Number(manLotNo) || Date.now();
+    const sizeLabels = Object.keys(ratioObj);
+    setIsSavingManualLot(true);
+    try {
+      const payload = {
+        lot_no: lotNum,
+        challan_no: lotNum,
+        date: manDate,
+        brand: manBrand.trim(),
+        code: manCode.trim().toUpperCase(),
+        style_description: manStyleDesc.trim(),
+        fabric_no: manFabricNo.trim(),
+        fabric_batch: manFabricBatch.trim(),
+        colour: (manColour.trim() || 'MIX').toUpperCase(),
+        width: manWidth.trim(),
+        roll_no: manRollNo.trim(),
+        size_ratio: ratioObj,
+        size: sizeLabels.length > 0 ? sizeLabels.join(' / ') : 'MIX',
+        pieces: totalQty,
+        given_qty: totalQty,
+        received_qty: manStatus === 'verified' || manStatus === 'bagged' ? totalQty : 0,
+        master: (manMaster.trim() || 'CUTTING MASTER').toUpperCase(),
+        worker_name: (manWorker.trim() || 'UNASSIGNED').toUpperCase(),
+        factory: (manBrand.trim() || 'MAIN').toUpperCase(),
+        stitching_rate: rate,
+        wage_earned: totalQty * rate,
+        avg: manAvg.trim(),
+        weight: 0,
+        status: manStatus,
+      };
+      const res = await fetch('/api/production/lots', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (json.success) {
+        setShowManualLotModal(false);
+        showToast(`Saved Lot #${lotNum} (${totalQty} pcs)`);
+        await fetchData();
+      } else {
+        showToast(json.error || 'Could not save lot');
+      }
+    } finally {
+      setIsSavingManualLot(false);
+    }
+  };
+
   useEffect(() => { fetchData(); }, []);
 
   // OCR
@@ -1203,6 +1315,15 @@ export default function ProductionPage() {
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Refresh</span>
+              </button>
+              <button
+                onClick={openManualLotModal}
+                className="flex items-center gap-1.5 text-xs font-bold px-2.5 sm:px-3.5 py-1.5 rounded-lg text-white transition"
+                style={{ background: 'linear-gradient(135deg,#10b981,#059669)' }}
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Add Lot</span>
+                <span className="sm:hidden">Lot</span>
               </button>
               {activeView === 'list' && (
                 <button
@@ -3998,6 +4119,160 @@ export default function ProductionPage() {
                   <button type="button" onClick={() => setShowAddFabVendorModal(false)} className="flex-1 py-2.5 rounded-xl border border-slate-200 font-semibold text-slate-600">Cancel</button>
                   <button type="submit" disabled={isSavingFabVendor} className="flex-1 py-2.5 rounded-xl text-white font-bold bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60">
                     {isSavingFabVendor ? 'Saving…' : 'Save Vendor'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+
+        {/* Manual Cutting Lot Entry Modal */}
+        {showManualLotModal && (
+          <div className="fixed inset-0 z-[220] flex items-center justify-center p-3 sm:p-4" style={{ background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(4px)' }}>
+            <div className="w-full max-w-lg rounded-2xl border overflow-hidden bg-white shadow-2xl" style={{ borderColor: '#e5e7eb' }}>
+              <div className="px-5 py-4 border-b flex items-center justify-between" style={{ background: '#0a0e1a' }}>
+                <div>
+                  <div className="text-sm font-bold text-white">Add Cutting Lot Manually</div>
+                  <div className="text-[11px] text-emerald-300">Cutting Format: S.No, Brand, Style, Fabric, Colour &amp; Size Ratio</div>
+                </div>
+                <button onClick={() => setShowManualLotModal(false)}><X className="w-4 h-4 text-slate-400 hover:text-white" /></button>
+              </div>
+              <form onSubmit={handleSaveManualLot} className="p-4 sm:p-5 space-y-3 max-h-[82vh] overflow-y-auto text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  <div>
+                    <label className="font-semibold text-slate-700 mb-1 block">S. No. / Lot # *</label>
+                    <input type="number" required value={manLotNo} onChange={(e) => setManLotNo(e.target.value)} placeholder="1096" className="w-full px-3 py-2 rounded-xl border font-mono font-bold" style={{ borderColor: '#e5e7eb' }} />
+                  </div>
+                  <div>
+                    <label className="font-semibold text-slate-700 mb-1 block">Date</label>
+                    <input type="date" value={manDate} onChange={(e) => setManDate(e.target.value)} className="w-full px-3 py-2 rounded-xl border" style={{ borderColor: '#e5e7eb' }} />
+                  </div>
+                  <div className="col-span-2 sm:col-span-1">
+                    <label className="font-semibold text-slate-700 mb-1 block">Brand</label>
+                    <input value={manBrand} onChange={(e) => setManBrand(e.target.value)} placeholder="e.g. Weekdays" className="w-full px-3 py-2 rounded-xl border" style={{ borderColor: '#e5e7eb' }} />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="font-semibold text-slate-700 mb-1 block">Style Name / Code *</label>
+                    <input
+                      required
+                      list="prod-master-codes"
+                      value={manCode}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setManCode(v);
+                        const match = customProducts.find((p) => p.code.toUpperCase() === v.trim().toUpperCase());
+                        if (match && match.job_work_rate) setManRate(String(match.job_work_rate));
+                      }}
+                      placeholder="e.g. W.D.M. P#006"
+                      className="w-full px-3 py-2 rounded-xl border font-mono font-bold"
+                      style={{ borderColor: '#e5e7eb' }}
+                    />
+                    <datalist id="prod-master-codes">
+                      {customProducts.map((p) => (
+                        <option key={p.id} value={p.code}>{p.name}</option>
+                      ))}
+                    </datalist>
+                  </div>
+                  <div>
+                    <label className="font-semibold text-slate-700 mb-1 block">Style Description</label>
+                    <input value={manStyleDesc} onChange={(e) => setManStyleDesc(e.target.value)} placeholder="e.g. Bottom Rib" className="w-full px-3 py-2 rounded-xl border" style={{ borderColor: '#e5e7eb' }} />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div>
+                    <label className="font-semibold text-slate-700 mb-1 block">Fabric No.</label>
+                    <input value={manFabricNo} onChange={(e) => setManFabricNo(e.target.value)} placeholder="e.g. 4way" className="w-full px-3 py-2 rounded-xl border" style={{ borderColor: '#e5e7eb' }} />
+                  </div>
+                  <div>
+                    <label className="font-semibold text-slate-700 mb-1 block">Fabric Batch</label>
+                    <input value={manFabricBatch} onChange={(e) => setManFabricBatch(e.target.value)} placeholder="#006" className="w-full px-3 py-2 rounded-xl border" style={{ borderColor: '#e5e7eb' }} />
+                  </div>
+                  <div>
+                    <label className="font-semibold text-slate-700 mb-1 block">Colour *</label>
+                    <input required value={manColour} onChange={(e) => setManColour(e.target.value)} placeholder="e.g. Black" className="w-full px-3 py-2 rounded-xl border font-semibold" style={{ borderColor: '#e5e7eb' }} />
+                  </div>
+                  <div>
+                    <label className="font-semibold text-slate-700 mb-1 block">Width / Roll</label>
+                    <input value={manRollNo} onChange={(e) => setManRollNo(e.target.value)} placeholder="Roll #" className="w-full px-3 py-2 rounded-xl border" style={{ borderColor: '#e5e7eb' }} />
+                  </div>
+                </div>
+
+                <div className="rounded-xl p-3 bg-slate-50 border" style={{ borderColor: '#e5e7eb' }}>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="font-bold text-slate-700">Size Ratio (18–48)</span>
+                    <span className="text-[11px] font-black text-emerald-700">
+                      Sum: {Object.values(manSizeRatio).reduce((s, v) => s + (Number(v) || 0), 0)} pcs
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                    {Object.keys(manSizeRatio).map((sz) => (
+                      <div key={sz}>
+                        <label className="text-[10px] font-bold text-slate-500 block text-center mb-0.5">{sz}</label>
+                        <input
+                          type="number"
+                          min="0"
+                          value={manSizeRatio[sz]}
+                          onChange={(e) => setManSizeRatio((prev) => ({ ...prev, [sz]: e.target.value }))}
+                          placeholder="0"
+                          className="w-full px-2 py-1.5 rounded-lg border text-center font-bold bg-white"
+                          style={{ borderColor: '#e5e7eb' }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div>
+                    <label className="font-semibold text-slate-700 mb-1 block">Or Total Qty</label>
+                    <input
+                      type="number"
+                      min="1"
+                      value={manPieces}
+                      onChange={(e) => setManPieces(e.target.value)}
+                      placeholder="Auto from ratio"
+                      className="w-full px-3 py-2 rounded-xl border font-bold"
+                      style={{ borderColor: '#e5e7eb' }}
+                    />
+                  </div>
+                  <div>
+                    <label className="font-semibold text-slate-700 mb-1 block">Cutting Master</label>
+                    <input value={manMaster} onChange={(e) => setManMaster(e.target.value)} placeholder="Master name" className="w-full px-3 py-2 rounded-xl border" style={{ borderColor: '#e5e7eb' }} />
+                  </div>
+                  <div>
+                    <label className="font-semibold text-slate-700 mb-1 block">Tailor / Line</label>
+                    <input value={manWorker} onChange={(e) => setManWorker(e.target.value)} placeholder="Worker name" className="w-full px-3 py-2 rounded-xl border" style={{ borderColor: '#e5e7eb' }} />
+                  </div>
+                  <div>
+                    <label className="font-semibold text-slate-700 mb-1 block">Rate (₹/pc)</label>
+                    <input type="number" step="0.5" min="0" value={manRate} onChange={(e) => setManRate(e.target.value)} placeholder="0" className="w-full px-3 py-2 rounded-xl border font-bold" style={{ borderColor: '#e5e7eb' }} />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="font-semibold text-slate-700 mb-1 block">Avg.</label>
+                    <input value={manAvg} onChange={(e) => setManAvg(e.target.value)} placeholder="Optional" className="w-full px-3 py-2 rounded-xl border" style={{ borderColor: '#e5e7eb' }} />
+                  </div>
+                  <div>
+                    <label className="font-semibold text-slate-700 mb-1 block">Stage</label>
+                    <select value={manStatus} onChange={(e) => setManStatus(e.target.value as any)} className="w-full px-3 py-2 rounded-xl border bg-white font-semibold" style={{ borderColor: '#e5e7eb' }}>
+                      <option value="cutting">Cutting</option>
+                      <option value="stitching">Stitching</option>
+                      <option value="verified">Verified</option>
+                      <option value="bagged">Bagged</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="flex gap-3 pt-2">
+                  <button type="button" onClick={() => setShowManualLotModal(false)} className="flex-1 py-2.5 rounded-xl border font-semibold text-slate-600" style={{ borderColor: '#e5e7eb' }}>Cancel</button>
+                  <button type="submit" disabled={isSavingManualLot} className="flex-1 py-2.5 rounded-xl text-white font-bold disabled:opacity-60" style={{ background: 'linear-gradient(135deg,#10b981,#059669)' }}>
+                    {isSavingManualLot ? 'Saving…' : 'Save Lot'}
                   </button>
                 </div>
               </form>
