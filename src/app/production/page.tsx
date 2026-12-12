@@ -1528,7 +1528,7 @@ export default function ProductionPage() {
           ══════════════════════════════════════════════════════════════════ */}
           {!loading && activeView === 'kanban' && (
             <div className="px-3 sm:px-6 pb-8 pt-4">
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {[
                   { key: 'cutting', label: 'Cutting', color: '#f59e0b', bg: '#fffbeb', border: '#fde68a' },
                   { key: 'stitching', label: 'Stitching', color: '#8b5cf6', bg: '#f5f3ff', border: '#ddd6fe' },
@@ -1773,7 +1773,7 @@ export default function ProductionPage() {
           {!loading && activeView === 'wages' && (
             <div className="px-3 sm:px-6 pb-8 pt-4 space-y-4">
               {/* Summary Bar */}
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                 {[
                   { label: 'Total Earned', value: `₹${totalWagesEarned.toLocaleString('en-IN')}`, color: '#6366f1', bg: '#eef2ff' },
                   { label: 'Total Paid', value: `₹${totalWagesPaid.toLocaleString('en-IN')}`, color: '#10b981', bg: '#f0fdf4' },
@@ -3054,9 +3054,9 @@ export default function ProductionPage() {
               VIEW: ASSISTANT
           ══════════════════════════════════════════════════════════════════ */}
           {!loading && activeView === 'assistant' && (
-            <div className="px-3 sm:px-6 pb-6 pt-4 flex gap-5 h-[calc(100vh-200px)]">
+            <div className="px-3 sm:px-6 pb-24 lg:pb-6 pt-4 flex flex-col lg:flex-row gap-4 lg:gap-5 lg:h-[calc(100vh-200px)]">
               {/* Chat Panel */}
-              <div className="flex-1 flex flex-col rounded-2xl border overflow-hidden" style={{ background: '#fff', borderColor: '#e5e7eb' }}>
+              <div className="flex-1 min-h-[420px] flex flex-col rounded-2xl border overflow-hidden" style={{ background: '#fff', borderColor: '#e5e7eb' }}>
                 <div className="px-5 py-3.5 border-b flex items-center gap-3" style={{ borderColor: '#f3f4f6', background: 'linear-gradient(135deg,#0a0e1a,#1e293b)' }}>
                   <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
                     <Bot className="w-4 h-4 text-white" />
@@ -3113,7 +3113,7 @@ export default function ProductionPage() {
                       value={chatInput}
                       onChange={e => setChatInput(e.target.value)}
                       onKeyDown={e => e.key === 'Enter' && !e.shiftKey && handleAskAssistant()}
-                      placeholder="Ask: Sotam ka hisaab kya hai?"
+                      placeholder="Ask: Show pending lots or total wages"
                       className="flex-1 px-4 py-2.5 text-xs rounded-xl border outline-none focus:ring-2 focus:ring-indigo-200"
                       style={{ borderColor: '#e5e7eb', fontSize: 12 }}
                     />
@@ -3130,19 +3130,19 @@ export default function ProductionPage() {
               </div>
 
               {/* Quick Queries */}
-              <div className="w-64 flex flex-col gap-4">
+              <div className="w-full lg:w-64 flex-shrink-0 flex flex-col gap-4">
                 <div className="rounded-2xl border p-4" style={{ background: '#fff', borderColor: '#e5e7eb' }}>
                   <div className="text-xs font-bold text-slate-900 mb-3">Quick Queries</div>
-                  <div className="space-y-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
                     {[
-                      'How much do I owe Sotam?',
+                      'Show pending lots',
                       'Show all verified lots',
                       'Who are the top 5 tailors?',
                       'Total pending wages',
-                      'Harinath ka hisaab dikhao',
+                      'Show today\'s production output',
                       'Which lots are stitching stage?',
                       'Split lot details',
-                      'Factory HN production today',
+                      'Show fabric stock summary',
                     ].map((q, i) => (
                       <button
                         key={i}
@@ -3758,7 +3758,7 @@ export default function ProductionPage() {
                   <label className="text-xs font-semibold text-slate-700 mb-1 block">Fabric Name / Quality</label>
                   <input value={fabName} onChange={(e) => setFabName(e.target.value)} placeholder="e.g. 270 GSM Cotton Fleece Black" className="w-full px-3 py-2 text-xs rounded-xl border" style={{ borderColor: '#e5e7eb' }} />
                 </div>
-                <div className="grid grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <div>
                     <label className="text-xs font-semibold text-slate-700 mb-1 block">Unit</label>
                     <select value={fabUnit} onChange={(e) => setFabUnit(e.target.value as any)} className="w-full px-2.5 py-2 text-xs font-bold rounded-xl border bg-white" style={{ borderColor: '#e5e7eb' }}>
@@ -4006,7 +4006,7 @@ export default function ProductionPage() {
         )}
 
         {/* Mobile Bottom Navigation Bar */}
-        <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 flex justify-around py-1.5 px-1 shadow-lg">
+        <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 flex justify-around py-1.5 px-1 pb-safe shadow-lg">
           {[
             { id: 'overview', label: 'Home', icon: Gauge },
             { id: 'list', label: 'Lots', icon: List },

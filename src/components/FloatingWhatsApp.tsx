@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { COMPANY_INFO } from '@/data/company';
 import { 
   MessageSquare, 
@@ -14,7 +15,16 @@ import {
 } from 'lucide-react';
 
 export default function FloatingWhatsApp() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+
+  if (
+    pathname?.startsWith('/production') ||
+    pathname?.startsWith('/dispatch') ||
+    pathname?.startsWith('/line-production')
+  ) {
+    return null;
+  }
 
   const quickOptions = [
     {
