@@ -5,9 +5,9 @@ import { AuthProvider } from '@/context/AuthContext';
 import LayoutShell from '@/components/LayoutShell';
 
 export const metadata: Metadata = {
-  title: 'DS Bajaj & Sons | Ludhiana Winterwear Manufacturer & Digital Wholesale Showroom',
+  title: 'LineStitch Factory | Ludhiana Winterwear Manufacturer & Digital Wholesale Showroom',
   description:
-    'Official Digital Wholesale Showroom of DS Bajaj & Sons (Est. 2004). Direct Ludhiana manufacturers of Gents, Ladies & Kids Winterwear with backward integrated fabric manufacturing.',
+    'Official Digital Wholesale Showroom of LineStitch Factory (Est. 2004). Direct Ludhiana manufacturers of Gents, Ladies & Kids Winterwear with backward integrated fabric manufacturing.',
 };
 
 export default function RootLayout({

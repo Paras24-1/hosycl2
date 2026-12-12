@@ -245,22 +245,15 @@ export default function LineProductionDemoPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toast, setToast] = useState('');
 
-  const [challans, setChallans] = useState<ChallanRecord[]>([SAMPLE_CHALLAN_1096]);
+  const [challans, setChallans] = useState<ChallanRecord[]>([]);
   const [operations, setOperations] = useState<OperationRate[]>(DEFAULT_OPERATIONS);
-  const [payments, setPayments] = useState<OperatorPayment[]>(SAMPLE_PAYMENTS);
-  const [attendance, setAttendance] = useState<AttendanceRecord[]>(SAMPLE_ATTENDANCE);
+  const [payments, setPayments] = useState<OperatorPayment[]>([]);
+  const [attendance, setAttendance] = useState<AttendanceRecord[]>([]);
   const [geofence, setGeofence] = useState<FactoryGeofence>(DEFAULT_GEOFENCE);
-  const [selectedChallanId, setSelectedChallanId] = useState<string>('CH-1096');
+  const [selectedChallanId, setSelectedChallanId] = useState<string>('');
 
   // Attendance Punch States (Secret PIN + Real GPS)
-  const [attEmployees, setAttEmployees] = useState<{ id: string; name: string; pin: string }[]>([
-    { id: 'emp-1', name: 'Suman', pin: '1111' },
-    { id: 'emp-2', name: 'Khushboo', pin: '2222' },
-    { id: 'emp-3', name: 'Supriya', pin: '3333' },
-    { id: 'emp-4', name: 'Urmila', pin: '4444' },
-    { id: 'emp-5', name: 'Laxmi', pin: '5555' },
-    { id: 'emp-6', name: 'Anjali', pin: '6666' },
-  ]);
+  const [attEmployees, setAttEmployees] = useState<{ id: string; name: string; pin: string }[]>([]);
   const [attPinInput, setAttPinInput] = useState('');
   const [newAttEmpName, setNewAttEmpName] = useState('');
   const [newAttEmpPin, setNewAttEmpPin] = useState('');

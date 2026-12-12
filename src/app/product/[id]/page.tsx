@@ -72,7 +72,7 @@ export default function ProductDetailPage() {
     if (navigator.share) {
       navigator.share({
         title: product.title,
-        text: `Check out ${product.title} (Wholesale: ₹${selectedSizeObj.price} / pc) from DS Bajaj & Sons:`,
+        text: `Check out ${product.title} (Wholesale: ₹${selectedSizeObj.price} / pc) from LineStitch Factory:`,
         url: window.location.href,
       }).catch(() => {});
     } else {
@@ -82,7 +82,7 @@ export default function ProductDetailPage() {
     }
   };
 
-  const whatsappMessage = `Hello DS Bajaj & Sons! I want to book wholesale stock for "${product.title}".
+  const whatsappMessage = `Hello LineStitch Factory! I want to book wholesale stock for "${product.title}".
 • Selected Size: ${selectedSizeObj.size}
 • Exact Wholesale Rate: ₹${selectedSizeObj.price} / piece
 • Order Quantity: ${quantity} pcs (Est: ₹${(selectedSizeObj.price * quantity).toLocaleString('en-IN')})

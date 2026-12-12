@@ -65,7 +65,7 @@ export default function HomePage() {
                 Manufacturer
               </h1>
               <p className="mt-4 text-slate-400 text-base sm:text-lg leading-relaxed max-w-lg">
-                DS Bajaj & Sons — <strong className="text-white">Gents, Ladies & Kids</strong> winterwear with complete backward integration. In-house fabric knitting & stitching, direct from our factory in Ludhiana.
+                LineStitch Factory — <strong className="text-white">Gents, Ladies & Kids</strong> winterwear with complete backward integration. In-house fabric knitting & stitching, direct from our factory in Ludhiana.
               </p>
             </div>
 
@@ -102,7 +102,7 @@ export default function HomePage() {
               </Link>
               <a
                 href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
-                  'Hello DS Bajaj & Sons! I opened your digital showroom and would like your 2026/27 wholesale prices.'
+                  'Hello LineStitch Factory! I opened your digital showroom and would like your 2026/27 wholesale prices.'
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -142,7 +142,7 @@ export default function HomePage() {
               >
                 <img
                   src={COMPANY_INFO.logoEmblem}
-                  alt="DS Bajaj & Sons"
+                  alt="LineStitch Factory"
                   className="w-3/4 h-3/4 object-contain drop-shadow-2xl"
                 />
                 {/* Floating badges */}
@@ -156,7 +156,7 @@ export default function HomePage() {
                   className="absolute bottom-5 left-5 px-3 py-1.5 rounded-xl text-xs font-semibold text-white border"
                   style={{ background: 'rgba(0,0,0,0.5)', borderColor: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(8px)' }}
                 >
-                  🏭 Hazuri Road, Ludhiana
+                  🏭 Manufacturing Unit
                 </div>
               </div>
 
@@ -365,7 +365,7 @@ export default function HomePage() {
               Complete Backward Integration
             </h2>
             <p className="text-sm text-slate-400 mt-3 leading-relaxed">
-              Unlike traders & middlemen, <strong className="text-white">DS Bajaj & Sons</strong> controls every step — from raw yarn knitting to the finished, packed garment.
+              Unlike traders & middlemen, <strong className="text-white">LineStitch Factory</strong> controls every step — from raw yarn knitting to the finished, packed garment.
             </p>
           </div>
 
@@ -525,7 +525,7 @@ export default function HomePage() {
                 Open on Google Maps
               </a>
               <a
-                href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent('Hello DS Bajaj & Sons! I am planning to visit your Ludhiana showroom. Please share your location.')}`}
+                href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent('Hello LineStitch Factory! I am planning to visit your Ludhiana showroom. Please share your location.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white transition"
@@ -543,9 +543,9 @@ export default function HomePage() {
             style={{ background: '#f8fafc', borderColor: '#e5e7eb' }}
           >
             <div className="max-w-sm w-full rounded-2xl overflow-hidden shadow-md border" style={{ borderColor: '#e5e7eb' }}>
-              <img src={COMPANY_INFO.visitingCard} alt="DS Bajaj & Sons Visiting Card" className="w-full h-auto object-contain" />
+              <img src={COMPANY_INFO.visitingCard} alt="LineStitch Factory Visiting Card" className="w-full h-auto object-contain" />
               <div className="p-3 text-center border-t" style={{ borderColor: '#e5e7eb', background: '#fff' }}>
-                <p className="text-[11px] text-slate-500 font-semibold">Official Visiting Card · Old Madhopuri Chowk, Ludhiana</p>
+                <p className="text-[11px] text-slate-500 font-semibold">Official Visiting Card · Main Unit, Ludhiana</p>
               </div>
             </div>
           </div>
@@ -634,7 +634,7 @@ export default function HomePage() {
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <a
-                href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent('Hello DS Bajaj & Sons! I want to discuss wholesale booking for my shop.')}`}
+                href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent('Hello LineStitch Factory! I want to discuss wholesale booking for my shop.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-black text-sm text-emerald-900 shadow-xl transition hover:shadow-2xl hover:-translate-y-0.5"

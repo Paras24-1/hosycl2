@@ -67,7 +67,7 @@ export default function QuotationPage() {
     ).join('\n');
 
     const whatsappMessage = `*WHOLESALE QUOTATION ENQUIRY [${generatedRef}]*
-*DS Bajaj & Sons — Ludhiana*
+*LineStitch Factory — Ludhiana*
 
 *Buyer Details:*
 • Name: ${buyerName || 'Not specified'}
@@ -104,7 +104,7 @@ Please confirm ready stock, color sets, and dispatch timeframe.`;
             Quotation Submitted Successfully!
           </h2>
           <p className="text-sm text-slate-600 max-w-md mx-auto">
-            Your quotation details have been dispatched to the DS Bajaj & Sons sales desk via WhatsApp. Our team will verify ready stock and share the proforma invoice promptly.
+            Your quotation details have been dispatched to the LineStitch Factory sales desk via WhatsApp. Our team will verify ready stock and share the proforma invoice promptly.
           </p>
         </div>
 
@@ -275,7 +275,7 @@ Please confirm ready stock, color sets, and dispatch timeframe.`;
               <span>Free Wholesale Parcel Packing Included</span>
             </p>
             <p>
-              DS Bajaj & Sons is responsible for parcel delivery up to the Ludhiana transport booking office. Destination freight payable on delivery.
+              LineStitch Factory is responsible for parcel delivery up to the Ludhiana transport booking office. Destination freight payable on delivery.
             </p>
           </div>
         </div>

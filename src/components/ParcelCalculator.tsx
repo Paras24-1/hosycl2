@@ -56,7 +56,7 @@ export default function ParcelCalculator() {
   );
   const avgRate = Math.round(totalAmount / current.totalPieces);
 
-  const whatsappMessage = `Hello DS Bajaj & Sons! I want to book the Baby Bhalu Suit ${current.name} (${current.totalPieces} pieces).
+  const whatsappMessage = `Hello LineStitch Factory! I want to book the Baby Bhalu Suit ${current.name} (${current.totalPieces} pieces).
 • Estimated Total: ₹${totalAmount.toLocaleString('en-IN')} (Avg: ₹${avgRate}/pc)
 • Sizes: 22, 26, 32 (Assorted Designs & Colours)
 • Free Wholesale Packing included.

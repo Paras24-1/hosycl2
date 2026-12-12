@@ -45,7 +45,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     setTimeout(() => setAdded(false), 2000);
   };
 
-  const whatsappMessage = `Hello DS Bajaj & Sons! I am viewing "${product.title}" on your digital showroom.
+  const whatsappMessage = `Hello LineStitch Factory! I am viewing "${product.title}" on your digital showroom.
 • Size: ${selectedSizeObj.size}
 • Exact Wholesale Rate: ₹${selectedSizeObj.price} / pc
 • GSM / Spec: ${product.gsm}

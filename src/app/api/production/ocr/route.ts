@@ -121,7 +121,7 @@ export async function POST(req: Request) {
 
     if (base64Data && GEMINI_API_KEY) {
       try {
-        const prompt = `You are an expert production clerk for DS Bajaj & Sons, a garment manufacturing factory in Ludhiana, Punjab.
+        const prompt = `You are an expert production clerk for LineStitch Factory, a garment manufacturing factory in Ludhiana, Punjab.
 Examine this handwritten factory Lot Register sheet carefully.
 
 Columns on the register sheet:

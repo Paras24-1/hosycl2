@@ -20,22 +20,22 @@ export default function FloatingWhatsApp() {
     {
       label: 'Request Complete 2026/27 Price List',
       icon: FileSpreadsheet,
-      text: 'Hello DS Bajaj & Sons! I am a garment retailer/wholesaler. Please share your complete 2026/27 wholesale catalog and price list.'
+      text: 'Hello LineStitch Factory! I am a garment retailer/wholesaler. Please share your complete 2026/27 wholesale catalog and price list.'
     },
     {
       label: 'Wholesale Booking & Dispatch Terms',
       icon: Package,
-      text: 'Hello DS Bajaj & Sons! I would like to place a wholesale order. Please guide me through your booking process and transport dispatch.'
+      text: 'Hello LineStitch Factory! I would like to place a wholesale order. Please guide me through your booking process and transport dispatch.'
     },
     {
       label: 'Inquire About Baby Bhalu Suit Parcels',
       icon: Sparkles,
-      text: 'Hello DS Bajaj & Sons! I want details and rates for the Baby Bhalu Suit bundle parcels (Sample/Small/Regular Parcel).'
+      text: 'Hello LineStitch Factory! I want details and rates for the Baby Bhalu Suit bundle parcels (Sample/Small/Regular Parcel).'
     },
     {
       label: 'Speak to Owner / Sales Team',
       icon: Phone,
-      text: 'Hello DS Bajaj & Sons! I want to speak with your wholesale manager regarding an upcoming bulk purchase.'
+      text: 'Hello LineStitch Factory! I want to speak with your wholesale manager regarding an upcoming bulk purchase.'
     }
   ];
 
@@ -60,7 +60,7 @@ export default function FloatingWhatsApp() {
                 />
               </div>
               <div>
-                <h4 className="font-extrabold text-sm leading-tight">DS Bajaj & Sons</h4>
+                <h4 className="font-extrabold text-sm leading-tight">LineStitch Factory</h4>
                 <p className="text-[11px] text-emerald-100 flex items-center gap-1 mt-0.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
                   Direct Wholesale Sales (Online)
@@ -110,7 +110,7 @@ export default function FloatingWhatsApp() {
               <Phone className="w-3.5 h-3.5 text-emerald-600" />
               <span>Call: +91 {COMPANY_INFO.primaryPhone}</span>
             </a>
-            <span className="text-[10px] text-slate-400">Hazuri Rd, Ludhiana</span>
+            <span className="text-[10px] text-slate-400">Manufacturing Unit</span>
           </div>
         </div>
       )}

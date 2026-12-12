@@ -34,7 +34,7 @@ export async function POST(req: Request) {
 
     // Command handling: /start or /help
     if (q === '/start' || q === '/help') {
-      reply = `👋 *DS Bajaj & Sons - Factory Operations Assistant*\n\n` +
+      reply = `👋 *LineStitch Factory - Factory Operations Assistant*\n\n` +
         `I am your production & labour accounting bot. You can ask me questions in plain English or Hindi:\n\n` +
         `💬 *Try asking:*\n` +
         `• _"How much do I owe Sotam this month?"_\n` +
@@ -124,7 +124,7 @@ export async function POST(req: Request) {
         const totalWeight = lots.reduce((a: number, b: any) => a + (Number(b.weight) || 0), 0);
         const totalWages = lots.reduce((a: number, b: any) => a + (Number(b.wage_earned) || 0), 0);
 
-        reply = `🏭 *DS Bajaj & Sons Production Status*\n\n` +
+        reply = `🏭 *LineStitch Factory Production Status*\n\n` +
           `• *Total Lots Recorded:* ${totalLots}\n` +
           `• *Total Finished Production:* ${totalPcs.toLocaleString('en-IN')} pcs\n` +
           `• *Total Fabric Processed:* ${totalWeight.toFixed(2)} kg\n` +

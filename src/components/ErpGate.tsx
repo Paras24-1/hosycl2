@@ -94,7 +94,7 @@ export default function ErpGate({
               </span>
             </div>
             <h1 className="text-2xl font-black tracking-tight text-white">
-              DS Bajaj ERP Suite
+              Factory ERP Suite
             </h1>
             <p className="text-xs text-slate-400 max-w-xs mx-auto">
               Confidential Factory Lot Registers, Labour Wages, Bag Challans &amp; Party Ledgers

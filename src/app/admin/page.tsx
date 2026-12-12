@@ -186,7 +186,7 @@ export default function AdminPage() {
             <span className="bg-amber-500 text-slate-950 text-[10px] font-black uppercase px-2 py-0.5 rounded">
               Owner Portal
             </span>
-            <span className="text-xs text-slate-400">DS Bajaj & Sons Management System</span>
+            <span className="text-xs text-slate-400">LineStitch Factory Management System</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
             Wholesale Administration Console
@@ -552,7 +552,7 @@ export default function AdminPage() {
 
                     <a
                       href={`https://wa.me/91${enq.phone}?text=${encodeURIComponent(
-                        `Hello ${enq.buyerName}! This is DS Bajaj & Sons Ludhiana regarding your quotation reference ${enq.id}.`
+                        `Hello ${enq.buyerName}! This is LineStitch Factory Ludhiana regarding your quotation reference ${enq.id}.`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"

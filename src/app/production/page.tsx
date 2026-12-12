@@ -95,19 +95,13 @@ export default function ProductionPage() {
     status: 'Present' | 'Late';
   }>>([]);
   const [geofence, setGeofence] = useState({
-    factory_name: 'DS Bajaj Factory Unit',
+    factory_name: 'Factory Unit',
     lat: 30.901,
     lng: 75.8573,
     radius_m: 150,
     shift_start: '09:30',
   });
-  const [attEmployees, setAttEmployees] = useState<Array<{ id: string; name: string; pin: string }>>([
-    { id: 'emp-1', name: 'Harinath', pin: '1111' },
-    { id: 'emp-2', name: 'Sotam', pin: '2222' },
-    { id: 'emp-3', name: 'Darshan', pin: '3333' },
-    { id: 'emp-4', name: 'Mukesh', pin: '4444' },
-    { id: 'emp-5', name: 'Satpal', pin: '5555' },
-  ]);
+  const [attEmployees, setAttEmployees] = useState<Array<{ id: string; name: string; pin: string }>>([]);
   const [attPinInput, setAttPinInput] = useState('');
   const [newAttEmpName, setNewAttEmpName] = useState('');
   const [newAttEmpPin, setNewAttEmpPin] = useState('');
@@ -285,7 +279,7 @@ export default function ProductionPage() {
   const [chatMessages, setChatMessages] = useState<Array<{ sender: 'user' | 'bot'; text: string; time: string }>>([
     {
       sender: 'bot',
-      text: '🙏 Namaste! I am your DS Bajaj Factory AI Assistant.\n\nI have live access to 45 cutting lots, 44 tailors, and wage ledgers.\n\nAsk me anything:\n• "How much do I owe Sotam?"\n• "Show Harinath output today"\n• "Which lots are stitched by Satpal?"',
+      text: '🙏 Namaste! I am your Factory Production AI Assistant.\n\nI have live access to your cutting lots, tailors, and wage ledgers.\n\nAsk me anything:\n• "Show pending lots"\n• "Show today\'s production output"\n• "Show tailor wage summary"',
       time: 'Just now'
     }
   ]);
@@ -477,7 +471,7 @@ export default function ProductionPage() {
 
   // ─── Page Titles ───────────────────────────────────────────────────────────
   const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
-    overview: { title: 'Production Overview', subtitle: 'Live floor dashboard — DS Bajaj Factory' },
+    overview: { title: 'Production Overview', subtitle: 'Live floor dashboard — Factory Production' },
     list: { title: 'Production Lots', subtitle: `${filteredLots.length} of ${lots.length} lots` },
     kanban: { title: 'Kanban Board', subtitle: 'Drag-view by production stage' },
     scanner: { title: 'AI Scanner Studio', subtitle: 'Scan lot register with Gemini Vision' },
@@ -522,7 +516,7 @@ export default function ProductionPage() {
             </div>
             {!sidebarCollapsed && (
               <div className="ml-3 overflow-hidden">
-                <div className="text-white font-bold text-sm leading-none">DS Bajaj</div>
+                <div className="text-white font-bold text-sm leading-none">LineStitch</div>
                 <div className="text-xs mt-0.5 font-medium" style={{ color: '#6366f1' }}>Factory ERP</div>
               </div>
             )}
@@ -623,7 +617,7 @@ export default function ProductionPage() {
                 </div>
                 <div className="flex-1 overflow-hidden">
                   <div className="text-xs font-semibold text-white/80 leading-none">Manager</div>
-                  <div className="text-[10px] mt-0.5" style={{ color: '#6366f1' }}>DS Bajaj Factory</div>
+                  <div className="text-[10px] mt-0.5" style={{ color: '#6366f1' }}>Factory Production</div>
                 </div>
                 <ShieldCheck className="w-3.5 h-3.5" style={{ color: '#6366f1' }} />
               </div>
@@ -1346,7 +1340,7 @@ export default function ProductionPage() {
                     <Bot className="w-4 h-4 text-white" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-white">DS Bajaj AI Assistant</div>
+                    <div className="text-sm font-bold text-white">Factory AI Assistant</div>
                     <div className="flex items-center gap-1.5 text-[10px]" style={{ color: '#6366f1' }}>
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       Online · Live factory data

@@ -30,7 +30,7 @@ export default function ContactPage() {
     }
 
     const message = `*WHOLESALE SAMPLE / CATALOG ENQUIRY*
-*DS Bajaj & Sons — Ludhiana*
+*LineStitch Factory — Ludhiana*
 
 *Buyer Info:*
 • Name: ${sampleName || 'Direct Retailer'}
@@ -139,14 +139,14 @@ Please share your sample terms, parcel policies, and dispatch details.`;
           <div className="rounded-2xl overflow-hidden border border-slate-300 shadow-sm bg-slate-50">
             <img
               src={COMPANY_INFO.visitingCard}
-              alt="DS Bajaj & Sons Visiting Card"
+              alt="LineStitch Factory Visiting Card"
               className="w-full h-auto object-contain"
             />
           </div>
           <div className="bg-slate-50 p-4 rounded-xl text-xs text-slate-600 space-y-1.5">
             <p className="font-bold text-slate-900">Visiting Ludhiana?</p>
             <p>
-              Hazuri Road is situated next to Old Madhopuri Chowk in the central hosiery market of Ludhiana. Feel free to call us for directions before arriving.
+              Main Industrial Area is situated next to Main Unit in the central hosiery market of Ludhiana. Feel free to call us for directions before arriving.
             </p>
           </div>
         </div>

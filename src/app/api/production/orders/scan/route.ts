@@ -51,7 +51,7 @@ export async function POST(req: Request) {
 
     if (base64Data && GEMINI_API_KEY) {
       try {
-        const prompt = `You are a wholesale sales coordinator at DS Bajaj & Sons, a Ludhiana garment manufacturer.
+        const prompt = `You are a wholesale sales coordinator at LineStitch Factory, a Ludhiana garment manufacturer.
 Examine this handwritten wholesale customer order form / booking paper carefully.
 Extract:
 1. party_name: string (e.g. 'Gupta Traders', 'Mahavir Collection', etc.)

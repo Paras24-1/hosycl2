@@ -83,14 +83,14 @@ export default function Header() {
             >
               <img
                 src={COMPANY_INFO.logoEmblem}
-                alt="DS Bajaj & Sons"
+                alt="LineStitch Factory"
                 className="w-full h-full object-cover rounded-2xl opacity-90"
               />
             </div>
             <div className="hidden sm:block">
               <div className="flex items-center gap-2">
                 <span className="text-base font-black tracking-tight text-slate-900 group-hover:text-indigo-700 transition leading-none">
-                  DS Bajaj & Sons
+                  LineStitch Factory
                 </span>
                 <span
                   className="text-[10px] font-black px-1.5 py-0.5 rounded-md border leading-none"
@@ -100,7 +100,7 @@ export default function Header() {
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 font-medium mt-0.5 leading-none">
-                Hazuri Road, Ludhiana · Since 2004
+                Garment Manufacturing & Wholesale
               </p>
             </div>
           </Link>
@@ -178,7 +178,7 @@ export default function Header() {
           <div className="flex items-center gap-2 flex-shrink-0">
             <a
               href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
-                'Hello DS Bajaj & Sons! I am a wholesale buyer visiting your digital showroom. Please share your 2026/27 price list and booking details.'
+                'Hello LineStitch Factory! I am a wholesale buyer visiting your digital showroom. Please share your 2026/27 price list and booking details.'
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -270,7 +270,7 @@ export default function Header() {
 
             <div className="pt-2 grid grid-cols-2 gap-2">
               <a
-                href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent('Hello DS Bajaj & Sons! I want to inquire about wholesale booking.')}`}
+                href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent('Hello LineStitch Factory! I want to inquire about wholesale booking.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-white text-sm font-bold"

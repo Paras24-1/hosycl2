@@ -76,11 +76,11 @@ export default function Footer() {
           <div className="flex items-center space-x-3">
             <img 
               src={COMPANY_INFO.logoEmblem} 
-              alt="DS Bajaj & Sons" 
+              alt="LineStitch Factory" 
               className="w-12 h-12 rounded-full border border-amber-500/40 object-cover"
             />
             <div>
-              <h3 className="text-lg font-black text-white tracking-tight">DS BAJAJ & SONS</h3>
+              <h3 className="text-lg font-black text-white tracking-tight">LINESTITCH ERP</h3>
               <p className="text-xs text-amber-400 font-semibold">Mfrs. of All Kinds of Winterwear</p>
             </div>
           </div>
@@ -215,7 +215,7 @@ export default function Footer() {
       {/* Copyright Bar */}
       <div className="border-t border-slate-900 py-4 px-4 text-center text-xs text-slate-500">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p>© {new Date().getFullYear()} DS Bajaj & Sons. All Rights Reserved. Ludhiana, Punjab, India.</p>
+          <p>© {new Date().getFullYear()} LineStitch Factory. All Rights Reserved. Ludhiana, Punjab, India.</p>
           <p className="text-[11px] text-slate-600">
             Digital Wholesale Showroom Platform • Built for 24/7 Wholesale Sales
           </p>

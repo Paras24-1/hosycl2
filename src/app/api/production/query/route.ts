@@ -279,7 +279,7 @@ export async function POST(req: Request) {
         const totalReceived = ledger.reduce((s: number, t: any) => s + (Number(t.credit) || 0), 0);
 
         const contextSummary = {
-          factory: 'DS Bajaj & Sons, Ludhiana',
+          factory: 'LineStitch Factory, Ludhiana',
           production: {
             total_lots: lots.length,
             total_pieces: totalPcs,
@@ -316,7 +316,7 @@ export async function POST(req: Request) {
                   parts: [
                     {
                       text:
-                        `You are the production & dispatch AI assistant for DS Bajaj & Sons (Ludhiana garment factory). ` +
+                        `You are the production & dispatch AI assistant for LineStitch Factory (Ludhiana garment factory). ` +
                         `Answer concisely and accurately in English or Hinglish using ONLY this live JSON data:\n` +
                         `${JSON.stringify(contextSummary)}\n\nUser Question: ${rawQuery}`,
                     },
@@ -349,7 +349,7 @@ export async function POST(req: Request) {
     const totalReceived = ledger.reduce((s: number, t: any) => s + (Number(t.credit) || 0), 0);
 
     const reply =
-      `🏭 DS Bajaj & Sons — Live Factory & Dispatch Overview\n\n` +
+      `🏭 LineStitch Factory — Live Factory & Dispatch Overview\n\n` +
       `Production:\n` +
       `• ${totalLots} Cutting Lots | ${totalPcs.toLocaleString('en-IN')} pcs | ${totalWeight.toFixed(1)} kg\n` +
       `• Total Labour Wages: ₹${totalWages.toLocaleString('en-IN')}\n\n` +

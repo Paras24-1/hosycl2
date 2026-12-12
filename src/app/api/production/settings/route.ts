@@ -8,7 +8,7 @@ function getSettings() {
   if (!fs.existsSync(settingsPath)) {
     return {
       telegram_bot_token: process.env.TELEGRAM_BOT_TOKEN || '',
-      telegram_bot_username: 'DSBajajFactoryBot',
+      telegram_bot_username: 'FactoryOpsBot',
       telegram_authorized_chat_ids: [],
       notifications_enabled: true,
       default_stitching_rate: 14.0
