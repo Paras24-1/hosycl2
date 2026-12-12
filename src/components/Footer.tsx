@@ -90,7 +90,7 @@ export default function Footer() {
           <div className="pt-2 flex items-center space-x-2">
             <span className="text-xs font-semibold text-slate-300">Brand Tag:</span>
             <span className="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs px-2 py-0.5 rounded font-mono">
-              DSB LUDHIANA
+              LINESTITCH ERP
             </span>
           </div>
         </div>

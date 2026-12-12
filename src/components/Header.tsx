@@ -96,7 +96,7 @@ export default function Header() {
                   className="text-[10px] font-black px-1.5 py-0.5 rounded-md border leading-none"
                   style={{ background: '#eef2ff', color: '#4f46e5', borderColor: '#c7d2fe' }}
                 >
-                  DSB
+                  ERP
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 font-medium mt-0.5 leading-none">

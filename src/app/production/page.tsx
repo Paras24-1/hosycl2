@@ -684,7 +684,7 @@ export default function ProductionPage() {
           {!loading && (
             <div className="px-3 sm:px-6 pt-4 sm:pt-5 pb-2 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
               {[
-                { label: 'Total Lots', value: lots.length, icon: Hash, color: '#6366f1', bg: '#eef2ff', trend: '+3 today' },
+                { label: 'Total Lots', value: lots.length, icon: Hash, color: '#6366f1', bg: '#eef2ff', trend: `${lots.length} total` },
                 { label: 'Pieces Cut', value: totalPiecesCut.toLocaleString('en-IN'), icon: Scissors, color: '#8b5cf6', bg: '#f5f3ff', trend: `${lots.length} lots` },
                 { label: 'Weight (kg)', value: totalWeightKg.toFixed(1), icon: Scale, color: '#06b6d4', bg: '#ecfeff', trend: 'Fabric used' },
                 { label: 'Verified', value: verifiedLotsCount, icon: CheckCircle2, color: '#10b981', bg: '#f0fdf4', trend: `of ${lots.length}` },
