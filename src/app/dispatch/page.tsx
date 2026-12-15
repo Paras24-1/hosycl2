@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import ErpGate from '@/components/ErpGate';
+import CameraScannerModal from '@/components/CameraScannerModal';
 import {
   Package, Truck, FileText, Printer, Plus, Search, CheckCircle2,
   Clock, Building2, ArrowRight, Camera, Upload, CreditCard,
@@ -113,6 +114,7 @@ export default function SalesDispatchAccountingPage() {
 
   // Order Scan / Manual Order
   const [isScanningOrder, setIsScanningOrder] = useState(false);
+  const [showOrderCamera, setShowOrderCamera] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [showNewOrderModal, setShowNewOrderModal] = useState(false);
   const [newOrderParty, setNewOrderParty] = useState('');
@@ -217,16 +219,9 @@ export default function SalesDispatchAccountingPage() {
   };
 
   // Scan Order Form via Gemini Vision
-  const handleOrderScan = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const processOrderScanImage = async (base64: string) => {
     setIsScanningOrder(true);
     try {
-      const base64 = await new Promise<string>((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => resolve(ev.target?.result as string);
-        reader.readAsDataURL(file);
-      });
       const scanRes = await fetch('/api/production/orders/scan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -263,12 +258,22 @@ export default function SalesDispatchAccountingPage() {
       } else {
         showToast('Could not parse order form. Try a clearer photo.');
       }
-    } catch (err) {
-      console.error(err);
-      showToast('Error scanning order form.');
+    } catch {
+      showToast('Failed to scan order.');
     } finally {
       setIsScanningOrder(false);
     }
+  };
+
+  const handleOrderScan = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const base64 = await new Promise<string>((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => resolve(ev.target?.result as string);
+      reader.readAsDataURL(file);
+    });
+    await processOrderScanImage(base64);
   };
 
   // Create Manual Order
@@ -589,13 +594,22 @@ export default function SalesDispatchAccountingPage() {
             <div className="flex items-center gap-2.5">
               <input type="file" ref={fileInputRef} onChange={handleOrderScan} accept="image/*" className="hidden" />
               <button
-                onClick={() => fileInputRef.current?.click()}
+                onClick={() => setShowOrderCamera(true)}
                 disabled={isScanningOrder}
                 className="flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl text-white transition disabled:opacity-50"
-                style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}
+                style={{ background: 'linear-gradient(135deg,#10b981,#059669)' }}
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                {isScanningOrder ? 'Scanning Order…' : 'AI Scan Order'}
+                <Camera className="w-3.5 h-3.5" />
+                {isScanningOrder ? 'Scanning Order…' : 'Scan Order (Camera)'}
+              </button>
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isScanningOrder}
+                className="flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl border transition hover:bg-slate-50 disabled:opacity-50"
+                style={{ borderColor: '#e5e7eb', color: '#374151' }}
+                title="Upload order photo"
+              >
+                <Upload className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={() => setShowNewOrderModal(true)}
@@ -1558,6 +1572,13 @@ export default function SalesDispatchAccountingPage() {
             </div>
           </div>
         )}
+        <CameraScannerModal
+          isOpen={showOrderCamera}
+          title="Scan Order Form"
+          subtitle="Point your tablet camera at the order slip and tap Capture & Scan"
+          onClose={() => setShowOrderCamera(false)}
+          onCapture={processOrderScanImage}
+        />
       </div>
     </ErpGate>
   );

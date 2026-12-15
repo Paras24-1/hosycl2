@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import CameraScannerModal from '@/components/CameraScannerModal';
 import {
   Scissors,
   Layers,
@@ -15,6 +16,7 @@ import {
   Menu,
   X,
   Upload,
+  Camera,
   RotateCcw,
   FileSpreadsheet,
   IndianRupee,
@@ -300,6 +302,7 @@ export default function LineProductionDemoPage() {
   // AI Scanner
   const [scanType, setScanType] = useState<'cutting' | 'operations'>('cutting');
   const [scanImage, setScanImage] = useState<string | null>(null);
+  const [showCameraModal, setShowCameraModal] = useState(false);
   const [isScanning, setIsScanning] = useState(false);
   const [scanResult, setScanResult] = useState<any>(null);
   const [scanError, setScanError] = useState('');
@@ -1987,16 +1990,33 @@ export default function LineProductionDemoPage() {
               </div>
 
               <input type="file" ref={fileRef} onChange={handleUploadScan} accept="image/*" className="hidden" />
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowCameraModal(true)}
+                  className="flex-1 py-2.5 px-4 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition"
+                  style={{ background: 'linear-gradient(135deg,#10b981,#059669)' }}
+                >
+                  <Camera className="w-4 h-4" /> Scan with Camera
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fileRef.current?.click()}
+                  className="py-2.5 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5"
+                >
+                  <Upload className="w-3.5 h-3.5" /> Upload Photo
+                </button>
+              </div>
               <div
-                onClick={() => fileRef.current?.click()}
+                onClick={() => (scanImage ? fileRef.current?.click() : setShowCameraModal(true))}
                 className="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center cursor-pointer hover:border-indigo-400 bg-slate-50"
               >
                 {scanImage ? (
                   <img src={scanImage} alt="Sheet preview" className="max-h-72 mx-auto rounded-xl object-contain" />
                 ) : (
                   <div className="space-y-2">
-                    <Upload className="w-8 h-8 text-indigo-500 mx-auto" />
-                    <div className="text-xs font-bold text-slate-700">Click to upload Cutting or Operation Sheet photo</div>
+                    <Camera className="w-8 h-8 text-emerald-500 mx-auto" />
+                    <div className="text-xs font-bold text-slate-700">Tap to Scan Cutting or Operation Sheet with Camera</div>
                     <div className="text-[11px] text-slate-400">Supports rotated photos &amp; handwritten splits</div>
                   </div>
                 )}
@@ -2389,6 +2409,17 @@ export default function LineProductionDemoPage() {
           </div>
         </div>
       )}
+      <CameraScannerModal
+        isOpen={showCameraModal}
+        title={scanType === 'operations' ? 'Scan Operation & Operator Split Sheet' : 'Scan Cutting Format Sheet'}
+        subtitle="Point your tablet camera at the sheet and tap Capture & Scan"
+        onClose={() => setShowCameraModal(false)}
+        onCapture={(dataUrl) => {
+          setScanError('');
+          setScanResult(null);
+          setScanImage(dataUrl);
+        }}
+      />
     </div>
   );
 }

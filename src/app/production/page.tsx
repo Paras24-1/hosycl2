@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import ErpGate from '@/components/ErpGate';
+import CameraScannerModal from '@/components/CameraScannerModal';
 import { useAuth } from '@/context/AuthContext';
 import {
   Factory, Camera, Upload, CheckCircle2, AlertCircle, Search, Filter,
@@ -437,6 +438,7 @@ export default function ProductionPage() {
   // Fabric Purchase Bill AI Scanner
   const [showFabScanModal, setShowFabScanModal] = useState(false);
   const [fabScanImage, setFabScanImage] = useState('');
+  const [cameraTarget, setCameraTarget] = useState<'lot' | 'fabric_bill' | null>(null);
   const [isScanningFabBill, setIsScanningFabBill] = useState(false);
   const [fabScanError, setFabScanError] = useState<string | null>(null);
   const [scannedInvoice, setScannedInvoice] = useState<{
@@ -1837,13 +1839,24 @@ export default function ProductionPage() {
                       <span className="text-xs font-bold text-white">Cutting Format Sheet</span>
                     </div>
                     <input type="file" ref={fileInputRef} onChange={handleFileUpload} accept="image/*" className="hidden" />
-                    <button
-                      onClick={() => fileInputRef.current?.click()}
-                      className="text-xs px-3 py-1.5 rounded-lg font-semibold"
-                      style={{ background: 'rgba(99,102,241,0.2)', color: '#a5b4fc', border: '1px solid rgba(99,102,241,0.3)' }}
-                    >
-                      <Upload className="w-3 h-3 inline mr-1" />Upload Sheet
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setCameraTarget('lot')}
+                        className="text-xs px-3 py-1.5 rounded-lg font-bold text-white flex items-center gap-1"
+                        style={{ background: 'linear-gradient(135deg,#10b981,#059669)' }}
+                      >
+                        <Camera className="w-3.5 h-3.5" /> Scan with Camera
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="text-xs px-3 py-1.5 rounded-lg font-semibold"
+                        style={{ background: 'rgba(99,102,241,0.2)', color: '#a5b4fc', border: '1px solid rgba(99,102,241,0.3)' }}
+                      >
+                        <Upload className="w-3 h-3 inline mr-1" />Upload
+                      </button>
+                    </div>
                   </div>
                   <div className="flex-1 overflow-hidden relative flex items-center justify-center p-4">
                     {registerImage ? (
@@ -1854,17 +1867,30 @@ export default function ProductionPage() {
                         style={{ transform: `scale(${zoomLevel}) rotate(${rotation}deg)` }}
                       />
                     ) : (
-                      <button
-                        type="button"
-                        onClick={() => fileInputRef.current?.click()}
-                        className="w-full h-full min-h-[220px] rounded-2xl border-2 border-dashed border-slate-700 hover:border-indigo-500 flex flex-col items-center justify-center text-center p-6 transition"
-                      >
-                        <Upload className="w-8 h-8 text-indigo-400 mb-2" />
-                        <div className="text-xs font-bold text-white">Upload Cutting Format Photo</div>
-                        <div className="text-[11px] text-slate-400 mt-1">
+                      <div className="w-full h-full min-h-[220px] rounded-2xl border-2 border-dashed border-slate-700 flex flex-col items-center justify-center text-center p-6 gap-3">
+                        <Camera className="w-9 h-9 text-emerald-400" />
+                        <div className="text-xs font-bold text-white">Scan Cutting Format Sheet</div>
+                        <div className="text-[11px] text-slate-400">
                           Reads S. No., Brand, Style Name, Fabric No., Colour &amp; Size Ratio (18–48)
                         </div>
-                      </button>
+                        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => setCameraTarget('lot')}
+                            className="px-4 py-2 rounded-xl text-xs font-bold text-white flex items-center gap-1.5 shadow-lg active:scale-95 transition"
+                            style={{ background: 'linear-gradient(135deg,#10b981,#059669)' }}
+                          >
+                            <Camera className="w-3.5 h-3.5" /> Scan with Camera
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => fileInputRef.current?.click()}
+                            className="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-600 text-slate-200 hover:bg-slate-800 flex items-center gap-1.5"
+                          >
+                            <Upload className="w-3.5 h-3.5" /> Upload Photo
+                          </button>
+                        </div>
+                      </div>
                     )}
                     {isScanning && (
                       <div className="absolute inset-0 flex items-center justify-center" style={{ background: 'rgba(10,14,26,0.85)' }}>
@@ -4434,15 +4460,22 @@ export default function ProductionPage() {
                 <button onClick={() => setShowFabScanModal(false)}><X className="w-4 h-4 text-slate-400 hover:text-white" /></button>
               </div>
               <div className="p-4 sm:p-5 space-y-4 max-h-[82vh] overflow-y-auto text-xs">
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <input type="file" ref={fabBillInputRef} onChange={handleFabricBillUpload} accept="image/*" className="hidden" />
                   <button
                     type="button"
-                    onClick={() => fabBillInputRef.current?.click()}
+                    onClick={() => setCameraTarget('fabric_bill')}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-white"
-                    style={{ background: 'linear-gradient(135deg,#0ea5e9,#0284c7)' }}
+                    style={{ background: 'linear-gradient(135deg,#10b981,#059669)' }}
                   >
-                    <Upload className="w-3.5 h-3.5" /> {fabScanImage ? 'Upload Another Bill' : 'Upload Bill Photo'}
+                    <Camera className="w-3.5 h-3.5" /> {fabScanImage ? 'Rescan with Camera' : 'Scan Bill with Camera'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => fabBillInputRef.current?.click()}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold border border-sky-200 text-sky-700 bg-sky-50 hover:bg-sky-100"
+                  >
+                    <Upload className="w-3.5 h-3.5" /> Upload Photo
                   </button>
                   {isScanningFabBill && (
                     <span className="inline-flex items-center gap-1.5 font-bold text-indigo-600">
@@ -4651,6 +4684,23 @@ export default function ProductionPage() {
           })}
         </nav>
 
+        <CameraScannerModal
+          isOpen={cameraTarget !== null}
+          title={cameraTarget === 'fabric_bill' ? 'Scan Fabric Purchase Bill' : 'Scan Cutting Format Sheet'}
+          subtitle="Hold steady over the sheet or bill and tap Capture & Scan"
+          onClose={() => setCameraTarget(null)}
+          onCapture={(dataUrl) => {
+            if (cameraTarget === 'fabric_bill') {
+              setFabScanImage(dataUrl);
+              runFabricBillScan(dataUrl);
+            } else {
+              setRegisterImage(dataUrl);
+              setRotation(0);
+              setZoomLevel(1);
+              runOCR(dataUrl);
+            }
+          }}
+        />
       </div>
     </ErpGate>
   );
