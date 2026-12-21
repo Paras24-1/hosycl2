@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { readStore, writeStore } from '@/lib/storage';
+import { logAudit, moveToTrash } from '@/lib/audit';
 
 const KEY = 'jobwork:lots';
 const FILE = 'lots.json';
@@ -419,6 +420,17 @@ export async function DELETE(req: Request) {
 
     const deleteSet = new Set(lotNosToDelete);
     const lots = await readStore<any[]>(KEY, FILE, []);
+    const toDelete = lots.filter((l: any) => deleteSet.has(String(l.lot_no)));
+    for (const target of toDelete) {
+      await moveToTrash(req, {
+        entity_type: 'lot',
+        entity_id: target.lot_no,
+        label: `Lot #${target.lot_no} (${target.code || 'Item'} · ${target.given_qty} pcs)`,
+        store_key: KEY,
+        store_file: FILE,
+        data: target,
+      });
+    }
     const filtered = lots.filter((l: any) => !deleteSet.has(String(l.lot_no)));
     const deletedCount = lots.length - filtered.length;
     await writeStore(KEY, FILE, filtered);

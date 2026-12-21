@@ -162,6 +162,7 @@ const NAV_ITEMS = [
   { id: 'attendance', label: 'Attendance (GPS)', icon: MapPin, section: 'main' },
   { id: 'analytics', label: 'Analytics', icon: BarChart3, section: 'main' },
   { id: 'assistant', label: 'AI Assistant', icon: Bot, section: 'main' },
+  { id: 'audit', label: 'Backup, Audit & Trash', icon: ShieldCheck, section: 'main' },
 ];
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; dot: string }> = {
@@ -174,8 +175,13 @@ const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; 
 export default function ProductionPage() {
   const { canEdit, canDelete, canPay } = useAuth();
   const [activeView, setActiveView] = useState<
-    'overview' | 'list' | 'kanban' | 'scanner' | 'wages' | 'daybook' | 'fabric' | 'warehouse' | 'products' | 'attendance' | 'analytics' | 'assistant'
+    'overview' | 'list' | 'kanban' | 'scanner' | 'wages' | 'daybook' | 'fabric' | 'warehouse' | 'products' | 'attendance' | 'analytics' | 'assistant' | 'audit'
   >('overview');
+  const [auditLogs, setAuditLogs] = useState<any[]>([]);
+  const [trashItems, setTrashItems] = useState<any[]>([]);
+  const [auditLoading, setAuditLoading] = useState(false);
+  const [editFabricTarget, setEditFabricTarget] = useState<any | null>(null);
+  const [editPaymentTarget, setEditPaymentTarget] = useState<any | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -2296,6 +2302,16 @@ export default function ProductionPage() {
                                     >
                                       <Printer className="w-3 h-3" /> Print Parchi
                                     </button>
+                                    {canEdit && (
+                                      <button
+                                        onClick={() => setEditPaymentTarget({ id: p.id, date: p.date, worker_name: p.worker_name, amount: String(p.amount), mode: p.mode || 'Cash', notes: p.notes || '' })}
+                                        title="Edit Payment"
+                                        className="p-1.5 rounded-xl border text-indigo-600 hover:bg-indigo-50"
+                                        style={{ borderColor: '#c7d2fe' }}
+                                      >
+                                        <Edit3 className="w-3.5 h-3.5" />
+                                      </button>
+                                    )}
                                     {canDelete && (
                                       <button
                                         onClick={() => handleDeletePayment(p.id)}
@@ -2618,6 +2634,27 @@ export default function ProductionPage() {
                                           className="px-2 py-1 rounded-lg text-[10px] font-bold text-white bg-indigo-600 hover:bg-indigo-700"
                                         >
                                           Pay / GR
+                                        </button>
+                                      )}
+                                      {canEdit && (
+                                        <button
+                                          onClick={() =>
+                                            setEditFabricTarget({
+                                              id: f.id,
+                                              date: f.date || '',
+                                              supplier: f.supplier || '',
+                                              fabric_name: f.fabric_name || '',
+                                              color: (f as any).color || '',
+                                              gsm: (f as any).gsm || '',
+                                              purchased_mtr: String(f.purchased_mtr || 0),
+                                              rate_per_mtr: String(f.rate_per_mtr || 0),
+                                              notes: f.notes || '',
+                                            })
+                                          }
+                                          title="Edit Fabric"
+                                          className="p-1 rounded-lg text-indigo-600 hover:bg-indigo-50"
+                                        >
+                                          <Edit3 className="w-3.5 h-3.5" />
                                         </button>
                                       )}
                                       {canDelete && (
@@ -3440,6 +3477,182 @@ export default function ProductionPage() {
                       </button>
                     ))}
                   </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ══════════════════════════════════════════════════════════════════
+              VIEW: BACKUP, AUDIT LOG & TRASH RESTORE
+          ══════════════════════════════════════════════════════════════════ */}
+          {!loading && activeView === 'audit' && (
+            <div className="px-3 sm:px-6 pb-8 pt-4 space-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="rounded-2xl border bg-white p-5 flex items-center justify-between gap-3" style={{ borderColor: '#e5e7eb' }}>
+                  <div>
+                    <div className="text-sm font-black text-slate-900">Download Full JSON Backup</div>
+                    <div className="text-xs text-slate-500 mt-0.5">Export all Lots, Fabric, Workers, Payments, Products &amp; Sales.</div>
+                  </div>
+                  <button
+                    onClick={async () => {
+                      const res = await fetch('/api/production/backup');
+                      const json = await res.json();
+                      if (json.success) {
+                        const blob = new Blob([JSON.stringify(json, null, 2)], { type: 'application/json' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `hosycl2-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                        a.click();
+                        URL.revokeObjectURL(url);
+                        showToast('Backup downloaded!');
+                      }
+                    }}
+                    className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shrink-0"
+                  >
+                    <Download className="w-3.5 h-3.5" /> Download
+                  </button>
+                </div>
+
+                <div className="rounded-2xl border bg-white p-5 flex items-center justify-between gap-3" style={{ borderColor: '#e5e7eb' }}>
+                  <div>
+                    <div className="text-sm font-black text-slate-900">Restore from Backup JSON</div>
+                    <div className="text-xs text-slate-500 mt-0.5">Upload a previously downloaded backup file to restore data.</div>
+                  </div>
+                  <label className="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0">
+                    <Upload className="w-3.5 h-3.5" /> Restore
+                    <input
+                      type="file"
+                      accept=".json,application/json"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        if (!window.confirm('Restore data from this backup file?')) return;
+                        const text = await file.text();
+                        const parsed = JSON.parse(text);
+                        const res = await fetch('/api/production/backup', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify(parsed),
+                        });
+                        const json = await res.json();
+                        if (json.success) {
+                          showToast(`Restored ${json.restoredCount} tables from backup!`);
+                          window.location.reload();
+                        } else {
+                          showToast(json.error || 'Restore failed');
+                        }
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border bg-white overflow-hidden" style={{ borderColor: '#e5e7eb' }}>
+                <div className="px-4 py-3 border-b bg-slate-50 flex items-center justify-between">
+                  <span className="text-xs font-black text-slate-900">Trash &amp; Soft-Deleted Items ({trashItems.length})</span>
+                  <button
+                    onClick={async () => {
+                      setAuditLoading(true);
+                      try {
+                        const res = await fetch('/api/production/audit');
+                        const json = await res.json();
+                        if (json.success) {
+                          setAuditLogs(json.logs || []);
+                          setTrashItems(json.trash || []);
+                        }
+                      } finally {
+                        setAuditLoading(false);
+                      }
+                    }}
+                    className="px-3 py-1 rounded-lg border bg-white text-xs font-bold text-slate-700 flex items-center gap-1"
+                  >
+                    <RefreshCw className={`w-3 h-3 ${auditLoading ? 'animate-spin' : ''}`} /> Refresh
+                  </button>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr className="bg-slate-50 text-slate-500 uppercase text-[10px]">
+                        <th className="px-4 py-2.5 text-left">Deleted At</th>
+                        <th className="px-4 py-2.5 text-left">Type</th>
+                        <th className="px-4 py-2.5 text-left">Item</th>
+                        <th className="px-4 py-2.5 text-left">Deleted By</th>
+                        <th className="px-4 py-2.5 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {trashItems.map((t) => (
+                        <tr key={t.trash_id}>
+                          <td className="px-4 py-2.5 text-slate-500 whitespace-nowrap">{String(t.deleted_at || '').slice(0, 16).replace('T', ' ')}</td>
+                          <td className="px-4 py-2.5 font-bold uppercase text-[10px] text-indigo-700">{t.entity_type}</td>
+                          <td className="px-4 py-2.5 font-bold text-slate-900">{t.label}</td>
+                          <td className="px-4 py-2.5 text-slate-600">{t.deleted_by}</td>
+                          <td className="px-4 py-2.5 text-right space-x-1.5 whitespace-nowrap">
+                            <button
+                              onClick={async () => {
+                                const res = await fetch('/api/production/audit', {
+                                  method: 'POST',
+                                  headers: { 'Content-Type': 'application/json' },
+                                  body: JSON.stringify({ action: 'restore', trash_id: t.trash_id }),
+                                });
+                                const json = await res.json();
+                                if (json.success) {
+                                  showToast(`Restored ${t.label}`);
+                                  setTrashItems((p) => p.filter((x) => x.trash_id !== t.trash_id));
+                                  window.location.reload();
+                                }
+                              }}
+                              className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[11px]"
+                            >
+                              Restore
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                      {trashItems.length === 0 && (
+                        <tr><td colSpan={5} className="p-6 text-center text-slate-400">Trash is empty — click Refresh to load latest deleted items.</td></tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border bg-white overflow-hidden" style={{ borderColor: '#e5e7eb' }}>
+                <div className="px-4 py-3 border-b bg-slate-50 text-xs font-black text-slate-900">
+                  Activity / Audit Log ({auditLogs.length})
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr className="bg-slate-50 text-slate-500 uppercase text-[10px]">
+                        <th className="px-4 py-2.5 text-left">Time</th>
+                        <th className="px-4 py-2.5 text-left">User</th>
+                        <th className="px-4 py-2.5 text-left">Action</th>
+                        <th className="px-4 py-2.5 text-left">Record</th>
+                        <th className="px-4 py-2.5 text-left">Details</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {auditLogs.map((a) => (
+                        <tr key={a.id}>
+                          <td className="px-4 py-2.5 text-slate-500 whitespace-nowrap">{String(a.ts || '').slice(0, 16).replace('T', ' ')}</td>
+                          <td className="px-4 py-2.5 font-bold text-slate-800">{a.user_name}</td>
+                          <td className="px-4 py-2.5">
+                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                              a.action === 'DELETE' ? 'bg-rose-100 text-rose-700' : a.action === 'RESTORE' ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700'
+                            }`}>{a.action}</span>
+                          </td>
+                          <td className="px-4 py-2.5 font-bold text-slate-900">{a.label}</td>
+                          <td className="px-4 py-2.5 text-slate-500">{a.details || '—'}</td>
+                        </tr>
+                      ))}
+                      {auditLogs.length === 0 && (
+                        <tr><td colSpan={5} className="p-6 text-center text-slate-400">No activity logs loaded yet — click Refresh above.</td></tr>
+                      )}
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </div>
@@ -4683,6 +4896,116 @@ export default function ProductionPage() {
             );
           })}
         </nav>
+
+        {editFabricTarget && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+            <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl overflow-hidden">
+              <div className="px-5 py-3.5 bg-slate-950 text-white flex items-center justify-between">
+                <span className="text-sm font-bold">Edit Fabric Purchase</span>
+                <button type="button" onClick={() => setEditFabricTarget(null)}><X className="w-4 h-4 text-slate-400" /></button>
+              </div>
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const res = await fetch('/api/production/fabric', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      id: editFabricTarget.id,
+                      date: editFabricTarget.date,
+                      supplier: editFabricTarget.supplier,
+                      fabric_name: editFabricTarget.fabric_name,
+                      color: editFabricTarget.color,
+                      gsm: editFabricTarget.gsm,
+                      purchased_mtr: Number(editFabricTarget.purchased_mtr) || 0,
+                      rate_per_mtr: Number(editFabricTarget.rate_per_mtr) || 0,
+                      notes: editFabricTarget.notes,
+                    }),
+                  });
+                  const json = await res.json();
+                  if (json.success) {
+                    showToast('Updated fabric purchase!');
+                    setEditFabricTarget(null);
+                    fetchData();
+                  } else {
+                    showToast(json.error || 'Failed to update fabric');
+                  }
+                }}
+                className="p-5 space-y-3 text-xs"
+              >
+                <div className="grid grid-cols-2 gap-3">
+                  <input type="date" value={editFabricTarget.date} onChange={(e) => setEditFabricTarget({ ...editFabricTarget, date: e.target.value })} className="px-3 py-2 rounded-xl border" />
+                  <input value={editFabricTarget.supplier} onChange={(e) => setEditFabricTarget({ ...editFabricTarget, supplier: e.target.value })} placeholder="Vendor" className="px-3 py-2 rounded-xl border" />
+                </div>
+                <input required value={editFabricTarget.fabric_name} onChange={(e) => setEditFabricTarget({ ...editFabricTarget, fabric_name: e.target.value })} placeholder="Fabric Name *" className="w-full px-3 py-2 rounded-xl border font-bold" />
+                <div className="grid grid-cols-2 gap-3">
+                  <input value={editFabricTarget.color} onChange={(e) => setEditFabricTarget({ ...editFabricTarget, color: e.target.value })} placeholder="Color" className="px-3 py-2 rounded-xl border" />
+                  <input value={editFabricTarget.gsm} onChange={(e) => setEditFabricTarget({ ...editFabricTarget, gsm: e.target.value })} placeholder="GSM" className="px-3 py-2 rounded-xl border" />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <input type="number" step="any" required value={editFabricTarget.purchased_mtr} onChange={(e) => setEditFabricTarget({ ...editFabricTarget, purchased_mtr: e.target.value })} placeholder="Qty (mtr)" className="px-3 py-2 rounded-xl border font-bold" />
+                  <input type="number" step="any" required value={editFabricTarget.rate_per_mtr} onChange={(e) => setEditFabricTarget({ ...editFabricTarget, rate_per_mtr: e.target.value })} placeholder="Rate ₹/mtr" className="px-3 py-2 rounded-xl border font-bold" />
+                </div>
+                <input value={editFabricTarget.notes} onChange={(e) => setEditFabricTarget({ ...editFabricTarget, notes: e.target.value })} placeholder="Notes" className="w-full px-3 py-2 rounded-xl border" />
+                <div className="flex gap-2 pt-1">
+                  <button type="button" onClick={() => setEditFabricTarget(null)} className="flex-1 py-2 rounded-xl border font-semibold">Cancel</button>
+                  <button type="submit" className="flex-1 py-2 rounded-xl bg-indigo-600 text-white font-bold">Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+
+        {editPaymentTarget && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+            <div className="w-full max-w-sm rounded-2xl bg-white shadow-2xl overflow-hidden">
+              <div className="px-5 py-3.5 bg-slate-950 text-white flex items-center justify-between">
+                <span className="text-sm font-bold">Edit Worker Payment — {editPaymentTarget.worker_name}</span>
+                <button type="button" onClick={() => setEditPaymentTarget(null)}><X className="w-4 h-4 text-slate-400" /></button>
+              </div>
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const res = await fetch('/api/production/workers', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      payment_id: editPaymentTarget.id,
+                      date: editPaymentTarget.date,
+                      amount: Number(editPaymentTarget.amount) || 0,
+                      mode: editPaymentTarget.mode,
+                      notes: editPaymentTarget.notes,
+                    }),
+                  });
+                  const json = await res.json();
+                  if (json.success) {
+                    showToast('Updated worker payment!');
+                    setEditPaymentTarget(null);
+                    fetchData();
+                  } else {
+                    showToast(json.error || 'Failed to update payment');
+                  }
+                }}
+                className="p-5 space-y-3 text-xs"
+              >
+                <div className="grid grid-cols-2 gap-3">
+                  <input type="date" value={editPaymentTarget.date} onChange={(e) => setEditPaymentTarget({ ...editPaymentTarget, date: e.target.value })} className="px-3 py-2 rounded-xl border" />
+                  <select value={editPaymentTarget.mode} onChange={(e) => setEditPaymentTarget({ ...editPaymentTarget, mode: e.target.value })} className="px-3 py-2 rounded-xl border bg-white font-semibold">
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                  </select>
+                </div>
+                <input type="number" required min={1} value={editPaymentTarget.amount} onChange={(e) => setEditPaymentTarget({ ...editPaymentTarget, amount: e.target.value })} placeholder="Amount ₹" className="w-full px-3 py-2 rounded-xl border font-black text-base" />
+                <input value={editPaymentTarget.notes} onChange={(e) => setEditPaymentTarget({ ...editPaymentTarget, notes: e.target.value })} placeholder="Notes" className="w-full px-3 py-2 rounded-xl border" />
+                <div className="flex gap-2 pt-1">
+                  <button type="button" onClick={() => setEditPaymentTarget(null)} className="flex-1 py-2 rounded-xl border font-semibold">Cancel</button>
+                  <button type="submit" className="flex-1 py-2 rounded-xl bg-indigo-600 text-white font-bold">Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
 
         <CameraScannerModal
           isOpen={cameraTarget !== null}

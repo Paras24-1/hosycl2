@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { readStore, writeStore } from '@/lib/storage';
+import { logAudit, moveToTrash } from '@/lib/audit';
 
 const FABRIC_KEY = 'jobwork:fabric';
 const FABRIC_FILE = 'fabric.json';
@@ -264,6 +265,13 @@ export async function PATCH(req: Request) {
       total_cost: purchased * rate,
     };
     await writeStore(FABRIC_KEY, FABRIC_FILE, fabrics);
+    await logAudit(req, {
+      action: 'EDIT',
+      entity_type: 'fabric',
+      entity_id: fabrics[idx].id,
+      label: `Edited ${fabrics[idx].fabric_name}`,
+      details: `${purchased} mtr @ ₹${rate}`,
+    });
     return NextResponse.json({ success: true, fabric: fabrics[idx] });
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
@@ -279,31 +287,69 @@ export async function DELETE(req: Request) {
     const id = searchParams.get('id');
 
     if (paymentId) {
-      const fabricPayments = (await readStore<any[]>(FABRIC_PAYMENTS_KEY, FABRIC_PAYMENTS_FILE, [])).filter(
-        (p: any) => p.id !== paymentId
-      );
-      await writeStore(FABRIC_PAYMENTS_KEY, FABRIC_PAYMENTS_FILE, fabricPayments);
+      const all = await readStore<any[]>(FABRIC_PAYMENTS_KEY, FABRIC_PAYMENTS_FILE, []);
+      const target = all.find((p: any) => p.id === paymentId);
+      if (target) {
+        await moveToTrash(req, {
+          entity_type: 'fabric_payment',
+          entity_id: target.id,
+          label: `Fabric Payment ${target.id} (₹${target.amount} · ${target.supplier || 'Vendor'})`,
+          store_key: FABRIC_PAYMENTS_KEY,
+          store_file: FABRIC_PAYMENTS_FILE,
+          data: target,
+        });
+      }
+      await writeStore(FABRIC_PAYMENTS_KEY, FABRIC_PAYMENTS_FILE, all.filter((p: any) => p.id !== paymentId));
       return NextResponse.json({ success: true });
     }
 
     if (grId) {
-      const fabricGrs = (await readStore<any[]>(FABRIC_GRS_KEY, FABRIC_GRS_FILE, [])).filter(
-        (g: any) => g.id !== grId
-      );
-      await writeStore(FABRIC_GRS_KEY, FABRIC_GRS_FILE, fabricGrs);
+      const all = await readStore<any[]>(FABRIC_GRS_KEY, FABRIC_GRS_FILE, []);
+      const target = all.find((g: any) => g.id === grId);
+      if (target) {
+        await moveToTrash(req, {
+          entity_type: 'fabric_gr',
+          entity_id: target.id,
+          label: `Fabric GR ${target.id} (${target.fabric_name} · ${target.mtr} mtr)`,
+          store_key: FABRIC_GRS_KEY,
+          store_file: FABRIC_GRS_FILE,
+          data: target,
+        });
+      }
+      await writeStore(FABRIC_GRS_KEY, FABRIC_GRS_FILE, all.filter((g: any) => g.id !== grId));
       return NextResponse.json({ success: true });
     }
 
     if (vendorId) {
-      const vendors = (await readStore<any[]>(FABRIC_VENDORS_KEY, FABRIC_VENDORS_FILE, [])).filter(
-        (v: any) => v.id !== vendorId
-      );
-      await writeStore(FABRIC_VENDORS_KEY, FABRIC_VENDORS_FILE, vendors);
+      const all = await readStore<any[]>(FABRIC_VENDORS_KEY, FABRIC_VENDORS_FILE, []);
+      const target = all.find((v: any) => v.id === vendorId);
+      if (target) {
+        await moveToTrash(req, {
+          entity_type: 'fabric_vendor',
+          entity_id: target.id,
+          label: `Vendor: ${target.name}`,
+          store_key: FABRIC_VENDORS_KEY,
+          store_file: FABRIC_VENDORS_FILE,
+          data: target,
+        });
+      }
+      await writeStore(FABRIC_VENDORS_KEY, FABRIC_VENDORS_FILE, all.filter((v: any) => v.id !== vendorId));
       return NextResponse.json({ success: true });
     }
 
-    const fabrics = (await readStore<any[]>(FABRIC_KEY, FABRIC_FILE, [])).filter((f: any) => f.id !== id);
-    await writeStore(FABRIC_KEY, FABRIC_FILE, fabrics);
+    const allFab = await readStore<any[]>(FABRIC_KEY, FABRIC_FILE, []);
+    const targetFab = allFab.find((f: any) => f.id === id);
+    if (targetFab) {
+      await moveToTrash(req, {
+        entity_type: 'fabric',
+        entity_id: targetFab.id,
+        label: `Fabric: ${targetFab.fabric_name} (${targetFab.purchased_mtr} mtr)`,
+        store_key: FABRIC_KEY,
+        store_file: FABRIC_FILE,
+        data: targetFab,
+      });
+    }
+    await writeStore(FABRIC_KEY, FABRIC_FILE, allFab.filter((f: any) => f.id !== id));
     return NextResponse.json({ success: true });
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });

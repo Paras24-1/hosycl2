@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { readStore, writeStore } from '@/lib/storage';
+import { moveToTrash } from '@/lib/audit';
 
 const KEY = 'jobwork:products';
 const FILE = 'custom_products.json';
@@ -62,8 +63,19 @@ export async function DELETE(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
-    const products = (await readStore<any[]>(KEY, FILE, [])).filter((p: any) => p.id !== id);
-    await writeStore(KEY, FILE, products);
+    const all = await readStore<any[]>(KEY, FILE, []);
+    const target = all.find((p: any) => p.id === id);
+    if (target) {
+      await moveToTrash(req, {
+        entity_type: 'product',
+        entity_id: target.id,
+        label: `Product: ${target.code} — ${target.name}`,
+        store_key: KEY,
+        store_file: FILE,
+        data: target,
+      });
+    }
+    await writeStore(KEY, FILE, all.filter((p: any) => p.id !== id));
     return NextResponse.json({ success: true });
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
