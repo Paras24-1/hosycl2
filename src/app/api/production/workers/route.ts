@@ -15,38 +15,80 @@ export async function GET() {
     ]);
 
     const workerStats = workers.map((w: any) => {
-      const workerLots = lots.filter(
-        (l: any) =>
-          l.worker_id === w.id || l.worker_name?.toUpperCase() === w.name?.toUpperCase()
-      );
+      const wNameUpper = String(w.name || '').trim().toUpperCase();
+      let totalGiven = 0;
+      let totalReceived = 0;
+      let totalRejection = 0;
+      let totalShortage = 0;
+      let grossEarned = 0;
+      const lotNosSet = new Set<string>();
+      const opEntries: Array<{
+        lot_no: number;
+        date: string;
+        style_code: string;
+        op_name: string;
+        qty: number;
+        rate: number;
+        earned: number;
+      }> = [];
 
-      const totalGiven = workerLots.reduce(
-        (acc: number, l: any) => acc + (Number(l.given_qty ?? l.pieces) || 0),
-        0
-      );
-      const totalReceived = workerLots.reduce(
-        (acc: number, l: any) => acc + (Number(l.received_qty ?? l.pieces) || 0),
-        0
-      );
-      const totalRejection = workerLots.reduce(
-        (acc: number, l: any) => acc + (Number(l.rejection_qty) || 0),
-        0
-      );
-      const totalShortage = workerLots.reduce(
-        (acc: number, l: any) => acc + (Number(l.shortage_qty) || 0),
-        0
-      );
+      for (const l of lots) {
+        const hasOpTailors = Array.isArray(l.tailor_operations) && l.tailor_operations.length > 0;
+        if (hasOpTailors) {
+          let matchedInLot = false;
+          for (const op of l.tailor_operations) {
+            const rate = Math.max(0, Number(op.rate) || 0);
+            const allocs = Array.isArray(op.allocations) ? op.allocations : [];
+            for (const a of allocs) {
+              const aIdMatch = a.worker_id && a.worker_id === w.id;
+              const aNameMatch = String(a.worker_name || '').trim().toUpperCase() === wNameUpper;
+              if (aIdMatch || aNameMatch) {
+                const qty = Math.max(0, Number(a.qty) || 0);
+                const earned = qty * rate;
+                totalGiven += qty;
+                totalReceived += qty;
+                grossEarned += earned;
+                matchedInLot = true;
+                opEntries.push({
+                  lot_no: Number(l.lot_no),
+                  date: l.date || '',
+                  style_code: l.code || '',
+                  op_name: op.op_name || '',
+                  qty,
+                  rate,
+                  earned: Number(earned.toFixed(2)),
+                });
+              }
+            }
+          }
+          if (matchedInLot) {
+            lotNosSet.add(String(l.lot_no));
+          }
+        } else {
+          // Legacy contractor lot (no per-operation tailor breakdown)
+          const matchesLegacy =
+            l.worker_id === w.id || String(l.worker_name || '').trim().toUpperCase() === wNameUpper;
+          if (matchesLegacy) {
+            totalGiven += Number(l.given_qty ?? l.pieces) || 0;
+            totalReceived += Number(l.received_qty ?? l.pieces) || 0;
+            totalRejection += Number(l.rejection_qty) || 0;
+            totalShortage += Number(l.shortage_qty) || 0;
+            grossEarned += Number(l.wage_earned) || 0;
+            lotNosSet.add(String(l.lot_no));
+          }
+        }
+      }
+
       const totalPendingPcs = Math.max(0, totalGiven - (totalReceived + totalRejection + totalShortage));
-      const grossEarned = workerLots.reduce(
-        (acc: number, l: any) => acc + (Number(l.wage_earned) || 0),
-        0
-      );
+      grossEarned = Number(grossEarned.toFixed(2));
 
       const workerPayments = payments.filter(
-        (p: any) => p.worker_id === w.id || p.worker_name === w.name
+        (p: any) => p.worker_id === w.id || String(p.worker_name || '').trim().toUpperCase() === wNameUpper
       );
-      const totalPaid = workerPayments.reduce((acc: number, p: any) => acc + (Number(p.amount) || 0), 0);
-      const pendingBalance = grossEarned - totalPaid;
+      const totalPaid = Number(
+        workerPayments.reduce((acc: number, p: any) => acc + (Number(p.amount) || 0), 0).toFixed(2)
+      );
+      const pendingBalance = Number((grossEarned - totalPaid).toFixed(2));
 
       return {
         ...w,
@@ -57,7 +99,8 @@ export async function GET() {
         gross_earned: grossEarned,
         total_paid: totalPaid,
         pending_balance: pendingBalance,
-        lots_count: workerLots.length,
+        lots_count: lotNosSet.size,
+        op_entries: opEntries,
       };
     });
 

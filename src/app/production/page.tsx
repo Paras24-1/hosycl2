@@ -1720,7 +1720,7 @@ export default function ProductionPage() {
   // ─── KPIs ──────────────────────────────────────────────────────────────────
   const totalPiecesCut = useMemo(() => lots.reduce((acc, l) => acc + (Number(l.pieces) || 0), 0), [lots]);
   const totalWeightKg = useMemo(() => lots.reduce((acc, l) => acc + (Number(l.weight) || 0), 0), [lots]);
-  const totalWagesEarned = useMemo(() => lots.reduce((acc, l) => acc + (Number(l.wage_earned) || 0), 0), [lots]);
+  const totalWagesEarned = useMemo(() => workers.reduce((acc, w) => acc + (Number(w.gross_earned) || 0), 0), [workers]);
   const totalSplitLotsCount = useMemo(() => lots.filter(l => l.split_part || l.is_split).length, [lots]);
   const verifiedLotsCount = useMemo(() => lots.filter(l => l.status === 'verified' || l.status === 'bagged').length, [lots]);
   const totalWagesPaid = useMemo(() => workers.reduce((acc, w) => acc + (Number(w.total_paid) || 0), 0), [workers]);
@@ -3014,11 +3014,11 @@ export default function ProductionPage() {
                   <label className="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
                     <input
                       type="checkbox"
-                      checked={workers.slice(0, 24).length > 0 && workers.slice(0, 24).every((w) => selectedWorkerIds.has(w.id))}
+                      checked={workers.length > 0 && workers.every((w) => selectedWorkerIds.has(w.id))}
                       onChange={(e) => {
                         setSelectedWorkerIds((prev) => {
                           const next = new Set(prev);
-                          workers.slice(0, 24).forEach((w) => {
+                          workers.forEach((w) => {
                             if (e.target.checked) next.add(w.id);
                             else next.delete(w.id);
                           });
@@ -3053,7 +3053,7 @@ export default function ProductionPage() {
 
               {/* Workers Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                {workers.slice(0, 24).map((worker, i) => {
+                {workers.map((worker, i) => {
                   const isPending = worker.pending_balance > 0;
                   const isWSelected = selectedWorkerIds.has(worker.id);
                   return (
