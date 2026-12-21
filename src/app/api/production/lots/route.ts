@@ -35,20 +35,21 @@ export async function POST(req: Request) {
       });
 
       const existingNos = new Set(existing.map((l: any) => Number(l.lot_no)));
-      const dupes: number[] = [];
-      const seenInBatch = new Set<number>();
+      const dupes = new Set<number>();
       for (const l of prepared) {
         const no = Number(l.lot_no);
-        if (existingNos.has(no) || seenInBatch.has(no)) {
-          dupes.push(no);
+        // Allow multiple colour/split rows belonging to the same challan/lot # within one batch;
+        // only block if that lot # already exists in saved Production Lots.
+        if (existingNos.has(no)) {
+          dupes.add(no);
         }
-        seenInBatch.add(no);
       }
-      if (dupes.length > 0) {
+      if (dupes.size > 0) {
+        const dupList = Array.from(dupes);
         return NextResponse.json(
           {
             success: false,
-            error: `Duplicate Lot # not allowed (${dupes.map((d) => `#${d}`).join(', ')} already used). Please edit Lot # before committing.`,
+            error: `Duplicate Lot # not allowed (${dupList.map((d) => `#${d}`).join(', ')} already used). Please edit Lot # before committing.`,
           },
           { status: 409 }
         );
