@@ -1175,11 +1175,19 @@ export default function ProductionPage() {
       });
       const data = await res.json();
       if (data.success) {
-        setCommitSuccess(true);
-        showToast(`Committed ${data.count ?? extractedRows.length} lot(s) to Production Lots!`);
+        const committedCount = data.count ?? extractedRows.length;
+        showToast(`Committed ${committedCount} lot(s) to Production Lots!`);
         setExtractedRows([]);
+        setOcrMeta(null);
+        setOcrSuccess(false);
+        setOcrError(null);
+        setRegisterImage('');
+        setRotation(0);
+        setZoomLevel(1);
+        setCommitSuccess(false);
+        setActiveView('list');
+        if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
         await fetchData();
-        setTimeout(() => { setActiveView('list'); setCommitSuccess(false); }, 1000);
       } else {
         showToast(data.error || 'Could not commit lots — check Lot # and try again.');
       }
