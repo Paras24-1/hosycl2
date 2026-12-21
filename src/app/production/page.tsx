@@ -65,6 +65,14 @@ interface LotRow {
   tailor_total_rate?: number;
   tailor_total_wage?: number;
   tailor_scanned_at?: string;
+  color_breakdown?: Array<{
+    colour: string;
+    width?: string;
+    roll_no?: string;
+    size_ratio?: Record<string, number>;
+    pieces: number;
+    avg?: string;
+  }>;
 }
 
 interface FabricBatch {
@@ -1523,9 +1531,67 @@ export default function ProductionPage() {
   const totalWagesPaid = useMemo(() => workers.reduce((acc, w) => acc + (Number(w.total_paid) || 0), 0), [workers]);
   const totalWagesPending = useMemo(() => workers.reduce((acc, w) => acc + Math.max(0, Number(w.pending_balance) || 0), 0), [workers]);
 
+  // ─── Consolidate any legacy split rows sharing the same lot_no into 1 lot ──
+  const consolidatedLots = useMemo(() => {
+    const byNo = new Map<number, LotRow[]>();
+    const order: number[] = [];
+    for (const l of lots) {
+      const no = Number(l.lot_no);
+      if (!byNo.has(no)) {
+        byNo.set(no, []);
+        order.push(no);
+      }
+      byNo.get(no)!.push(l);
+    }
+    return order.map((no) => {
+      const group = byNo.get(no)!;
+      if (group.length === 1) return group[0];
+      const first = group[0];
+      const mergedSizes: Record<string, number> = {};
+      let totalPieces = 0;
+      let totalReceived = 0;
+      let totalWages = 0;
+      const breakdown = group.flatMap((r) => {
+        if (r.size_ratio && typeof r.size_ratio === 'object') {
+          Object.entries(r.size_ratio).forEach(([sz, q]) => {
+            const n = Number(q) || 0;
+            if (n > 0) mergedSizes[sz] = (mergedSizes[sz] || 0) + n;
+          });
+        }
+        totalPieces += Number(r.given_qty ?? r.pieces) || 0;
+        totalReceived += Number(r.received_qty ?? 0) || 0;
+        totalWages += Number(r.wage_earned) || 0;
+        return r.color_breakdown && r.color_breakdown.length > 0
+          ? r.color_breakdown
+          : [{ colour: r.colour || 'MIX', width: r.width, roll_no: r.roll_no, size_ratio: r.size_ratio, pieces: Number(r.given_qty ?? r.pieces) || 0, avg: r.avg }];
+      });
+      const withTailors = group.find((r) => r.tailor_operations && r.tailor_operations.length > 0);
+      return {
+        ...first,
+        ...(withTailors
+          ? {
+              tailor_operations: withTailors.tailor_operations,
+              tailor_names: withTailors.tailor_names,
+              tailor_total_rate: withTailors.tailor_total_rate,
+              tailor_total_wage: withTailors.tailor_total_wage,
+            }
+          : {}),
+        colour: Array.from(new Set(breakdown.map((b) => b.colour).filter(Boolean))).join(', '),
+        color_breakdown: breakdown,
+        size_ratio: mergedSizes,
+        pieces: totalPieces,
+        given_qty: totalPieces,
+        received_qty: totalReceived,
+        wage_earned: totalWages,
+        split_part: null,
+        is_split: false,
+      };
+    });
+  }, [lots]);
+
   // ─── Filtering ─────────────────────────────────────────────────────────────
   const filteredLots = useMemo(() => {
-    return lots.filter(l => {
+    return consolidatedLots.filter(l => {
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch = !q || (
         String(l.lot_no).includes(q) ||
@@ -1544,7 +1610,7 @@ export default function ProductionPage() {
       else if (activeFilter === 'NF') matchesFilter = (l.factory === 'NF');
       return matchesSearch && matchesFilter;
     });
-  }, [lots, searchQuery, activeFilter]);
+  }, [consolidatedLots, searchQuery, activeFilter]);
 
   const groupedLots = useMemo(() => {
     if (groupBy === 'none') return { 'All Production Lots': filteredLots };
@@ -1566,7 +1632,7 @@ export default function ProductionPage() {
   // ─── Page Titles ───────────────────────────────────────────────────────────
   const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
     overview: { title: 'Production Overview', subtitle: 'Live floor dashboard — Factory Production' },
-    list: { title: 'Production Lots', subtitle: `${filteredLots.length} of ${lots.length} lots` },
+    list: { title: 'Production Lots', subtitle: `${filteredLots.length} of ${consolidatedLots.length} lots` },
     kanban: { title: 'Kanban Board', subtitle: 'Drag-view by production stage' },
     scanner: { title: 'AI Scanner Studio', subtitle: 'Scan lot register with Gemini Vision' },
     wages: { title: 'Tailor Wages & Passbooks', subtitle: `${workers.length} tailors · ₹${totalWagesPending.toLocaleString('en-IN')} pending` },
@@ -2041,7 +2107,22 @@ export default function ProductionPage() {
                                 <div className="font-mono font-bold" style={{ color: '#6366f1' }}>{lot.code}</div>
                                 {lot.style_description && <div className="text-[10px] text-slate-500">{lot.style_description}</div>}
                               </td>
-                              <td className="px-3 py-2.5 font-bold text-slate-800">{lot.colour || '—'}</td>
+                              <td className="px-3 py-2.5 font-bold text-slate-800">
+                                {lot.color_breakdown && lot.color_breakdown.length > 1 ? (
+                                  <div className="flex flex-wrap gap-1 max-w-[200px]">
+                                    {lot.color_breakdown.map((cb, idx) => (
+                                      <span
+                                        key={`${cb.colour}-${idx}`}
+                                        className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700"
+                                      >
+                                        {cb.colour}: {cb.pieces}
+                                      </span>
+                                    ))}
+                                  </div>
+                                ) : (
+                                  lot.colour || '—'
+                                )}
+                              </td>
                               <td className="px-3 py-2.5">
                                 {ratioEntries.length > 0 ? (
                                   <div className="flex flex-wrap gap-1">

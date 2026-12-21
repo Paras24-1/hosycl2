@@ -21,35 +21,94 @@ export async function POST(req: Request) {
 
     if (Array.isArray(body.lots)) {
       let nextAutoNo = existing.reduce((m: number, l: any) => Math.max(m, Number(l.lot_no) || 0), 0) + 1;
-      const prepared = body.lots.map((l: any) => {
+      const byLotNo = new Map<number, any[]>();
+      for (const l of body.lots) {
         const parsedNo = Number(l.lot_no);
         const lotNo = Number.isFinite(parsedNo) && parsedNo > 0 ? parsedNo : nextAutoNo++;
         if (lotNo >= nextAutoNo) nextAutoNo = lotNo + 1;
+        if (!byLotNo.has(lotNo)) byLotNo.set(lotNo, []);
+        byLotNo.get(lotNo)!.push(l);
+      }
+
+      // Consolidate all colour rows sharing the same challan/lot_no into ONE single Production Lot
+      const prepared = Array.from(byLotNo.entries()).map(([lotNo, group]) => {
+        const first = group[0];
+        if (group.length === 1) {
+          const singlePieces = Number(first.given_qty ?? first.pieces) || 0;
+          return {
+            ...first,
+            lot_no: lotNo,
+            challan_no: Number(first.challan_no) || lotNo,
+            given_qty: singlePieces,
+            pieces: singlePieces,
+            received_qty: Number(first.received_qty ?? 0) || 0,
+            split_part: null,
+            is_split: false,
+            color_breakdown: [
+              {
+                colour: String(first.colour || 'MIX').trim(),
+                width: String(first.width || '').trim(),
+                roll_no: String(first.roll_no || '').trim(),
+                size_ratio: first.size_ratio || {},
+                pieces: singlePieces,
+                avg: String(first.avg || '').trim(),
+              },
+            ],
+          };
+        }
+
+        const mergedSizes: Record<string, number> = {};
+        let totalPieces = 0;
+        let totalReceived = 0;
+        const breakdown = group.map((r: any) => {
+          const pcs = Number(r.given_qty ?? r.pieces) || 0;
+          totalPieces += pcs;
+          totalReceived += Number(r.received_qty ?? 0) || 0;
+          if (r.size_ratio && typeof r.size_ratio === 'object') {
+            Object.entries(r.size_ratio).forEach(([sz, q]) => {
+              const n = Number(q) || 0;
+              if (n > 0) mergedSizes[sz] = (mergedSizes[sz] || 0) + n;
+            });
+          }
+          return {
+            colour: String(r.colour || 'MIX').trim(),
+            width: String(r.width || '').trim(),
+            roll_no: String(r.roll_no || '').trim(),
+            size_ratio: r.size_ratio || {},
+            pieces: pcs,
+            avg: String(r.avg || '').trim(),
+          };
+        });
+
+        const uniqueColours = Array.from(new Set(breakdown.map((b) => b.colour).filter(Boolean)));
+        const rate = Number(first.stitching_rate) || 0;
+        const sizeLabels = Object.keys(mergedSizes);
         return {
-          ...l,
+          ...first,
+          temp_id: `lot-${lotNo}-${Date.now()}`,
           lot_no: lotNo,
-          challan_no: Number(l.challan_no) || lotNo,
-          given_qty: Number(l.given_qty ?? l.pieces) || 0,
-          received_qty: Number(l.received_qty ?? 0) || 0,
+          challan_no: Number(first.challan_no) || lotNo,
+          colour: uniqueColours.join(', ') || 'MIX',
+          color_breakdown: breakdown,
+          size_ratio: mergedSizes,
+          size: sizeLabels.length > 0 ? sizeLabels.join(' / ') : first.size || 'MIX',
+          pieces: totalPieces,
+          given_qty: totalPieces,
+          received_qty: totalReceived,
+          stitching_rate: rate,
+          wage_earned: totalPieces * rate,
+          split_part: null,
+          is_split: false,
         };
       });
 
       const existingNos = new Set(existing.map((l: any) => Number(l.lot_no)));
-      const dupes = new Set<number>();
-      for (const l of prepared) {
-        const no = Number(l.lot_no);
-        // Allow multiple colour/split rows belonging to the same challan/lot # within one batch;
-        // only block if that lot # already exists in saved Production Lots.
-        if (existingNos.has(no)) {
-          dupes.add(no);
-        }
-      }
-      if (dupes.size > 0) {
-        const dupList = Array.from(dupes);
+      const dupes = prepared.map((l: any) => Number(l.lot_no)).filter((no) => existingNos.has(no));
+      if (dupes.length > 0) {
         return NextResponse.json(
           {
             success: false,
-            error: `Duplicate Lot # not allowed (${dupList.map((d) => `#${d}`).join(', ')} already used). Please edit Lot # before committing.`,
+            error: `Duplicate Lot # not allowed (${dupes.map((d) => `#${d}`).join(', ')} already used). Please edit Lot # before committing.`,
           },
           { status: 409 }
         );
@@ -61,7 +120,7 @@ export async function POST(req: Request) {
         entity_type: 'lot',
         entity_id: prepared.map((l: any) => l.lot_no).join(','),
         label: `Committed ${prepared.length} Scanned Lot(s)`,
-        details: prepared.map((l: any) => `#${l.lot_no} (${l.code || 'Item'})`).join(', '),
+        details: prepared.map((l: any) => `#${l.lot_no} (${l.code || 'Item'} · ${l.given_qty} pcs)`).join(', '),
       });
       return NextResponse.json({ success: true, count: prepared.length });
     } else {
