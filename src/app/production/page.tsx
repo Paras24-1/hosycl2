@@ -488,6 +488,87 @@ export default function ProductionPage() {
   const [showMissingEmpPopup, setShowMissingEmpPopup] = useState(false);
   const [isAssigningTailors, setIsAssigningTailors] = useState(false);
   const tailorFileInputRef = useRef<HTMLInputElement>(null);
+
+  // Multi-select bulk actions across sections
+  const [selectedLotNos, setSelectedLotNos] = useState<Set<string>>(new Set());
+  const [selectedWorkerIds, setSelectedWorkerIds] = useState<Set<string>>(new Set());
+  const [selectedFabricIds, setSelectedFabricIds] = useState<Set<string>>(new Set());
+  const [selectedProductIds, setSelectedProductIds] = useState<Set<string>>(new Set());
+  const [isBulkWorking, setIsBulkWorking] = useState(false);
+
+  const toggleSetValue = (setter: React.Dispatch<React.SetStateAction<Set<string>>>, val: string) => {
+    setter((prev) => {
+      const next = new Set(prev);
+      if (next.has(val)) next.delete(val);
+      else next.add(val);
+      return next;
+    });
+  };
+
+  const handleBulkDeleteLots = async () => {
+    const ids = Array.from(selectedLotNos);
+    if (ids.length === 0 || isBulkWorking) return;
+    if (!window.confirm(`Move ${ids.length} selected lot(s) (${ids.map((n) => `#${n}`).join(', ')}) to Trash?`)) return;
+    setIsBulkWorking(true);
+    try {
+      const res = await fetch(`/api/production/lots?lot_nos=${encodeURIComponent(ids.join(','))}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.success) {
+        showToast(`Moved ${data.deletedCount ?? ids.length} lot(s) to Trash`);
+        setSelectedLotNos(new Set());
+        await fetchData();
+      } else {
+        showToast(data.error || 'Bulk delete failed');
+      }
+    } finally {
+      setIsBulkWorking(false);
+    }
+  };
+
+  const handleBulkDeleteWorkers = async () => {
+    const ids = Array.from(selectedWorkerIds);
+    if (ids.length === 0 || isBulkWorking) return;
+    if (!window.confirm(`Move ${ids.length} selected employee(s) / contractor(s) to Trash?`)) return;
+    setIsBulkWorking(true);
+    try {
+      await Promise.all(ids.map((id) => fetch(`/api/production/workers?contractor_id=${encodeURIComponent(id)}`, { method: 'DELETE' })));
+      showToast(`Moved ${ids.length} employee(s) to Trash`);
+      setSelectedWorkerIds(new Set());
+      await fetchData();
+    } finally {
+      setIsBulkWorking(false);
+    }
+  };
+
+  const handleBulkDeleteFabrics = async () => {
+    const ids = Array.from(selectedFabricIds);
+    if (ids.length === 0 || isBulkWorking) return;
+    if (!window.confirm(`Move ${ids.length} selected fabric batch(es) to Trash?`)) return;
+    setIsBulkWorking(true);
+    try {
+      await Promise.all(ids.map((id) => fetch(`/api/production/fabric?id=${encodeURIComponent(id)}`, { method: 'DELETE' })));
+      showToast(`Moved ${ids.length} fabric batch(es) to Trash`);
+      setSelectedFabricIds(new Set());
+      await fetchData();
+    } finally {
+      setIsBulkWorking(false);
+    }
+  };
+
+  const handleBulkDeleteProducts = async () => {
+    const ids = Array.from(selectedProductIds);
+    if (ids.length === 0 || isBulkWorking) return;
+    if (!window.confirm(`Move ${ids.length} selected product(s) to Trash?`)) return;
+    setIsBulkWorking(true);
+    try {
+      await Promise.all(ids.map((id) => fetch(`/api/production/products?id=${encodeURIComponent(id)}`, { method: 'DELETE' })));
+      showToast(`Moved ${ids.length} product(s) to Trash`);
+      setSelectedProductIds(new Set());
+      await fetchData();
+    } finally {
+      setIsBulkWorking(false);
+    }
+  };
   const [isScanningFabBill, setIsScanningFabBill] = useState(false);
   const [fabScanError, setFabScanError] = useState<string | null>(null);
   const [scannedInvoice, setScannedInvoice] = useState<{
@@ -2071,6 +2152,45 @@ export default function ProductionPage() {
                 </select>
               </div>
 
+              {/* Bulk Action Bar (Production Lots) */}
+              {selectedLotNos.size > 0 && (
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl border border-indigo-200 bg-indigo-50">
+                  <div className="text-xs font-bold text-indigo-900">
+                    {selectedLotNos.size} lot(s) selected
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      onClick={() => {
+                        const rows = consolidatedLots.filter((l) => selectedLotNos.has(String(l.lot_no)));
+                        downloadCsv(
+                          `selected-lots-${new Date().toISOString().slice(0, 10)}.csv`,
+                          ['Lot #', 'Date', 'Style', 'Colour', 'Pieces', 'Tailor', 'Rate', 'Wage', 'Status'],
+                          rows.map((l) => [l.lot_no, l.date, l.code, l.colour, l.pieces, l.worker_name, l.stitching_rate, l.wage_earned, l.status || 'cutting'])
+                        );
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-white border border-indigo-200 text-indigo-700 text-xs font-bold hover:bg-indigo-100 inline-flex items-center gap-1"
+                    >
+                      <Download className="w-3.5 h-3.5" /> Export Selected
+                    </button>
+                    {canDelete && (
+                      <button
+                        disabled={isBulkWorking}
+                        onClick={handleBulkDeleteLots}
+                        className="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 inline-flex items-center gap-1 disabled:opacity-50"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> {isBulkWorking ? 'Deleting…' : 'Delete Selected'}
+                      </button>
+                    )}
+                    <button
+                      onClick={() => setSelectedLotNos(new Set())}
+                      className="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {/* Table */}
               {Object.entries(groupedLots).map(([groupName, groupLots]) => (
                 <div key={groupName} className="rounded-2xl border overflow-hidden" style={{ background: '#fff', borderColor: '#e5e7eb' }}>
@@ -2084,6 +2204,24 @@ export default function ProductionPage() {
                     <table className="w-full text-xs">
                       <thead>
                         <tr style={{ background: '#f9fafb' }}>
+                          <th className="px-3 py-3 w-9">
+                            <input
+                              type="checkbox"
+                              aria-label="Select all lots"
+                              checked={groupLots.length > 0 && groupLots.every((l) => selectedLotNos.has(String(l.lot_no)))}
+                              onChange={(e) => {
+                                setSelectedLotNos((prev) => {
+                                  const next = new Set(prev);
+                                  groupLots.forEach((l) => {
+                                    if (e.target.checked) next.add(String(l.lot_no));
+                                    else next.delete(String(l.lot_no));
+                                  });
+                                  return next;
+                                });
+                              }}
+                              className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                            />
+                          </th>
                           {['S.No / Lot #', 'Date', 'Brand & Style', 'Colour', 'Size Ratio', 'Fabric / Roll', 'Cut Qty', 'Master / Tailor', 'Rate', 'Wage', 'Status', 'Actions'].map(h => (
                             <th key={h} className="px-3 py-3 text-left font-semibold uppercase tracking-wider text-slate-500" style={{ fontSize: 10 }}>{h}</th>
                           ))}
@@ -2093,8 +2231,18 @@ export default function ProductionPage() {
                         {groupLots.map((lot, i) => {
                           const st = STATUS_CONFIG[lot.status || 'cutting'] || STATUS_CONFIG.cutting;
                           const ratioEntries = lot.size_ratio ? Object.entries(lot.size_ratio) : [];
+                          const isSelected = selectedLotNos.has(String(lot.lot_no));
                           return (
-                            <tr key={i} className="border-t hover:bg-indigo-50/30 transition" style={{ borderColor: '#f3f4f6' }}>
+                            <tr key={i} className={`border-t hover:bg-indigo-50/30 transition ${isSelected ? 'bg-indigo-50/50' : ''}`} style={{ borderColor: '#f3f4f6' }}>
+                              <td className="px-3 py-2.5">
+                                <input
+                                  type="checkbox"
+                                  aria-label={`Select Lot #${lot.lot_no}`}
+                                  checked={isSelected}
+                                  onChange={() => toggleSetValue(setSelectedLotNos, String(lot.lot_no))}
+                                  className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                                />
+                              </td>
                               <td className="px-3 py-2.5">
                                 <div className="flex items-center gap-1.5">
                                   <span className="font-mono font-bold text-[11px] px-2 py-0.5 rounded-lg" style={{ background: '#1e293b', color: '#fff' }}>#{lot.lot_no}</span>
@@ -2728,21 +2876,72 @@ export default function ProductionPage() {
                 ))}
               </div>
 
+              {/* Bulk Action Bar (Workers / Tailors) */}
+              {workers.length > 0 && (
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl border bg-white" style={{ borderColor: selectedWorkerIds.size > 0 ? '#c7d2fe' : '#e5e7eb', background: selectedWorkerIds.size > 0 ? '#eef2ff' : '#fff' }}>
+                  <label className="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={workers.slice(0, 24).length > 0 && workers.slice(0, 24).every((w) => selectedWorkerIds.has(w.id))}
+                      onChange={(e) => {
+                        setSelectedWorkerIds((prev) => {
+                          const next = new Set(prev);
+                          workers.slice(0, 24).forEach((w) => {
+                            if (e.target.checked) next.add(w.id);
+                            else next.delete(w.id);
+                          });
+                          return next;
+                        });
+                      }}
+                      className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                    />
+                    {selectedWorkerIds.size > 0 ? `${selectedWorkerIds.size} employee(s) selected` : 'Select All Employees'}
+                  </label>
+                  {selectedWorkerIds.size > 0 && (
+                    <div className="flex items-center gap-2">
+                      {canDelete && (
+                        <button
+                          disabled={isBulkWorking}
+                          onClick={handleBulkDeleteWorkers}
+                          className="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 inline-flex items-center gap-1 disabled:opacity-50"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" /> {isBulkWorking ? 'Deleting…' : 'Delete Selected'}
+                        </button>
+                      )}
+                      <button
+                        onClick={() => setSelectedWorkerIds(new Set())}
+                        className="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white"
+                      >
+                        Clear
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* Workers Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {workers.slice(0, 24).map((worker, i) => {
                   const isPending = worker.pending_balance > 0;
+                  const isWSelected = selectedWorkerIds.has(worker.id);
                   return (
                     <div
                       key={i}
-                      className="rounded-2xl border p-4 flex flex-col gap-3 hover:shadow-md transition"
+                      className={`rounded-2xl border p-4 flex flex-col gap-3 hover:shadow-md transition ${isWSelected ? 'ring-2 ring-indigo-400' : ''}`}
                       style={{
-                        background: '#fff',
+                        background: isWSelected ? '#eef2ff' : '#fff',
                         borderColor: '#e5e7eb',
                         borderLeft: `4px solid ${isPending ? '#f59e0b' : '#10b981'}`
                       }}
                     >
                       <div className="flex items-center gap-3">
+                        <input
+                          type="checkbox"
+                          aria-label={`Select ${worker.name}`}
+                          checked={isWSelected}
+                          onChange={() => toggleSetValue(setSelectedWorkerIds, worker.id)}
+                          className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer flex-shrink-0"
+                        />
                         <div
                           className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-black text-white flex-shrink-0"
                           style={{ background: `hsl(${(i * 47) % 360},60%,50%)` }}
@@ -3245,10 +3444,50 @@ export default function ProductionPage() {
                         </button>
                       </div>
                     </div>
+                    {selectedFabricIds.size > 0 && (
+                      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-b border-indigo-200 bg-indigo-50">
+                        <span className="text-xs font-bold text-indigo-900">{selectedFabricIds.size} fabric batch(es) selected</span>
+                        <div className="flex items-center gap-2">
+                          {canDelete && (
+                            <button
+                              disabled={isBulkWorking}
+                              onClick={handleBulkDeleteFabrics}
+                              className="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 inline-flex items-center gap-1 disabled:opacity-50"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" /> {isBulkWorking ? 'Deleting…' : 'Delete Selected'}
+                            </button>
+                          )}
+                          <button
+                            onClick={() => setSelectedFabricIds(new Set())}
+                            className="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white"
+                          >
+                            Clear
+                          </button>
+                        </div>
+                      </div>
+                    )}
                     <div className="overflow-x-auto">
                       <table className="w-full text-xs">
                         <thead>
                           <tr style={{ background: '#f9fafb' }}>
+                            <th className="px-3 py-2.5 w-9">
+                              <input
+                                type="checkbox"
+                                aria-label="Select all fabric batches"
+                                checked={registerRows.length > 0 && registerRows.every((f) => selectedFabricIds.has(f.id))}
+                                onChange={(e) => {
+                                  setSelectedFabricIds((prev) => {
+                                    const next = new Set(prev);
+                                    registerRows.forEach((f) => {
+                                      if (e.target.checked) next.add(f.id);
+                                      else next.delete(f.id);
+                                    });
+                                    return next;
+                                  });
+                                }}
+                                className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                              />
+                            </th>
                             {['Date', 'Batch', 'Vendor', 'Fabric', 'Purchased', 'GR', 'Net Qty', 'Rate', 'Net Bill', 'Paid', 'Balance', 'Due Date', 'Action'].map((h) => (
                               <th key={h} className="px-3 py-2.5 text-left font-semibold text-slate-500 uppercase tracking-wider" style={{ fontSize: 10 }}>{h}</th>
                             ))}
@@ -3256,12 +3495,22 @@ export default function ProductionPage() {
                         </thead>
                         <tbody className="divide-y divide-slate-100">
                           {registerRows.length === 0 ? (
-                            <tr><td colSpan={13} className="px-4 py-8 text-center text-slate-400">No fabric purchases found</td></tr>
+                            <tr><td colSpan={14} className="px-4 py-8 text-center text-slate-400">No fabric purchases found</td></tr>
                           ) : (
                             registerRows.map((f) => {
                               const due = getFabBalance(f);
+                              const isFSelected = selectedFabricIds.has(f.id);
                               return (
-                                <tr key={f.id} className="hover:bg-slate-50">
+                                <tr key={f.id} className={`hover:bg-slate-50 ${isFSelected ? 'bg-indigo-50/50' : ''}`}>
+                                  <td className="px-3 py-2.5">
+                                    <input
+                                      type="checkbox"
+                                      aria-label={`Select fabric ${f.fabric_name}`}
+                                      checked={isFSelected}
+                                      onChange={() => toggleSetValue(setSelectedFabricIds, f.id)}
+                                      className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                                    />
+                                  </td>
                                   <td className="px-3 py-2.5 whitespace-nowrap text-slate-600">{f.date}</td>
                                   <td className="px-3 py-2.5 font-mono font-bold text-slate-800">{f.id}</td>
                                   <td className="px-3 py-2.5">
@@ -3866,7 +4115,54 @@ export default function ProductionPage() {
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <>
+                  {/* Bulk Action Bar (Products) */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-2xl border" style={{ borderColor: selectedProductIds.size > 0 ? '#c7d2fe' : '#e5e7eb', background: selectedProductIds.size > 0 ? '#eef2ff' : '#fff' }}>
+                    <label className="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={customProducts.length > 0 && customProducts.every((p) => selectedProductIds.has(p.id))}
+                        onChange={(e) => {
+                          setSelectedProductIds(e.target.checked ? new Set(customProducts.map((p) => p.id)) : new Set());
+                        }}
+                        className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                      />
+                      {selectedProductIds.size > 0 ? `${selectedProductIds.size} product(s) selected` : 'Select All Products'}
+                    </label>
+                    {selectedProductIds.size > 0 && (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          onClick={() => {
+                            const rows = customProducts.filter((p) => selectedProductIds.has(p.id));
+                            downloadCsv(
+                              `selected-products-${new Date().toISOString().slice(0, 10)}.csv`,
+                              ['Design Code', 'Product Name', 'Category', 'Fabric/GSM', 'Sizes', 'Job-Work Rate (₹)', 'Wholesale Rate (₹)', 'Notes'],
+                              rows.map((p) => [p.code, p.name, p.category, p.gsm, p.sizes, p.job_work_rate, p.wholesale_rate, p.notes || ''])
+                            );
+                          }}
+                          className="px-3 py-1.5 rounded-xl bg-white border border-indigo-200 text-indigo-700 text-xs font-bold hover:bg-indigo-100 inline-flex items-center gap-1"
+                        >
+                          <Download className="w-3.5 h-3.5" /> Export Selected
+                        </button>
+                        {canDelete && (
+                          <button
+                            disabled={isBulkWorking}
+                            onClick={handleBulkDeleteProducts}
+                            className="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 inline-flex items-center gap-1 disabled:opacity-50"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" /> {isBulkWorking ? 'Deleting…' : 'Delete Selected'}
+                          </button>
+                        )}
+                        <button
+                          onClick={() => setSelectedProductIds(new Set())}
+                          className="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white"
+                        >
+                          Clear
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                   {customProducts
                     .filter(
                       (p) =>
@@ -3875,8 +4171,10 @@ export default function ProductionPage() {
                         p.name.toLowerCase().includes(prodSearch.toLowerCase()) ||
                         p.category.toLowerCase().includes(prodSearch.toLowerCase())
                     )
-                    .map((p) => (
-                      <div key={p.id} className="rounded-2xl border overflow-hidden bg-white flex flex-col hover:shadow-lg transition" style={{ borderColor: '#e5e7eb' }}>
+                    .map((p) => {
+                      const isPSelected = selectedProductIds.has(p.id);
+                      return (
+                      <div key={p.id} className={`rounded-2xl border overflow-hidden bg-white flex flex-col hover:shadow-lg transition ${isPSelected ? 'ring-2 ring-indigo-500' : ''}`} style={{ borderColor: '#e5e7eb' }}>
                         <div className="aspect-[4/3] bg-slate-100 relative overflow-hidden flex items-center justify-center">
                           {p.image ? (
                             <img src={p.image} alt={p.name} className="w-full h-full object-cover object-top" />
@@ -3886,6 +4184,13 @@ export default function ProductionPage() {
                           <span className="absolute top-2.5 left-2.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900/80 text-white">
                             {p.category} · {p.gsm}
                           </span>
+                          <input
+                            type="checkbox"
+                            aria-label={`Select ${p.name}`}
+                            checked={isPSelected}
+                            onChange={() => toggleSetValue(setSelectedProductIds, p.id)}
+                            className="absolute top-2.5 right-2.5 w-4 h-4 rounded border-white text-indigo-600 focus:ring-indigo-500 cursor-pointer shadow"
+                          />
                         </div>
                         <div className="p-4 flex-1 flex flex-col gap-2">
                           <div>
@@ -3928,8 +4233,10 @@ export default function ProductionPage() {
                           )}
                         </div>
                       </div>
-                    ))}
-                </div>
+                      );
+                    })}
+                  </div>
+                </>
               )}
             </div>
           )}
