@@ -6432,19 +6432,52 @@ export default function ProductionPage() {
                                 </select>
                                 {isUnmatched && (
                                   <div className="inline-flex flex-wrap items-center gap-1.5">
-                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
-                                      New: &ldquo;{alloc.raw_name}&rdquo; (not in dashboard)
+                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 inline-flex items-center gap-1">
+                                      New:
+                                      <input
+                                        type="text"
+                                        value={alloc.raw_name}
+                                        aria-label="Edit scanned employee name"
+                                        onChange={(e) => {
+                                          const newRaw = e.target.value;
+                                          const norm = (s: string) => s.trim().replace(/\s+/g, ' ').toUpperCase();
+                                          const matched = newRaw.trim()
+                                            ? workers.find((w: any) => norm(String(w.name || '')) === norm(newRaw))
+                                            : null;
+                                          setTailorRows((prev) =>
+                                            prev.map((r) =>
+                                              r.id === row.id
+                                                ? {
+                                                    ...r,
+                                                    allocations: r.allocations.map((a) =>
+                                                      a.id === alloc.id
+                                                        ? {
+                                                            ...a,
+                                                            raw_name: newRaw,
+                                                            worker_id: matched ? matched.id : '',
+                                                            worker_name: matched ? matched.name : '',
+                                                          }
+                                                        : a
+                                                    ),
+                                                  }
+                                                : r
+                                            )
+                                          );
+                                        }}
+                                        className="px-1.5 py-0.5 rounded bg-white border border-amber-300 text-[10px] font-bold text-amber-900 outline-none focus:ring-1 focus:ring-amber-500 w-24 sm:w-28"
+                                      />
+                                      <span className="opacity-75">(not in dashboard)</span>
                                     </span>
                                     <button
                                       type="button"
-                                      disabled={creatingEmpName !== null}
+                                      disabled={creatingEmpName !== null || !alloc.raw_name.trim()}
                                       onClick={() => handleQuickCreateTailor(alloc.raw_name)}
                                       className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition active:scale-95 disabled:opacity-50 inline-flex items-center gap-1"
                                     >
                                       <Plus className="w-3 h-3" />
                                       {creatingEmpName === alloc.raw_name.trim().toUpperCase()
-                                        ? `Creating ${alloc.raw_name}…`
-                                        : `Create Emp ${alloc.raw_name}`}
+                                        ? `Creating ${alloc.raw_name.trim()}…`
+                                        : `Create Emp ${alloc.raw_name.trim()}`}
                                     </button>
                                   </div>
                                 )}
