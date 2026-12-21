@@ -296,20 +296,16 @@ export async function PATCH(req: Request) {
       lot.tailor_total_wage = Number(totalWage.toFixed(2));
       lot.tailor_scanned_at = new Date().toISOString();
 
-      // If lot had no assigned worker yet, assign summary from scanned tailors
-      const isCurrentlyUnassigned =
-        !lot.worker_id ||
-        lot.status === 'cut_only' ||
-        String(lot.worker_name || '').toUpperCase().includes('UNASSIGNED');
-      if (isCurrentlyUnassigned && uniqueNames.length > 0) {
+      // Update worker summary & move status to 'stitching' whenever tailors are assigned
+      if (uniqueNames.length > 0) {
         const firstId = nameToId.get(uniqueNames[0].toUpperCase()) || '';
         lot.worker_id = firstId || lot.worker_id;
         lot.worker_name =
           uniqueNames.length === 1
             ? uniqueNames[0]
             : `${uniqueNames[0]} +${uniqueNames.length - 1} Tailors`;
-        if (lot.status === 'cut_only') {
-          lot.status = 'cutting';
+        if (!lot.status || lot.status === 'cut_only' || lot.status === 'cutting') {
+          lot.status = 'stitching';
         }
       }
       if (totalRate > 0 && (!lot.stitching_rate || Number(lot.stitching_rate) === 0)) {
