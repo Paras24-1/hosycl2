@@ -2324,7 +2324,7 @@ export default function ProductionPage() {
                               className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
                             />
                           </th>
-                          {['S.No / Lot #', 'Date', 'Brand & Style', 'Colour', 'Size Ratio', 'Fabric / Roll', 'Cut Qty', 'Master / Tailor', 'Rate', 'Wage', 'Status', 'Actions'].map(h => (
+                          {['S.No / Lot #', 'Date', 'Brand & Style', 'Colour', 'Size Ratio', 'Fabric / Roll', 'Cut Qty', 'Tailors / Ops', 'Rate', 'Wage', 'Status', 'Actions'].map(h => (
                             <th key={h} className="px-3 py-3 text-left font-semibold uppercase tracking-wider text-slate-500" style={{ fontSize: 10 }}>{h}</th>
                           ))}
                         </tr>
@@ -2396,12 +2396,30 @@ export default function ProductionPage() {
                               </td>
                               <td className="px-3 py-2.5 font-black text-slate-900">{lot.pieces} pcs</td>
                               <td className="px-3 py-2.5">
-                                <div className="font-medium text-slate-800">{lot.worker_name}</div>
-                                <div className="text-[10px] text-slate-400">
-                                  {lot.tailor_operations && lot.tailor_operations.length > 0
-                                    ? `${lot.tailor_operations.length} ops · ${lot.tailor_names?.length || 0} tailors`
-                                    : lot.master}
-                                </div>
+                                {lot.tailor_operations && lot.tailor_operations.length > 0 ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => openTailorScanModal(lot)}
+                                    className="text-left group"
+                                  >
+                                    <div className="font-semibold text-slate-800 group-hover:text-emerald-700">
+                                      {lot.tailor_names && lot.tailor_names.length > 0
+                                        ? lot.tailor_names.length === 1
+                                          ? lot.tailor_names[0]
+                                          : `${lot.tailor_names[0]} +${lot.tailor_names.length - 1}`
+                                        : lot.worker_name}
+                                    </div>
+                                    <span className="inline-block mt-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                      {lot.tailor_operations.length} ops · {lot.tailor_names?.length || 0} tailors
+                                    </span>
+                                  </button>
+                                ) : (
+                                  <div className="font-medium text-slate-700">
+                                    {lot.worker_name && !lot.worker_name.toUpperCase().includes('UNASSIGNED')
+                                      ? lot.worker_name
+                                      : <span className="text-slate-400 italic">Not assigned</span>}
+                                  </div>
+                                )}
                               </td>
                               <td className="px-3 py-2.5 text-slate-600">₹{lot.stitching_rate}</td>
                               <td className="px-3 py-2.5 font-bold" style={{ color: '#10b981' }}>₹{lot.wage_earned}</td>
@@ -5670,7 +5688,7 @@ export default function ProductionPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <div>
                     <label className="font-semibold text-slate-700 mb-1 block">Or Total Qty</label>
                     <input
@@ -5684,12 +5702,20 @@ export default function ProductionPage() {
                     />
                   </div>
                   <div>
-                    <label className="font-semibold text-slate-700 mb-1 block">Cutting Master</label>
-                    <input value={manMaster} onChange={(e) => setManMaster(e.target.value)} placeholder="Master name" className="w-full px-3 py-2 rounded-xl border" style={{ borderColor: '#e5e7eb' }} />
-                  </div>
-                  <div>
-                    <label className="font-semibold text-slate-700 mb-1 block">Tailor / Line</label>
-                    <input value={manWorker} onChange={(e) => setManWorker(e.target.value)} placeholder="Worker name" className="w-full px-3 py-2 rounded-xl border" style={{ borderColor: '#e5e7eb' }} />
+                    <label className="font-semibold text-slate-700 mb-1 block">Tailor / Employee (Dashboard)</label>
+                    <select
+                      value={manWorker}
+                      onChange={(e) => setManWorker(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl border bg-white font-medium"
+                      style={{ borderColor: '#e5e7eb' }}
+                    >
+                      <option value="">-- Assign Later via Tailor Sheet --</option>
+                      {workers.map((w: any) => (
+                        <option key={w.id} value={w.name}>
+                          {w.name}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                   <div>
                     <label className="font-semibold text-slate-700 mb-1 block">Rate (₹/pc)</label>
@@ -6265,26 +6291,73 @@ export default function ProductionPage() {
                       {isScanningTailors ? 'Scanning…' : 'Re-scan'}
                     </button>
                   )}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setTailorRows((prev) => [
-                        ...prev,
-                        {
-                          id: `tr-m-${Date.now()}`,
-                          raw_op_name: '',
-                          op_name: '',
-                          rate: '0',
-                          allocations: [
-                            { id: `ta-m-${Date.now()}`, raw_name: '', worker_id: '', worker_name: '', qty: String(tailorScanLot.pieces || 0) },
-                          ],
-                        },
-                      ])
-                    }
-                    className="ml-auto px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 flex items-center gap-1"
-                  >
-                    <Plus className="w-3.5 h-3.5" /> Add Operation
-                  </button>
+                  <div className="ml-auto flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setTailorRows(
+                          DASHBOARD_OPERATIONS.map((op, idx) => ({
+                            id: `tr-sheet-${idx}-${Date.now()}`,
+                            raw_op_name: op.op_name,
+                            op_name: op.op_name,
+                            rate: String(op.default_rate),
+                            allocations: [
+                              {
+                                id: `ta-sheet-${idx}-${Date.now()}`,
+                                raw_name: '',
+                                worker_id: '',
+                                worker_name: '',
+                                qty: String(tailorScanLot.pieces || 0),
+                              },
+                            ],
+                          }))
+                        )
+                      }
+                      className="px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 flex items-center gap-1"
+                    >
+                      <FileSpreadsheet className="w-3.5 h-3.5" /> Load All 33 Ops
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setTailorRows((prev) => [
+                          ...prev,
+                          {
+                            id: `tr-m-${Date.now()}`,
+                            raw_op_name: '',
+                            op_name: '',
+                            rate: '0',
+                            allocations: [
+                              { id: `ta-m-${Date.now()}`, raw_name: '', worker_id: '', worker_name: '', qty: String(tailorScanLot.pieces || 0) },
+                            ],
+                          },
+                        ])
+                      }
+                      className="px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 flex items-center gap-1"
+                    >
+                      <Plus className="w-3.5 h-3.5" /> Add Operation
+                    </button>
+                  </div>
+                </div>
+
+                {/* Sheet Header Strip matching the uploaded Challan */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 rounded-xl bg-slate-900 text-white text-xs">
+                  <div>
+                    <span className="text-[9px] uppercase text-slate-400 block">Challan No</span>
+                    <span className="font-mono font-black text-emerald-400">#{tailorScanLot.lot_no}</span>
+                  </div>
+                  <div>
+                    <span className="text-[9px] uppercase text-slate-400 block">Style No</span>
+                    <span className="font-mono font-bold truncate block">{tailorScanLot.code || '—'}</span>
+                  </div>
+                  <div>
+                    <span className="text-[9px] uppercase text-slate-400 block">Total Qty</span>
+                    <span className="font-black">{tailorScanLot.pieces} pcs</span>
+                  </div>
+                  <div>
+                    <span className="text-[9px] uppercase text-slate-400 block">Date</span>
+                    <span className="font-semibold">{tailorScanLot.date || '—'}</span>
+                  </div>
                 </div>
 
                 {tailorScanError && (
