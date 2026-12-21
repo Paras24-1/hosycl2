@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import ErpGate from '@/components/ErpGate';
 import CameraScannerModal from '@/components/CameraScannerModal';
+import { DASHBOARD_OPERATIONS } from '@/data/production/operations';
 import { useAuth } from '@/context/AuthContext';
 import {
   Factory, Camera, Upload, CheckCircle2, AlertCircle, Search, Filter,
@@ -55,6 +56,15 @@ interface LotRow {
   avg?: string;
   line_incharge?: string;
   hod?: string;
+  tailor_operations?: Array<{
+    op_name: string;
+    rate: number;
+    allocations: Array<{ worker_id: string; worker_name: string; qty: number }>;
+  }>;
+  tailor_names?: string[];
+  tailor_total_rate?: number;
+  tailor_total_wage?: number;
+  tailor_scanned_at?: string;
 }
 
 interface FabricBatch {
@@ -446,7 +456,30 @@ export default function ProductionPage() {
   // Fabric Purchase Bill AI Scanner
   const [showFabScanModal, setShowFabScanModal] = useState(false);
   const [fabScanImage, setFabScanImage] = useState('');
-  const [cameraTarget, setCameraTarget] = useState<'lot' | 'fabric_bill' | null>(null);
+  const [cameraTarget, setCameraTarget] = useState<'lot' | 'fabric_bill' | 'tailor' | null>(null);
+
+  // Operation-Wise Tailor Sheet Scanner (per Lot)
+  const [tailorScanLot, setTailorScanLot] = useState<LotRow | null>(null);
+  const [tailorScanImage, setTailorScanImage] = useState('');
+  const [isScanningTailors, setIsScanningTailors] = useState(false);
+  const [tailorScanError, setTailorScanError] = useState<string | null>(null);
+  const [tailorRows, setTailorRows] = useState<Array<{
+    id: string;
+    raw_op_name: string;
+    op_name: string;
+    rate: string;
+    allocations: Array<{
+      id: string;
+      raw_name: string;
+      worker_id: string;
+      worker_name: string;
+      qty: string;
+    }>;
+  }>>([]);
+  const [missingEmpNames, setMissingEmpNames] = useState<string[]>([]);
+  const [showMissingEmpPopup, setShowMissingEmpPopup] = useState(false);
+  const [isAssigningTailors, setIsAssigningTailors] = useState(false);
+  const tailorFileInputRef = useRef<HTMLInputElement>(null);
   const [isScanningFabBill, setIsScanningFabBill] = useState(false);
   const [fabScanError, setFabScanError] = useState<string | null>(null);
   const [scannedInvoice, setScannedInvoice] = useState<{
@@ -1199,6 +1232,264 @@ export default function ProductionPage() {
     }
   };
 
+  // Operation-Wise Tailor Challan Scanner (strictly matched against dashboard workers & operations)
+  const openTailorScanModal = (lot: LotRow) => {
+    setTailorScanLot(lot);
+    setTailorScanImage('');
+    setTailorScanError(null);
+    setShowMissingEmpPopup(false);
+    setMissingEmpNames([]);
+    if (Array.isArray(lot.tailor_operations) && lot.tailor_operations.length > 0) {
+      setTailorRows(
+        lot.tailor_operations.map((op, i) => ({
+          id: `tr-exist-${i}-${Date.now()}`,
+          raw_op_name: op.op_name,
+          op_name: op.op_name,
+          rate: String(op.rate ?? 0),
+          allocations: (op.allocations || []).map((a, j) => ({
+            id: `ta-exist-${i}-${j}-${Date.now()}`,
+            raw_name: a.worker_name,
+            worker_id: a.worker_id,
+            worker_name: a.worker_name,
+            qty: String(a.qty ?? 0),
+          })),
+        }))
+      );
+    } else {
+      setTailorRows([]);
+    }
+  };
+
+  const runTailorScan = async (imageSrc: string) => {
+    if (!imageSrc) {
+      setTailorScanError('Please upload or capture a tailor challan sheet first.');
+      return;
+    }
+    setIsScanningTailors(true);
+    setTailorScanError(null);
+    setShowMissingEmpPopup(false);
+    setMissingEmpNames([]);
+    try {
+      const knownOperations = DASHBOARD_OPERATIONS.map((o) => o.op_name);
+      const knownWorkers = workers.map((w: any) => String(w.name || '').trim()).filter(Boolean);
+      const res = await fetch('/api/line-production/ocr', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          image: imageSrc,
+          sheetType: 'line',
+          knownOperations,
+          knownWorkers,
+        }),
+      });
+      const data = await res.json();
+      if (!data.success || !data.data) {
+        setTailorScanError(data.error || 'Could not extract tailor operations from sheet.');
+        return;
+      }
+
+      const rawOps = Array.isArray(data.data.operations) ? data.data.operations : [];
+      if (rawOps.length === 0) {
+        setTailorScanError('No operation rows found on this sheet. Make sure the photo is clear and well-lit.');
+        return;
+      }
+
+      const norm = (s: string) => s.trim().replace(/\s+/g, ' ').toUpperCase();
+      const mappedRows = rawOps.map((op: any, i: number) => {
+        const rawOpName = String(op.op_name || '').trim();
+        const matchedOp = DASHBOARD_OPERATIONS.find((o) => norm(o.op_name) === norm(rawOpName));
+        const rateVal =
+          matchedOp !== undefined
+            ? String(Number(op.rate) > 0 ? Number(op.rate) : matchedOp.default_rate)
+            : String(Number(op.rate) || 0);
+
+        const rawAllocs = Array.isArray(op.allocations) ? op.allocations : [];
+        const mappedAllocs = rawAllocs
+          .map((a: any, j: number) => {
+            const rawName = String(a.operator_name || '').trim();
+            const qty = Number(a.qty) || 0;
+            if (!rawName && qty <= 0) return null;
+            // Strict dashboard match ONLY — never randomly assign another worker
+            const matchedWorker = workers.find(
+              (w: any) => norm(String(w.name || '')) === norm(rawName)
+            );
+            return {
+              id: `ta-${i}-${j}-${Date.now()}`,
+              raw_name: rawName,
+              worker_id: matchedWorker ? matchedWorker.id : '',
+              worker_name: matchedWorker ? matchedWorker.name : '',
+              qty: String(qty),
+            };
+          })
+          .filter(Boolean) as Array<{ id: string; raw_name: string; worker_id: string; worker_name: string; qty: string }>;
+
+        return {
+          id: `tr-${i}-${Date.now()}`,
+          raw_op_name: rawOpName,
+          op_name: matchedOp ? matchedOp.op_name : '',
+          rate: rateVal,
+          allocations:
+            mappedAllocs.length > 0
+              ? mappedAllocs
+              : [{ id: `ta-${i}-0-${Date.now()}`, raw_name: '', worker_id: '', worker_name: '', qty: '0' }],
+        };
+      });
+
+      setTailorRows(mappedRows);
+      showToast(`Extracted ${mappedRows.length} operation row(s) from tailor sheet`);
+    } catch (err: any) {
+      setTailorScanError(err?.message || 'Network error while scanning tailor sheet.');
+    } finally {
+      setIsScanningTailors(false);
+    }
+  };
+
+  const handleTailorFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const dataUrl = ev.target?.result as string;
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 1280;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        const compressed = ctx ? (ctx.drawImage(img, 0, 0, w, h), canvas.toDataURL('image/jpeg', 0.78)) : dataUrl;
+        setTailorScanImage(compressed);
+        runTailorScan(compressed);
+      };
+      img.onerror = () => {
+        setTailorScanImage(dataUrl);
+        runTailorScan(dataUrl);
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleAssignTailors = async (createMissing: boolean) => {
+    if (!tailorScanLot || isAssigningTailors) return;
+
+    // Collect unique unmatched scanned employee names
+    const missingMap = new Map<string, string>();
+    for (const row of tailorRows) {
+      for (const a of row.allocations) {
+        const raw = a.raw_name.trim();
+        if (!a.worker_id && raw && !missingMap.has(raw.toUpperCase())) {
+          missingMap.set(raw.toUpperCase(), raw);
+        }
+      }
+    }
+    const missingList = Array.from(missingMap.values());
+
+    if (missingList.length > 0 && !createMissing) {
+      setMissingEmpNames(missingList);
+      setShowMissingEmpPopup(true);
+      return;
+    }
+
+    setIsAssigningTailors(true);
+    try {
+      const createdByUpper = new Map<string, { id: string; name: string }>();
+
+      if (missingList.length > 0 && createMissing) {
+        for (const empName of missingList) {
+          const wRes = await fetch('/api/production/workers', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'add_contractor',
+              name: empName,
+              tailor_count: 1,
+              location: 'In-House Line',
+            }),
+          });
+          const wData = await wRes.json();
+          if (wData.success && wData.contractor) {
+            createdByUpper.set(empName.toUpperCase(), {
+              id: wData.contractor.id,
+              name: wData.contractor.name,
+            });
+          } else {
+            throw new Error(wData.error || `Failed to create employee "${empName}"`);
+          }
+        }
+      }
+
+      const payloadOps = tailorRows
+        .map((row) => ({
+          op_name: row.op_name || row.raw_op_name || 'UNSPECIFIED OPERATION',
+          rate: Math.max(0, Number(row.rate) || 0),
+          allocations: row.allocations
+            .map((a) => {
+              let workerId = a.worker_id;
+              let workerName = a.worker_name;
+              if (!workerId && a.raw_name.trim()) {
+                const created = createdByUpper.get(a.raw_name.trim().toUpperCase());
+                if (created) {
+                  workerId = created.id;
+                  workerName = created.name;
+                }
+              }
+              const qty = Math.max(0, Number(a.qty) || 0);
+              if (!workerId || !workerName || qty <= 0) return null;
+              return { worker_id: workerId, worker_name: workerName, qty };
+            })
+            .filter(Boolean),
+        }))
+        .filter((op) => op.allocations.length > 0);
+
+      if (payloadOps.length === 0) {
+        showToast('Please select at least one dashboard employee & qty before assigning.');
+        return;
+      }
+
+      const res = await fetch('/api/production/lots', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lot_no: tailorScanLot.lot_no,
+          action: 'assign_tailors',
+          tailor_operations: payloadOps,
+        }),
+      });
+      const data = await res.json();
+      if (!data.success) {
+        showToast(data.error || 'Could not assign tailors to lot.');
+        return;
+      }
+
+      showToast(
+        createdByUpper.size > 0
+          ? `Created ${createdByUpper.size} employee(s) & assigned to Lot #${tailorScanLot.lot_no}!`
+          : `Assigned scanned tailors to Lot #${tailorScanLot.lot_no}!`
+      );
+      setShowMissingEmpPopup(false);
+      setMissingEmpNames([]);
+      setTailorScanLot(null);
+      await fetchData();
+    } catch (err: any) {
+      showToast(err?.message || 'Error while assigning tailors to lot.');
+    } finally {
+      setIsAssigningTailors(false);
+    }
+  };
+
   const handleAskAssistant = async (queryText?: string) => {
     const text = queryText || chatInput;
     if (!text.trim()) return;
@@ -1775,7 +2066,11 @@ export default function ProductionPage() {
                               <td className="px-3 py-2.5 font-black text-slate-900">{lot.pieces} pcs</td>
                               <td className="px-3 py-2.5">
                                 <div className="font-medium text-slate-800">{lot.worker_name}</div>
-                                <div className="text-[10px] text-slate-400">{lot.master}</div>
+                                <div className="text-[10px] text-slate-400">
+                                  {lot.tailor_operations && lot.tailor_operations.length > 0
+                                    ? `${lot.tailor_operations.length} ops · ${lot.tailor_names?.length || 0} tailors`
+                                    : lot.master}
+                                </div>
                               </td>
                               <td className="px-3 py-2.5 text-slate-600">₹{lot.stitching_rate}</td>
                               <td className="px-3 py-2.5 font-bold" style={{ color: '#10b981' }}>₹{lot.wage_earned}</td>
@@ -1787,6 +2082,13 @@ export default function ProductionPage() {
                               </td>
                               <td className="px-3 py-2.5 whitespace-nowrap">
                                 <div className="flex items-center gap-1">
+                                  <button
+                                    onClick={() => openTailorScanModal(lot)}
+                                    title="Scan Tailors / Operation Challan"
+                                    className="px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-700 text-[10px] font-bold inline-flex items-center gap-1"
+                                  >
+                                    <Camera className="w-3 h-3" /> {lot.tailor_operations && lot.tailor_operations.length > 0 ? `Tailors (${lot.tailor_names?.length || 0})` : 'Scan Tailors'}
+                                  </button>
                                   <button
                                     onClick={() =>
                                       setEditLotTarget({
@@ -5421,15 +5723,404 @@ export default function ProductionPage() {
           </div>
         )}
 
+        {/* ── Scan Tailors / Operation Challan Modal ─────────────────── */}
+        {tailorScanLot && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/70 backdrop-blur-sm">
+            <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+              {/* Header */}
+              <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div>
+                  <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+                    <Users className="w-4 h-4 text-emerald-600" />
+                    Scan Tailors — Lot #{tailorScanLot.lot_no}
+                  </h3>
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    {tailorScanLot.code} · {tailorScanLot.pieces} pcs · Operations &amp; Tailors are matched strictly from your dashboard
+                  </p>
+                </div>
+                <button
+                  onClick={() => {
+                    setTailorScanLot(null);
+                    setShowMissingEmpPopup(false);
+                    setMissingEmpNames([]);
+                  }}
+                  className="p-2 rounded-xl hover:bg-slate-200 text-slate-500"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Body */}
+              <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+                {/* Upload / Camera bar */}
+                <div className="flex flex-wrap items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <input
+                    type="file"
+                    ref={tailorFileInputRef}
+                    accept="image/*"
+                    onChange={handleTailorFileUpload}
+                    className="hidden"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setCameraTarget('tailor')}
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold text-white flex items-center gap-1.5 shadow-sm active:scale-95 transition"
+                    style={{ background: 'linear-gradient(135deg,#10b981,#059669)' }}
+                  >
+                    <Camera className="w-3.5 h-3.5" /> Scan with Camera
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => tailorFileInputRef.current?.click()}
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 flex items-center gap-1.5"
+                  >
+                    <Upload className="w-3.5 h-3.5" /> Upload Tailor Sheet
+                  </button>
+                  {tailorScanImage && (
+                    <button
+                      type="button"
+                      disabled={isScanningTailors}
+                      onClick={() => runTailorScan(tailorScanImage)}
+                      className="px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 flex items-center gap-1.5 disabled:opacity-50"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
+                      {isScanningTailors ? 'Scanning…' : 'Re-scan'}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setTailorRows((prev) => [
+                        ...prev,
+                        {
+                          id: `tr-m-${Date.now()}`,
+                          raw_op_name: '',
+                          op_name: '',
+                          rate: '0',
+                          allocations: [
+                            { id: `ta-m-${Date.now()}`, raw_name: '', worker_id: '', worker_name: '', qty: String(tailorScanLot.pieces || 0) },
+                          ],
+                        },
+                      ])
+                    }
+                    className="ml-auto px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 flex items-center gap-1"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Add Operation
+                  </button>
+                </div>
+
+                {tailorScanError && (
+                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                    {tailorScanError}
+                  </div>
+                )}
+
+                {isScanningTailors && (
+                  <div className="p-10 rounded-2xl bg-slate-900 text-center">
+                    <div className="w-12 h-12 mx-auto mb-3 rounded-2xl flex items-center justify-center animate-pulse" style={{ background: 'linear-gradient(135deg,#10b981,#059669)' }}>
+                      <Sparkles className="w-6 h-6 text-white" />
+                    </div>
+                    <div className="text-sm font-bold text-white">Gemini AI Scanning Tailor Sheet…</div>
+                    <div className="text-xs text-emerald-300 mt-1">Matching operations &amp; tailors strictly against your dashboard</div>
+                  </div>
+                )}
+
+                {!isScanningTailors && tailorRows.length === 0 && (
+                  <div className="p-8 rounded-2xl border-2 border-dashed border-slate-200 text-center text-slate-500 text-xs">
+                    Upload or scan the Operation-Wise Tailor Challan for Lot #{tailorScanLot.lot_no} to extract all entries.
+                  </div>
+                )}
+
+                {!isScanningTailors && tailorRows.length > 0 && (
+                  <div className="space-y-3">
+                    {tailorRows.map((row, rIdx) => (
+                      <div key={row.id} className="rounded-xl border border-slate-200 bg-white p-3 space-y-2.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-[11px] font-black text-slate-400 w-6">#{rIdx + 1}</span>
+                          <div className="flex-1 min-w-[200px]">
+                            <select
+                              value={row.op_name}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                const opDef = DASHBOARD_OPERATIONS.find((o) => o.op_name === val);
+                                setTailorRows((prev) =>
+                                  prev.map((r) =>
+                                    r.id === row.id
+                                      ? { ...r, op_name: val, rate: opDef ? String(opDef.default_rate) : r.rate }
+                                      : r
+                                  )
+                                );
+                              }}
+                              className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-semibold ${row.op_name ? 'border-slate-200 bg-slate-50 text-slate-900' : 'border-amber-300 bg-amber-50 text-amber-900'}`}
+                            >
+                              <option value="">-- Select Operation from Dashboard --</option>
+                              {DASHBOARD_OPERATIONS.map((op) => (
+                                <option key={op.id} value={op.op_name}>
+                                  {op.op_name} (₹{op.default_rate})
+                                </option>
+                              ))}
+                            </select>
+                            {!row.op_name && row.raw_op_name && (
+                              <div className="text-[10px] text-amber-700 font-semibold mt-0.5">
+                                Sheet read: &ldquo;{row.raw_op_name}&rdquo; (not matched — select from dashboard)
+                              </div>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <span className="text-[11px] text-slate-400 font-semibold">₹</span>
+                            <input
+                              type="number"
+                              step="0.05"
+                              value={row.rate}
+                              onChange={(e) =>
+                                setTailorRows((prev) =>
+                                  prev.map((r) => (r.id === row.id ? { ...r, rate: e.target.value } : r))
+                                )
+                              }
+                              className="w-20 px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-800"
+                              placeholder="Rate"
+                            />
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setTailorRows((prev) =>
+                                prev.map((r) =>
+                                  r.id === row.id
+                                    ? {
+                                        ...r,
+                                        allocations: [
+                                          ...r.allocations,
+                                          { id: `ta-${Date.now()}-${Math.random()}`, raw_name: '', worker_id: '', worker_name: '', qty: '0' },
+                                        ],
+                                      }
+                                    : r
+                                )
+                              )
+                            }
+                            className="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[10px] font-bold text-slate-700 flex items-center gap-1"
+                          >
+                            <Plus className="w-3 h-3" /> Tailor
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setTailorRows((prev) => prev.filter((r) => r.id !== row.id))}
+                            className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50"
+                            title="Remove Operation"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+
+                        {/* Allocations */}
+                        <div className="pl-7 space-y-1.5">
+                          {row.allocations.map((alloc) => {
+                            const isUnmatched = !alloc.worker_id && !!alloc.raw_name.trim();
+                            return (
+                              <div key={alloc.id} className="flex flex-wrap items-center gap-2">
+                                <select
+                                  value={alloc.worker_id}
+                                  onChange={(e) => {
+                                    const wId = e.target.value;
+                                    const wObj = workers.find((w: any) => w.id === wId);
+                                    setTailorRows((prev) =>
+                                      prev.map((r) =>
+                                        r.id === row.id
+                                          ? {
+                                              ...r,
+                                              allocations: r.allocations.map((a) =>
+                                                a.id === alloc.id
+                                                  ? { ...a, worker_id: wId, worker_name: wObj?.name || '' }
+                                                  : a
+                                              ),
+                                            }
+                                          : r
+                                      )
+                                    );
+                                  }}
+                                  className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium min-w-[200px] ${
+                                    isUnmatched
+                                      ? 'border-amber-400 bg-amber-50 text-amber-900'
+                                      : 'border-slate-200 bg-white text-slate-800'
+                                  }`}
+                                >
+                                  <option value="">-- Select Employee from Dashboard --</option>
+                                  {workers.map((w: any) => (
+                                    <option key={w.id} value={w.id}>
+                                      {w.name}
+                                    </option>
+                                  ))}
+                                </select>
+                                {isUnmatched && (
+                                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                                    New: &ldquo;{alloc.raw_name}&rdquo; (not in dashboard)
+                                  </span>
+                                )}
+                                <input
+                                  type="number"
+                                  value={alloc.qty}
+                                  onChange={(e) =>
+                                    setTailorRows((prev) =>
+                                      prev.map((r) =>
+                                        r.id === row.id
+                                          ? {
+                                              ...r,
+                                              allocations: r.allocations.map((a) =>
+                                                a.id === alloc.id ? { ...a, qty: e.target.value } : a
+                                              ),
+                                            }
+                                          : r
+                                      )
+                                    )
+                                  }
+                                  className="w-20 px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-800"
+                                  placeholder="Qty"
+                                />
+                                <span className="text-[11px] text-slate-400">pcs</span>
+                                <span className="text-[11px] font-bold text-emerald-700 ml-1">
+                                  ₹{((Number(alloc.qty) || 0) * (Number(row.rate) || 0)).toFixed(2)}
+                                </span>
+                                {row.allocations.length > 1 && (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setTailorRows((prev) =>
+                                        prev.map((r) =>
+                                          r.id === row.id
+                                            ? { ...r, allocations: r.allocations.filter((a) => a.id !== alloc.id) }
+                                            : r
+                                        )
+                                      )
+                                    }
+                                    className="p-1 text-slate-400 hover:text-rose-500"
+                                  >
+                                    <X className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Footer */}
+              <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+                <div className="text-xs text-slate-600 flex flex-wrap gap-4">
+                  <span>
+                    <strong className="text-slate-900">{tailorRows.length}</strong> ops
+                  </span>
+                  <span>
+                    Total Wages:{' '}
+                    <strong className="text-emerald-700">
+                      ₹
+                      {tailorRows
+                        .reduce(
+                          (sum, r) =>
+                            sum +
+                            r.allocations.reduce(
+                              (s, a) => s + (Number(a.qty) || 0) * (Number(r.rate) || 0),
+                              0
+                            ),
+                          0
+                        )
+                        .toFixed(2)}
+                    </strong>
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTailorScanLot(null);
+                      setShowMissingEmpPopup(false);
+                    }}
+                    className="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isAssigningTailors || tailorRows.length === 0}
+                    onClick={() => handleAssignTailors(false)}
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-white flex items-center gap-1.5 disabled:opacity-50"
+                    style={{ background: 'linear-gradient(135deg,#10b981,#059669)' }}
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    {isAssigningTailors ? 'Saving…' : 'Assign Tailors to Lot'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Missing Employees Confirmation Popup */}
+            {showMissingEmpPopup && (
+              <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60">
+                <div className="bg-white rounded-2xl shadow-2xl border border-amber-200 max-w-md w-full p-5 space-y-4">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0">
+                      <AlertTriangle className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-black text-slate-900">No employee found in dashboard</h4>
+                      <p className="text-xs text-slate-600 mt-1">
+                        The following employee(s) were scanned from the challan but are not in your dashboard yet. Do you want to create these employees and assign them to Lot #{tailorScanLot.lot_no}?
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 p-3 rounded-xl bg-amber-50 border border-amber-200">
+                    {missingEmpNames.map((n) => (
+                      <span key={n} className="px-2.5 py-1 rounded-full bg-white border border-amber-300 text-xs font-bold text-amber-900">
+                        {n}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex items-center justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowMissingEmpPopup(false)}
+                      className="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50"
+                    >
+                      No, Select Manually
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isAssigningTailors}
+                      onClick={() => handleAssignTailors(true)}
+                      className="px-4 py-2 rounded-xl text-xs font-bold text-white disabled:opacity-50"
+                      style={{ background: 'linear-gradient(135deg,#10b981,#059669)' }}
+                    >
+                      {isAssigningTailors ? 'Creating & Assigning…' : 'Yes, Create & Assign'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
         <CameraScannerModal
           isOpen={cameraTarget !== null}
-          title={cameraTarget === 'fabric_bill' ? 'Scan Fabric Purchase Bill' : 'Scan Cutting Format Sheet'}
+          title={
+            cameraTarget === 'fabric_bill'
+              ? 'Scan Fabric Purchase Bill'
+              : cameraTarget === 'tailor'
+                ? `Scan Tailor Sheet (Lot #${tailorScanLot?.lot_no ?? ''})`
+                : 'Scan Cutting Format Sheet'
+          }
           subtitle="Hold steady over the sheet or bill and tap Capture & Scan"
           onClose={() => setCameraTarget(null)}
           onCapture={(dataUrl) => {
             if (cameraTarget === 'fabric_bill') {
               setFabScanImage(dataUrl);
               runFabricBillScan(dataUrl);
+            } else if (cameraTarget === 'tailor') {
+              setTailorScanImage(dataUrl);
+              runTailorScan(dataUrl);
             } else {
               setRegisterImage(dataUrl);
               setRotation(0);

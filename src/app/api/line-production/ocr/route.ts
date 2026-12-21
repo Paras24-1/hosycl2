@@ -23,7 +23,7 @@ function extractJsonObject(text: string): any {
 
 export async function POST(req: Request) {
   try {
-    const { image, sheetType } = await req.json();
+    const { image, sheetType, knownOperations, knownWorkers } = await req.json();
     if (!GEMINI_API_KEY) {
       return NextResponse.json(
         { success: false, error: 'GEMINI_API_KEY is not configured in Vercel Environment Variables.' },
@@ -66,7 +66,14 @@ export async function POST(req: Request) {
   ],
   "grand_total": 366
 }`
-        : `You are an expert garment factory Operation-Wise Piece-Rate & Operator Sheet OCR reader. Note: the sheet may be rotated 90 degrees. Extract the exact structured data as a single JSON object (no markdown):
+        : `You are an expert garment factory Operation-Wise Piece-Rate & Operator Sheet OCR reader.
+Note: the sheet may be rotated 90 degrees. There can be up to 4 operator name + qty column pairs per operation row (left to right before the Operation and Rate columns).
+STRICT RULES:
+- Read ONLY what is actually handwritten/printed on the sheet. NEVER invent or guess random operator names or operations.
+- If a cell is blank, crossed out, or has only "X" / "-", skip it.
+- Include ALL operator allocations from every filled column for each operation row (use the active/final uncrossed name and qty when a name is struck through).
+${Array.isArray(knownOperations) && knownOperations.length > 0 ? `- Prefer exact spelling from this dashboard Operations list when it clearly matches the printed operation:\n  ${knownOperations.join(' | ')}\n` : ''}${Array.isArray(knownWorkers) && knownWorkers.length > 0 ? `- Prefer exact spelling from this dashboard Employees/Tailors list when it clearly matches the handwritten name:\n  ${knownWorkers.join(' | ')}\n  If a handwritten name does NOT clearly match any name in that list, return the exact handwritten name as written (do NOT substitute a random name from the list).\n` : ''}
+Extract the exact structured data as a single JSON object (no markdown):
 {
   "challan_no": "string",
   "qty": 366,
@@ -78,7 +85,8 @@ export async function POST(req: Request) {
       "rate": 1.2,
       "allocations": [
         { "operator_name": "Supriya", "qty": 166 },
-        { "operator_name": "Urmila", "qty": 116 }
+        { "operator_name": "Urmila", "qty": 134 },
+        { "operator_name": "Laxmi", "qty": 66 }
       ]
     }
   ]
@@ -103,7 +111,7 @@ export async function POST(req: Request) {
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            signal: AbortSignal.timeout(15000),
+            signal: AbortSignal.timeout(22000),
             body: JSON.stringify({
               contents: [
                 {

@@ -206,6 +206,70 @@ export async function PATCH(req: Request) {
       await writeStore(KEY, FILE, lots);
       return NextResponse.json({ success: true, lot });
     }
+
+    // Assign scanned operation-wise tailor allocations to a lot
+    if (body.action === 'assign_tailors') {
+      const ops = Array.isArray(body.tailor_operations) ? body.tailor_operations : [];
+      const uniqueNames: string[] = [];
+      const nameToId = new Map<string, string>();
+      let totalWage = 0;
+      let totalRate = 0;
+
+      for (const op of ops) {
+        const rate = Math.max(0, Number(op.rate) || 0);
+        totalRate += rate;
+        const allocs = Array.isArray(op.allocations) ? op.allocations : [];
+        for (const a of allocs) {
+          const wName = String(a.worker_name || '').trim();
+          const qty = Math.max(0, Number(a.qty) || 0);
+          totalWage += qty * rate;
+          if (wName && !nameToId.has(wName.toUpperCase())) {
+            uniqueNames.push(wName);
+            nameToId.set(wName.toUpperCase(), String(a.worker_id || ''));
+          }
+        }
+      }
+
+      lot.tailor_operations = ops;
+      lot.tailor_names = uniqueNames;
+      lot.tailor_total_rate = Number(totalRate.toFixed(2));
+      lot.tailor_total_wage = Number(totalWage.toFixed(2));
+      lot.tailor_scanned_at = new Date().toISOString();
+
+      // If lot had no assigned worker yet, assign summary from scanned tailors
+      const isCurrentlyUnassigned =
+        !lot.worker_id ||
+        lot.status === 'cut_only' ||
+        String(lot.worker_name || '').toUpperCase().includes('UNASSIGNED');
+      if (isCurrentlyUnassigned && uniqueNames.length > 0) {
+        const firstId = nameToId.get(uniqueNames[0].toUpperCase()) || '';
+        lot.worker_id = firstId || lot.worker_id;
+        lot.worker_name =
+          uniqueNames.length === 1
+            ? uniqueNames[0]
+            : `${uniqueNames[0]} +${uniqueNames.length - 1} Tailors`;
+        if (lot.status === 'cut_only') {
+          lot.status = 'cutting';
+        }
+      }
+      if (totalRate > 0 && (!lot.stitching_rate || Number(lot.stitching_rate) === 0)) {
+        lot.stitching_rate = Number(totalRate.toFixed(2));
+      }
+      if (totalWage > 0) {
+        lot.wage_earned = Number(totalWage.toFixed(2));
+      }
+
+      lots[idx] = lot;
+      await writeStore(KEY, FILE, lots);
+      await logAudit(req, {
+        action: 'EDIT',
+        entity_type: 'lot',
+        entity_id: lot.lot_no,
+        label: `Assigned Scanned Tailors to Lot #${lot.lot_no}`,
+        details: `${ops.length} operation(s) · ${uniqueNames.length} tailor(s) · ₹${totalWage.toFixed(2)}`,
+      });
+      return NextResponse.json({ success: true, lot });
+    }
     if (lot.status === 'cut_only' || (!lot.worker_id && String(lot.worker_name || '').toUpperCase().includes('UNASSIGNED'))) {
       return NextResponse.json(
         { success: false, error: `Lot #${lot_no} is Cut Only. Please assign a Job-Worker first before receiving.` },
