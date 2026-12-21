@@ -2015,64 +2015,263 @@ export default function ProductionPage() {
                     )}
                   </div>
 
-                  {/* Cutting Format Header Metadata */}
+                  {/* Cutting Format Header Metadata (Editable) */}
                   {ocrMeta && (
                     <div className="rounded-2xl border p-4 bg-white grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs" style={{ borderColor: '#e5e7eb' }}>
-                      <div><span className="text-slate-400 block text-[10px] uppercase">S. No. / Challan</span><b className="font-mono text-slate-900">#{ocrMeta.challan_no}</b></div>
-                      <div><span className="text-slate-400 block text-[10px] uppercase">Date</span><b className="text-slate-900">{ocrMeta.date}</b></div>
-                      <div><span className="text-slate-400 block text-[10px] uppercase">Brand</span><b className="text-slate-900">{ocrMeta.brand || '—'}</b></div>
-                      <div><span className="text-slate-400 block text-[10px] uppercase">Style Name</span><b className="font-mono text-indigo-600">{ocrMeta.style_name || '—'}</b></div>
-                      <div><span className="text-slate-400 block text-[10px] uppercase">Fabric No.</span><b className="text-slate-900">{ocrMeta.fabric_no || '—'}</b></div>
-                      <div><span className="text-slate-400 block text-[10px] uppercase">Fabric Batch</span><b className="text-slate-900">{ocrMeta.fabric_batch || '—'}</b></div>
-                      <div><span className="text-slate-400 block text-[10px] uppercase">Cutting Master / Line</span><b className="text-slate-900">{ocrMeta.cutting_master || ocrMeta.line_incharge || '—'}</b></div>
-                      <div><span className="text-slate-400 block text-[10px] uppercase">Total Cut Pcs</span><b className="text-emerald-600 font-black">{ocrMeta.grand_total} pcs</b></div>
+                      <div>
+                        <span className="text-slate-400 block text-[10px] uppercase mb-0.5">S. No. / Challan</span>
+                        <input
+                          value={ocrMeta.challan_no || ''}
+                          onChange={(e) => setOcrMeta((m: any) => ({ ...m, challan_no: e.target.value }))}
+                          className="w-full px-2 py-1 rounded-lg border font-mono font-bold text-slate-900"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-slate-400 block text-[10px] uppercase mb-0.5">Date</span>
+                        <input
+                          type="date"
+                          value={ocrMeta.date || ''}
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            setOcrMeta((m: any) => ({ ...m, date: v }));
+                            setExtractedRows((prev) => prev.map((r) => ({ ...r, date: v })));
+                          }}
+                          className="w-full px-2 py-1 rounded-lg border text-slate-900"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-slate-400 block text-[10px] uppercase mb-0.5">Brand</span>
+                        <input
+                          value={ocrMeta.brand || ''}
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            setOcrMeta((m: any) => ({ ...m, brand: v }));
+                            setExtractedRows((prev) => prev.map((r) => ({ ...r, brand: v })));
+                          }}
+                          className="w-full px-2 py-1 rounded-lg border font-bold text-slate-900"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-slate-400 block text-[10px] uppercase mb-0.5">Style Name / Code</span>
+                        <input
+                          value={ocrMeta.style_name || ''}
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            setOcrMeta((m: any) => ({ ...m, style_name: v }));
+                            setExtractedRows((prev) => prev.map((r) => ({ ...r, code: v })));
+                          }}
+                          className="w-full px-2 py-1 rounded-lg border font-mono font-bold text-indigo-600"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-slate-400 block text-[10px] uppercase mb-0.5">Fabric No.</span>
+                        <input
+                          value={ocrMeta.fabric_no || ''}
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            setOcrMeta((m: any) => ({ ...m, fabric_no: v }));
+                            setExtractedRows((prev) => prev.map((r) => ({ ...r, fabric_no: v })));
+                          }}
+                          className="w-full px-2 py-1 rounded-lg border text-slate-900"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-slate-400 block text-[10px] uppercase mb-0.5">Fabric Batch</span>
+                        <input
+                          value={ocrMeta.fabric_batch || ''}
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            setOcrMeta((m: any) => ({ ...m, fabric_batch: v }));
+                            setExtractedRows((prev) => prev.map((r) => ({ ...r, fabric_batch: v })));
+                          }}
+                          className="w-full px-2 py-1 rounded-lg border text-slate-900"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-slate-400 block text-[10px] uppercase mb-0.5">Cutting Master / Line</span>
+                        <input
+                          value={ocrMeta.cutting_master || ocrMeta.line_incharge || ''}
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            setOcrMeta((m: any) => ({ ...m, cutting_master: v }));
+                            setExtractedRows((prev) => prev.map((r) => ({ ...r, master: v })));
+                          }}
+                          className="w-full px-2 py-1 rounded-lg border text-slate-900"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-slate-400 block text-[10px] uppercase mb-0.5">Total Cut Pcs</span>
+                        <div className="px-2 py-1 font-black text-emerald-600 text-sm">
+                          {extractedRows.reduce((s, r) => s + (Number(r.pieces) || 0), 0)} pcs
+                        </div>
+                      </div>
                     </div>
                   )}
 
-                  {/* Extracted Table */}
+                  {/* Extracted Table (Editable) */}
                   <div className="flex-1 rounded-2xl border overflow-hidden" style={{ background: '#fff', borderColor: '#e5e7eb' }}>
-                    <div className="px-5 py-3 border-b" style={{ borderColor: '#f3f4f6', background: '#f9fafb' }}>
-                      <span className="text-xs font-bold text-slate-700">AI-Extracted Cutting Format Rows</span>
+                    <div className="px-5 py-3 border-b flex items-center justify-between" style={{ borderColor: '#f3f4f6', background: '#f9fafb' }}>
+                      <span className="text-xs font-bold text-slate-700">AI-Extracted Cutting Format Rows (Click any cell to edit)</span>
+                      {extractedRows.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const maxNo = extractedRows.reduce((m, r) => Math.max(m, Number(r.lot_no) || 0), 0);
+                            const sample = extractedRows[0];
+                            setExtractedRows((prev) => [
+                              ...prev,
+                              {
+                                ...sample,
+                                temp_id: `tmp-${Date.now()}`,
+                                lot_no: maxNo > 0 ? maxNo + 1 : prev.length + 1,
+                                colour: '',
+                                roll_no: '',
+                                pieces: 0,
+                                wage_earned: 0,
+                                size_ratio: sample.size_ratio
+                                  ? Object.fromEntries(Object.keys(sample.size_ratio).map((k) => [k, 0]))
+                                  : undefined,
+                              },
+                            ]);
+                          }}
+                          className="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-bold hover:bg-indigo-100"
+                        >
+                          + Add Row
+                        </button>
+                      )}
                     </div>
                     <div className="overflow-auto max-h-[calc(100vh-420px)]">
                       <table className="w-full text-xs">
                         <thead>
                           <tr style={{ background: '#f9fafb' }}>
-                            {['S.No', 'Colour / Fabric', 'Width', 'Roll No', 'Size Ratio', 'Total Cut Qty', 'Avg', 'Rate (₹)', 'Worker'].map(h => (
-                              <th key={h} className="px-3 py-2.5 text-left font-semibold uppercase tracking-wider text-slate-500" style={{ fontSize: 10 }}>{h}</th>
+                            {['Lot #', 'Style / Code', 'Colour', 'Width', 'Roll No', 'Size Ratio', 'Cut Qty', 'Avg', 'Rate (₹)', 'Worker', ''].map(h => (
+                              <th key={h} className="px-2.5 py-2.5 text-left font-semibold uppercase tracking-wider text-slate-500" style={{ fontSize: 10 }}>{h}</th>
                             ))}
                           </tr>
                         </thead>
                         <tbody>
                           {extractedRows.length === 0 && !isScanning && (
-                            <tr><td colSpan={9} className="text-center py-12 text-slate-400 text-xs">Upload a Cutting Format sheet photo to extract rows &amp; size ratios</td></tr>
+                            <tr><td colSpan={11} className="text-center py-12 text-slate-400 text-xs">Upload a Cutting Format sheet photo to extract rows &amp; size ratios</td></tr>
                           )}
                           {extractedRows.map((row, i) => {
                             const ratioEntries = row.size_ratio ? Object.entries(row.size_ratio) : [];
                             return (
                               <tr key={i} className="border-t hover:bg-indigo-50/30 transition" style={{ borderColor: '#f3f4f6' }}>
-                                <td className="px-3 py-2">
-                                  <span className="font-mono font-black text-[11px] px-2 py-0.5 rounded-lg" style={{ background: '#1e293b', color: '#fff' }}>#{row.lot_no}</span>
+                                <td className="px-2 py-2">
+                                  <input
+                                    type="number"
+                                    value={row.lot_no || ''}
+                                    onChange={(e) => {
+                                      const v = Number(e.target.value) || 0;
+                                      setExtractedRows(prev => prev.map((r, idx) => idx === i ? { ...r, lot_no: v, challan_no: v } : r));
+                                    }}
+                                    className="w-16 px-2 py-1 rounded-lg border font-mono font-black text-slate-900"
+                                  />
                                 </td>
-                                <td className="px-3 py-2 font-bold text-slate-900">{row.colour}</td>
-                                <td className="px-3 py-2 text-slate-500">{row.width || '—'}</td>
-                                <td className="px-3 py-2 text-slate-500">{row.roll_no || '—'}</td>
-                                <td className="px-3 py-2">
+                                <td className="px-2 py-2">
+                                  <input
+                                    value={row.code || ''}
+                                    onChange={(e) => {
+                                      const v = e.target.value;
+                                      setExtractedRows(prev => prev.map((r, idx) => idx === i ? { ...r, code: v } : r));
+                                    }}
+                                    className="w-24 px-2 py-1 rounded-lg border font-mono font-bold text-indigo-700"
+                                  />
+                                </td>
+                                <td className="px-2 py-2">
+                                  <input
+                                    value={row.colour || ''}
+                                    onChange={(e) => {
+                                      const v = e.target.value;
+                                      setExtractedRows(prev => prev.map((r, idx) => idx === i ? { ...r, colour: v } : r));
+                                    }}
+                                    className="w-24 px-2 py-1 rounded-lg border font-bold text-slate-900"
+                                  />
+                                </td>
+                                <td className="px-2 py-2">
+                                  <input
+                                    value={row.width || ''}
+                                    onChange={(e) => {
+                                      const v = e.target.value;
+                                      setExtractedRows(prev => prev.map((r, idx) => idx === i ? { ...r, width: v } : r));
+                                    }}
+                                    className="w-14 px-2 py-1 rounded-lg border text-slate-600"
+                                  />
+                                </td>
+                                <td className="px-2 py-2">
+                                  <input
+                                    value={row.roll_no || ''}
+                                    onChange={(e) => {
+                                      const v = e.target.value;
+                                      setExtractedRows(prev => prev.map((r, idx) => idx === i ? { ...r, roll_no: v } : r));
+                                    }}
+                                    className="w-14 px-2 py-1 rounded-lg border text-slate-600"
+                                  />
+                                </td>
+                                <td className="px-2 py-2">
                                   {ratioEntries.length > 0 ? (
                                     <div className="flex flex-wrap gap-1">
                                       {ratioEntries.map(([sz, q]) => (
-                                        <span key={sz} className="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-mono text-[10px] font-bold">
-                                          {sz}:{q}
-                                        </span>
+                                        <label key={sz} className="inline-flex items-center gap-0.5 px-1 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-800 font-mono text-[10px] font-bold">
+                                          <span>{sz}:</span>
+                                          <input
+                                            type="number"
+                                            min={0}
+                                            value={q}
+                                            onChange={(e) => {
+                                              const nextVal = Math.max(0, Number(e.target.value) || 0);
+                                              setExtractedRows(prev => prev.map((r, idx) => {
+                                                if (idx !== i) return r;
+                                                const nextRatio = { ...(r.size_ratio || {}), [sz]: nextVal };
+                                                const nextPieces = Object.values(nextRatio).reduce((s, n) => s + (Number(n) || 0), 0);
+                                                return {
+                                                  ...r,
+                                                  size_ratio: nextRatio,
+                                                  pieces: nextPieces,
+                                                  given_qty: nextPieces,
+                                                  wage_earned: nextPieces * (Number(r.stitching_rate) || 0),
+                                                };
+                                              }));
+                                            }}
+                                            className="w-10 bg-white rounded px-1 text-center font-bold border border-indigo-200"
+                                          />
+                                        </label>
                                       ))}
                                     </div>
                                   ) : (
-                                    <span>{row.size}</span>
+                                    <input
+                                      value={row.size || ''}
+                                      onChange={(e) => {
+                                        const v = e.target.value;
+                                        setExtractedRows(prev => prev.map((r, idx) => idx === i ? { ...r, size: v } : r));
+                                      }}
+                                      className="w-24 px-2 py-1 rounded-lg border"
+                                    />
                                   )}
                                 </td>
-                                <td className="px-3 py-2 font-black text-emerald-700">{row.pieces}</td>
-                                <td className="px-3 py-2 text-slate-500">{row.avg || '—'}</td>
-                                <td className="px-3 py-2">
+                                <td className="px-2 py-2">
+                                  <input
+                                    type="number"
+                                    min={0}
+                                    value={row.pieces}
+                                    onChange={(e) => {
+                                      const val = Math.max(0, Number(e.target.value) || 0);
+                                      setExtractedRows(prev => prev.map((r, idx) => idx === i ? { ...r, pieces: val, given_qty: val, wage_earned: val * (Number(r.stitching_rate) || 0) } : r));
+                                    }}
+                                    className="w-16 px-2 py-1 rounded-lg border font-black text-emerald-700"
+                                  />
+                                </td>
+                                <td className="px-2 py-2">
+                                  <input
+                                    value={row.avg || ''}
+                                    onChange={(e) => {
+                                      const v = e.target.value;
+                                      setExtractedRows(prev => prev.map((r, idx) => idx === i ? { ...r, avg: v } : r));
+                                    }}
+                                    className="w-14 px-2 py-1 rounded-lg border text-slate-600"
+                                  />
+                                </td>
+                                <td className="px-2 py-2">
                                   <input
                                     type="number"
                                     value={row.stitching_rate}
@@ -2084,16 +2283,37 @@ export default function ProductionPage() {
                                     style={{ borderColor: '#e5e7eb' }}
                                   />
                                 </td>
-                                <td className="px-3 py-2">
-                                  <input
-                                    value={row.worker_name}
+                                <td className="px-2 py-2">
+                                  <select
+                                    value={row.worker_id || ''}
                                     onChange={(e) => {
-                                      const val = e.target.value;
-                                      setExtractedRows(prev => prev.map((r, idx) => idx === i ? { ...r, worker_name: val } : r));
+                                      const w = workers.find((x) => x.id === e.target.value);
+                                      setExtractedRows(prev => prev.map((r, idx) => idx === i ? {
+                                        ...r,
+                                        worker_id: e.target.value,
+                                        worker_name: w ? w.name : '',
+                                        worker_hindi: w ? w.hindi_name : '',
+                                        status: e.target.value ? 'cutting' : 'cut_only',
+                                      } : r));
                                     }}
-                                    className="w-24 px-2 py-1 rounded-lg border text-xs font-medium"
+                                    className="w-28 px-2 py-1 rounded-lg border bg-white text-xs font-medium"
                                     style={{ borderColor: '#e5e7eb' }}
-                                  />
+                                  >
+                                    <option value="">{row.worker_name ? `OCR: ${row.worker_name}` : '— Unassigned —'}</option>
+                                    {workers.map((w) => (
+                                      <option key={w.id} value={w.id}>{w.name}</option>
+                                    ))}
+                                  </select>
+                                </td>
+                                <td className="px-2 py-2 text-right">
+                                  <button
+                                    type="button"
+                                    onClick={() => setExtractedRows(prev => prev.filter((_, idx) => idx !== i))}
+                                    title="Remove Row"
+                                    className="p-1 text-rose-500 hover:bg-rose-50 rounded-lg font-black"
+                                  >
+                                    ×
+                                  </button>
                                 </td>
                               </tr>
                             );
