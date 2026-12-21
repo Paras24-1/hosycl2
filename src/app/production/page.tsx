@@ -711,38 +711,79 @@ export default function ProductionPage() {
     doc.save(`Parchi-${parchi.id}-${String(parchi.worker_name || 'worker').replace(/\s+/g, '_')}.pdf`);
   };
 
+  const hasLoadedOnceRef = useRef(false);
+
   const fetchData = async () => {
     try {
-      setLoading(true);
-      const [lotsRes, workersRes, ratesRes, odooRes, prodsRes, fabRes, salesRes] = await Promise.all([
-        fetch('/api/production/lots').then(r => r.json()),
-        fetch('/api/production/workers').then(r => r.json()),
-        fetch('/api/production/rates').then(r => r.json()),
-        fetch('/api/production/odoo-products').then(r => r.json()),
-        fetch('/api/production/products').then(r => r.json()).catch(() => ({ success: false })),
+      // Only show full-page spinner on the very first load if no cached data exists
+      if (!hasLoadedOnceRef.current) {
+        try {
+          const cached = localStorage.getItem('erp_prod_cache_v1');
+          if (cached) {
+            const p = JSON.parse(cached);
+            if (Array.isArray(p.lots)) setLots(p.lots);
+            if (Array.isArray(p.workers)) setWorkers(p.workers);
+            if (Array.isArray(p.payments)) setPayments(p.payments);
+            if (Array.isArray(p.fabrics)) setFabrics(p.fabrics);
+            if (Array.isArray(p.customProducts)) setCustomProducts(p.customProducts);
+            setLoading(false);
+            hasLoadedOnceRef.current = true;
+          } else {
+            setLoading(true);
+          }
+        } catch {
+          setLoading(true);
+        }
+      }
+
+      // Phase 1: Critical core ERP data — unlock UI immediately once ready
+      const [lotsRes, workersRes, fabRes] = await Promise.all([
+        fetch('/api/production/lots').then(r => r.json()).catch(() => ({ success: false })),
+        fetch('/api/production/workers').then(r => r.json()).catch(() => ({ success: false })),
         fetch('/api/production/fabric').then(r => r.json()).catch(() => ({ success: false })),
-        fetch('/api/production/sales').then(r => r.json()).catch(() => ({ success: false })),
       ]);
       if (lotsRes.success) setLots(lotsRes.lots);
       if (workersRes.success) {
         setWorkers(workersRes.workers);
         setPayments(workersRes.payments || []);
       }
-      if (ratesRes.success) setRates(ratesRes.rates);
-      if (odooRes.success) setOdooProducts(odooRes.products || []);
-      if (prodsRes.success) setCustomProducts(prodsRes.products || []);
       if (fabRes.success) {
         setFabrics(fabRes.fabrics || []);
         setFabricPayments(fabRes.fabricPayments || []);
         setFabricVendors(fabRes.vendors || []);
         setFabricGrs(fabRes.fabricGrs || []);
       }
-      if (salesRes.success) {
-        setSalesLedger(salesRes.accounting_ledger || []);
-      }
+      hasLoadedOnceRef.current = true;
+      setLoading(false);
+
+      // Phase 2: Secondary data — load silently in background without blocking UI
+      const [ratesRes, prodsRes, salesRes, odooRes] = await Promise.all([
+        fetch('/api/production/rates').then(r => r.json()).catch(() => ({ success: false })),
+        fetch('/api/production/products').then(r => r.json()).catch(() => ({ success: false })),
+        fetch('/api/production/sales').then(r => r.json()).catch(() => ({ success: false })),
+        odooProducts.length === 0
+          ? fetch('/api/production/odoo-products').then(r => r.json()).catch(() => ({ success: false }))
+          : Promise.resolve({ success: false }),
+      ]);
+      if (ratesRes.success) setRates(ratesRes.rates);
+      if (prodsRes.success) setCustomProducts(prodsRes.products || []);
+      if (salesRes.success) setSalesLedger(salesRes.accounting_ledger || []);
+      if (odooRes.success) setOdooProducts(odooRes.products || []);
+
+      try {
+        localStorage.setItem(
+          'erp_prod_cache_v1',
+          JSON.stringify({
+            lots: lotsRes.success ? lotsRes.lots : lots,
+            workers: workersRes.success ? workersRes.workers : workers,
+            payments: workersRes.success ? workersRes.payments || [] : payments,
+            fabrics: fabRes.success ? fabRes.fabrics || [] : fabrics,
+            customProducts: prodsRes.success ? prodsRes.products || [] : customProducts,
+          })
+        );
+      } catch {}
     } catch (err) {
       console.error('Fetch error:', err);
-    } finally {
       setLoading(false);
     }
   };
