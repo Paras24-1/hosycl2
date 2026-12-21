@@ -1162,8 +1162,11 @@ export default function ProductionPage() {
     }
   };
 
+  const [isCommitting, setIsCommitting] = useState(false);
+
   const handleCommitLots = async () => {
-    if (extractedRows.length === 0) return;
+    if (extractedRows.length === 0 || isCommitting) return;
+    setIsCommitting(true);
     try {
       const res = await fetch('/api/production/lots', {
         method: 'POST',
@@ -1173,11 +1176,18 @@ export default function ProductionPage() {
       const data = await res.json();
       if (data.success) {
         setCommitSuccess(true);
-        fetchData();
-        setTimeout(() => { setActiveView('list'); setCommitSuccess(false); }, 1200);
+        showToast(`Committed ${data.count ?? extractedRows.length} lot(s) to Production Lots!`);
+        setExtractedRows([]);
+        await fetchData();
+        setTimeout(() => { setActiveView('list'); setCommitSuccess(false); }, 1000);
+      } else {
+        showToast(data.error || 'Could not commit lots — check Lot # and try again.');
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error('Commit error:', err);
+      showToast(err?.message || 'Network error while committing lots');
+    } finally {
+      setIsCommitting(false);
     }
   };
 
@@ -1994,11 +2004,12 @@ export default function ProductionPage() {
                         </div>
                         <button
                           onClick={handleCommitLots}
-                          className="ml-auto flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm text-white"
+                          disabled={isCommitting}
+                          className="ml-auto flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm text-white disabled:opacity-60"
                           style={{ background: '#10b981' }}
                         >
                           <Check className="w-4 h-4" />
-                          {commitSuccess ? 'Saved!' : 'Commit to Production Lots'}
+                          {isCommitting ? 'Committing…' : commitSuccess ? 'Saved!' : 'Commit to Production Lots'}
                         </button>
                       </>
                     )}

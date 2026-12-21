@@ -20,10 +20,24 @@ export async function POST(req: Request) {
     const existing = await readStore<any[]>(KEY, FILE, []);
 
     if (Array.isArray(body.lots)) {
+      let nextAutoNo = existing.reduce((m: number, l: any) => Math.max(m, Number(l.lot_no) || 0), 0) + 1;
+      const prepared = body.lots.map((l: any) => {
+        const parsedNo = Number(l.lot_no);
+        const lotNo = Number.isFinite(parsedNo) && parsedNo > 0 ? parsedNo : nextAutoNo++;
+        if (lotNo >= nextAutoNo) nextAutoNo = lotNo + 1;
+        return {
+          ...l,
+          lot_no: lotNo,
+          challan_no: Number(l.challan_no) || lotNo,
+          given_qty: Number(l.given_qty ?? l.pieces) || 0,
+          received_qty: Number(l.received_qty ?? 0) || 0,
+        };
+      });
+
       const existingNos = new Set(existing.map((l: any) => Number(l.lot_no)));
       const dupes: number[] = [];
       const seenInBatch = new Set<number>();
-      for (const l of body.lots) {
+      for (const l of prepared) {
         const no = Number(l.lot_no);
         if (existingNos.has(no) || seenInBatch.has(no)) {
           dupes.push(no);
@@ -34,19 +48,21 @@ export async function POST(req: Request) {
         return NextResponse.json(
           {
             success: false,
-            error: `Duplicate Lot # not allowed (${dupes.map((d) => `#${d}`).join(', ')} already used).`,
+            error: `Duplicate Lot # not allowed (${dupes.map((d) => `#${d}`).join(', ')} already used). Please edit Lot # before committing.`,
           },
           { status: 409 }
         );
       }
-      const normalized = body.lots.map((l: any) => ({
-        ...l,
-        given_qty: Number(l.given_qty ?? l.pieces) || 0,
-        received_qty: Number(l.received_qty ?? 0) || 0,
-      }));
-      const newLots = [...normalized, ...existing];
+      const newLots = [...prepared, ...existing];
       await writeStore(KEY, FILE, newLots);
-      return NextResponse.json({ success: true, count: normalized.length });
+      await logAudit(req, {
+        action: 'CREATE',
+        entity_type: 'lot',
+        entity_id: prepared.map((l: any) => l.lot_no).join(','),
+        label: `Committed ${prepared.length} Scanned Lot(s)`,
+        details: prepared.map((l: any) => `#${l.lot_no} (${l.code || 'Item'})`).join(', '),
+      });
+      return NextResponse.json({ success: true, count: prepared.length });
     } else {
       const single = {
         ...body,
