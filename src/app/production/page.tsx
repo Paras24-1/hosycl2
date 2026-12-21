@@ -487,6 +487,7 @@ export default function ProductionPage() {
   const [missingEmpNames, setMissingEmpNames] = useState<string[]>([]);
   const [showMissingEmpPopup, setShowMissingEmpPopup] = useState(false);
   const [isAssigningTailors, setIsAssigningTailors] = useState(false);
+  const [creatingEmpName, setCreatingEmpName] = useState<string | null>(null);
   const tailorFileInputRef = useRef<HTMLInputElement>(null);
 
   // Multi-select bulk actions across sections
@@ -1510,6 +1511,66 @@ export default function ProductionPage() {
       img.src = dataUrl;
     };
     reader.readAsDataURL(file);
+  };
+
+  const handleQuickCreateTailor = async (rawName: string) => {
+    const empName = rawName.trim();
+    if (!empName || creatingEmpName) return;
+    setCreatingEmpName(empName.toUpperCase());
+    try {
+      const wRes = await fetch('/api/production/workers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'add_contractor',
+          name: empName,
+          tailor_count: 1,
+          location: 'In-House Line',
+        }),
+      });
+      const wData = await wRes.json();
+      if (!wData.success || !wData.contractor) {
+        showToast(wData.error || `Failed to create employee "${empName}"`);
+        return;
+      }
+      const created = wData.contractor;
+      // Add new employee to dashboard dropdown immediately without closing the modal
+      setWorkers((prev: any[]) =>
+        prev.some((w: any) => w.id === created.id)
+          ? prev
+          : [
+              ...prev,
+              {
+                ...created,
+                total_pieces: 0,
+                total_given: 0,
+                total_received: 0,
+                total_pending_pcs: 0,
+                gross_earned: 0,
+                total_paid: 0,
+                pending_balance: 0,
+                lots_count: 0,
+              },
+            ]
+      );
+      // Auto-select the newly created employee on every matching unmatched row in this lot
+      const targetUpper = empName.toUpperCase();
+      setTailorRows((prev) =>
+        prev.map((r) => ({
+          ...r,
+          allocations: r.allocations.map((a) =>
+            !a.worker_id && a.raw_name.trim().toUpperCase() === targetUpper
+              ? { ...a, worker_id: created.id, worker_name: created.name }
+              : a
+          ),
+        }))
+      );
+      showToast(`Created employee "${created.name}" & selected in this lot`);
+    } catch (err: any) {
+      showToast(err?.message || `Error creating employee "${empName}"`);
+    } finally {
+      setCreatingEmpName(null);
+    }
   };
 
   const handleAssignTailors = async (createMissing: boolean) => {
@@ -6370,9 +6431,22 @@ export default function ProductionPage() {
                                   ))}
                                 </select>
                                 {isUnmatched && (
-                                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
-                                    New: &ldquo;{alloc.raw_name}&rdquo; (not in dashboard)
-                                  </span>
+                                  <div className="inline-flex flex-wrap items-center gap-1.5">
+                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                                      New: &ldquo;{alloc.raw_name}&rdquo; (not in dashboard)
+                                    </span>
+                                    <button
+                                      type="button"
+                                      disabled={creatingEmpName !== null}
+                                      onClick={() => handleQuickCreateTailor(alloc.raw_name)}
+                                      className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition active:scale-95 disabled:opacity-50 inline-flex items-center gap-1"
+                                    >
+                                      <Plus className="w-3 h-3" />
+                                      {creatingEmpName === alloc.raw_name.trim().toUpperCase()
+                                        ? `Creating ${alloc.raw_name}…`
+                                        : `Create Emp ${alloc.raw_name}`}
+                                    </button>
+                                  </div>
                                 )}
                                 <input
                                   type="number"
