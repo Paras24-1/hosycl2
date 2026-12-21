@@ -384,6 +384,13 @@ export async function PUT(req: Request) {
 
     lots[idx] = updatedLot;
     await writeStore(KEY, FILE, lots);
+    await logAudit(req, {
+      action: 'EDIT',
+      entity_type: 'lot',
+      entity_id: updatedLot.lot_no,
+      label: `Updated Lot #${updatedLot.lot_no} (${updatedLot.code || 'Item'})`,
+      details: `${updatedLot.worker_name || 'Unassigned'} · ${updatedLot.given_qty} pcs · ${updatedLot.status}`,
+    });
     return NextResponse.json({ success: true, lot: updatedLot });
   } catch (error: any) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
