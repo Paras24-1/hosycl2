@@ -84,42 +84,54 @@ export async function POST(req: Request) {
   ]
 }`;
 
-    const models = ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
     let geminiRes: Response | null = null;
     let geminiJson: any = null;
+    let lastErr = '';
 
     for (const model of models) {
-      geminiRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [
-              {
-                parts: [
-                  { text: prompt },
-                  { inline_data: { mime_type: mimeType, data: base64Data } },
-                ],
-              },
-            ],
-            generationConfig: {
-              response_mime_type: 'application/json',
-            },
-          }),
+      try {
+        const generationConfig: Record<string, any> = {
+          response_mime_type: 'application/json',
+          temperature: 0,
+        };
+        if (model === 'gemini-2.5-flash') {
+          generationConfig.thinkingConfig = { thinkingBudget: 0 };
         }
-      );
-      geminiJson = await geminiRes.json();
-      if (geminiRes.ok) break;
+        geminiRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.timeout(15000),
+            body: JSON.stringify({
+              contents: [
+                {
+                  parts: [
+                    { text: prompt },
+                    { inline_data: { mime_type: mimeType, data: base64Data } },
+                  ],
+                },
+              ],
+              generationConfig,
+            }),
+          }
+        );
+        geminiJson = await geminiRes.json();
+        if (geminiRes.ok) break;
+        lastErr = geminiJson?.error?.message || `Gemini API error (${geminiRes.status})`;
+      } catch (err: any) {
+        lastErr = err?.name === 'TimeoutError' ? `${model} timed out` : (err?.message || 'Gemini request failed');
+      }
     }
 
     if (!geminiRes?.ok) {
       return NextResponse.json(
         {
           success: false,
-          error: geminiJson?.error?.message || `Gemini API error (${geminiRes?.status})`,
+          error: lastErr || `Gemini API error (${geminiRes?.status || 502})`,
         },
-        { status: geminiRes?.status || 500 }
+        { status: geminiRes?.status || 502 }
       );
     }
 

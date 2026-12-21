@@ -99,7 +99,7 @@ export default function CameraScannerModal({
     const video = videoRef.current;
     if (!video || video.videoWidth === 0 || video.videoHeight === 0) return;
 
-    const maxDim = 1600;
+    const maxDim = 1280;
     let w = video.videoWidth;
     let h = video.videoHeight;
     if (w > maxDim || h > maxDim) {
@@ -119,7 +119,7 @@ export default function CameraScannerModal({
     if (!ctx) return;
 
     ctx.drawImage(video, 0, 0, w, h);
-    const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
     stopStream();
     onCapture(dataUrl);
     onClose();
@@ -135,7 +135,7 @@ export default function CameraScannerModal({
       const dataUrl = ev.target?.result as string;
       const img = new Image();
       img.onload = () => {
-        const maxDim = 1600;
+        const maxDim = 1280;
         let w = img.width;
         let h = img.height;
         if (w > maxDim || h > maxDim) {
@@ -151,7 +151,7 @@ export default function CameraScannerModal({
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext('2d');
-        const compressed = ctx ? (ctx.drawImage(img, 0, 0, w, h), canvas.toDataURL('image/jpeg', 0.85)) : dataUrl;
+        const compressed = ctx ? (ctx.drawImage(img, 0, 0, w, h), canvas.toDataURL('image/jpeg', 0.78)) : dataUrl;
         stopStream();
         onCapture(compressed);
         onClose();

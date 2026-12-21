@@ -1008,7 +1008,7 @@ export default function ProductionPage() {
       const dataUrl = ev.target?.result as string;
       const img = new Image();
       img.onload = () => {
-        const maxDim = 1600;
+        const maxDim = 1280;
         let w = img.width;
         let h = img.height;
         if (w > maxDim || h > maxDim) {
@@ -1024,7 +1024,7 @@ export default function ProductionPage() {
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext('2d');
-        const compressed = ctx ? (ctx.drawImage(img, 0, 0, w, h), canvas.toDataURL('image/jpeg', 0.82)) : dataUrl;
+        const compressed = ctx ? (ctx.drawImage(img, 0, 0, w, h), canvas.toDataURL('image/jpeg', 0.78)) : dataUrl;
         setFabScanImage(compressed);
         runFabricBillScan(compressed);
       };
@@ -1128,7 +1128,7 @@ export default function ProductionPage() {
         const dataUrl = event.target?.result as string;
         const img = new Image();
         img.onload = () => {
-          const maxDim = 1600;
+          const maxDim = 1280;
           let w = img.width;
           let h = img.height;
           if (w > maxDim || h > maxDim) {
@@ -1144,7 +1144,7 @@ export default function ProductionPage() {
           canvas.width = w;
           canvas.height = h;
           const ctx = canvas.getContext('2d');
-          const compressed = ctx ? (ctx.drawImage(img, 0, 0, w, h), canvas.toDataURL('image/jpeg', 0.82)) : dataUrl;
+          const compressed = ctx ? (ctx.drawImage(img, 0, 0, w, h), canvas.toDataURL('image/jpeg', 0.78)) : dataUrl;
           setRegisterImage(compressed);
           setRotation(0);
           setZoomLevel(1);

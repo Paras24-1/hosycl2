@@ -23,6 +23,61 @@ function extractJsonObject(text: string): any {
   }
 }
 
+const OCR_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'] as const;
+
+async function callGeminiJson(
+  prompt: string,
+  mimeType: string,
+  base64Data: string,
+  isValid: (parsed: any) => boolean
+): Promise<{ parsed: any; lastErr: string }> {
+  let lastErr = '';
+  for (const model of OCR_MODELS) {
+    try {
+      const generationConfig: Record<string, any> = {
+        response_mime_type: 'application/json',
+        temperature: 0,
+      };
+      // Disable hidden thinking tokens on Gemini 2.5 Flash for much faster OCR extraction
+      if (model === 'gemini-2.5-flash') {
+        generationConfig.thinkingConfig = { thinkingBudget: 0 };
+      }
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(15000),
+          body: JSON.stringify({
+            contents: [
+              {
+                parts: [
+                  { text: prompt },
+                  { inline_data: { mime_type: mimeType, data: base64Data } },
+                ],
+              },
+            ],
+            generationConfig,
+          }),
+        }
+      );
+      const result = await res.json();
+      if (res.ok) {
+        const text = result.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const parsed = extractJsonObject(text);
+        if (parsed && isValid(parsed)) {
+          return { parsed, lastErr: '' };
+        }
+      } else {
+        lastErr = result?.error?.message || `Gemini HTTP ${res.status}`;
+      }
+    } catch (err: any) {
+      lastErr = err?.name === 'TimeoutError' ? `${model} timed out` : (err?.message || 'Gemini request failed');
+    }
+  }
+  return { parsed: null, lastErr };
+}
+
 function normalizeDate(raw: string): string {
   const s = (raw || '').trim();
   if (!s) return new Date().toISOString().slice(0, 10);
@@ -87,27 +142,12 @@ Notes:
 - Convert invoice Date (e.g. 3-Nov-26 or 03/11/2026) to YYYY-MM-DD.
 - Normalize unit to lowercase: "mtr", "kg", "yards", or "pcs" (if invoice says PCS/NOS/PIECES use "pcs"; if MTR/METERS use "mtr"; if KGS/KG use "kg"; if YDS/YARDS use "yards").`;
 
-      const invPayload = {
-        contents: [{ parts: [{ text: invPrompt }, { inline_data: { mime_type: mimeType, data: base64Data } }] }],
-        generationConfig: { response_mime_type: 'application/json' },
-      };
-
-      let invParsed: any = null;
-      let invErr = '';
-      for (const model of ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.0-flash']) {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`,
-          { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(invPayload) }
-        );
-        const result = await res.json();
-        if (res.ok) {
-          const text = result.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          invParsed = extractJsonObject(text);
-          if (invParsed && Array.isArray(invParsed.items) && invParsed.items.length > 0) break;
-        } else {
-          invErr = result?.error?.message || `Gemini HTTP ${res.status}`;
-        }
-      }
+      const { parsed: invParsed, lastErr: invErr } = await callGeminiJson(
+        invPrompt,
+        mimeType,
+        base64Data,
+        (p) => Array.isArray(p.items) && p.items.length > 0
+      );
 
       if (!invParsed || !Array.isArray(invParsed.items) || invParsed.items.length === 0) {
         return NextResponse.json(
@@ -156,38 +196,12 @@ Return ONLY a single JSON object (no markdown) with this exact structure:
   "grand_total": 366
 }`;
 
-    const payload = {
-      contents: [
-        {
-          parts: [
-            { text: prompt },
-            { inline_data: { mime_type: mimeType, data: base64Data } },
-          ],
-        },
-      ],
-      generationConfig: {
-        response_mime_type: 'application/json',
-      },
-    };
-
-    let parsed: any = null;
-    let lastErr = '';
-    for (const model of ['gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-2.0-flash']) {
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
-      const res = await fetch(geminiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const result = await res.json();
-      if (res.ok) {
-        const text = result.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        parsed = extractJsonObject(text);
-        if (parsed && Array.isArray(parsed.rows) && parsed.rows.length > 0) break;
-      } else {
-        lastErr = result?.error?.message || `Gemini HTTP ${res.status}`;
-      }
-    }
+    const { parsed, lastErr } = await callGeminiJson(
+      prompt,
+      mimeType,
+      base64Data,
+      (p) => Array.isArray(p.rows) && p.rows.length > 0
+    );
 
     if (!parsed || !Array.isArray(parsed.rows) || parsed.rows.length === 0) {
       return NextResponse.json(
