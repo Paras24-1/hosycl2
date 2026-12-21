@@ -2398,18 +2398,6 @@ export default function ProductionPage() {
                         />
                       </div>
                       <div>
-                        <span className="text-slate-400 block text-[10px] uppercase mb-0.5">Cutting Master / Line</span>
-                        <input
-                          value={ocrMeta.cutting_master || ocrMeta.line_incharge || ''}
-                          onChange={(e) => {
-                            const v = e.target.value;
-                            setOcrMeta((m: any) => ({ ...m, cutting_master: v }));
-                            setExtractedRows((prev) => prev.map((r) => ({ ...r, master: v })));
-                          }}
-                          className="w-full px-2 py-1 rounded-lg border text-slate-900"
-                        />
-                      </div>
-                      <div>
                         <span className="text-slate-400 block text-[10px] uppercase mb-0.5">Total Cut Pcs</span>
                         <div className="px-2 py-1 font-black text-emerald-600 text-sm">
                           {extractedRows.reduce((s, r) => s + (Number(r.pieces) || 0), 0)} pcs
