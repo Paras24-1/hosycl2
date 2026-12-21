@@ -71,6 +71,35 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
 
+    if (body.action === 'bulk_add_contractors' && Array.isArray(body.names)) {
+      const workers = await readStore<any[]>(WORKERS_KEY, 'workers.json', []);
+      const existingByUpper = new Map(workers.map((w: any) => [String(w.name || '').trim().toUpperCase(), w]));
+      const created: any[] = [];
+      const ts = Date.now().toString().slice(-4);
+      for (const rawName of body.names) {
+        const cleanName = String(rawName || '').trim();
+        if (!cleanName) continue;
+        const upper = cleanName.toUpperCase();
+        if (existingByUpper.has(upper)) {
+          created.push(existingByUpper.get(upper));
+          continue;
+        }
+        const newContractor = {
+          id: `C${String(workers.length + 1).padStart(2, '0')}-${ts}${created.length}`,
+          name: cleanName,
+          hindi_name: `1 Tailor · In-House Line`,
+          role: 'Job-Work Contractor',
+          tailor_count: 1,
+          phone: '',
+        };
+        workers.push(newContractor);
+        existingByUpper.set(upper, newContractor);
+        created.push(newContractor);
+      }
+      await writeStore(WORKERS_KEY, 'workers.json', workers);
+      return NextResponse.json({ success: true, contractors: created });
+    }
+
     if (body.action === 'add_contractor') {
       const workers = await readStore<any[]>(WORKERS_KEY, 'workers.json', []);
       const newContractor = {

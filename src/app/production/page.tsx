@@ -1595,30 +1595,30 @@ export default function ProductionPage() {
     }
 
     setIsAssigningTailors(true);
+    setTailorScanError(null);
     try {
       const createdByUpper = new Map<string, { id: string; name: string }>();
 
+      // Create ALL missing employees in a SINGLE fast bulk request (instead of sequential N round-trips)
       if (missingList.length > 0 && createMissing) {
-        for (const empName of missingList) {
-          const wRes = await fetch('/api/production/workers', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              action: 'add_contractor',
-              name: empName,
-              tailor_count: 1,
-              location: 'In-House Line',
-            }),
-          });
-          const wData = await wRes.json();
-          if (wData.success && wData.contractor) {
-            createdByUpper.set(empName.toUpperCase(), {
-              id: wData.contractor.id,
-              name: wData.contractor.name,
+        const wRes = await fetch('/api/production/workers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'bulk_add_contractors',
+            names: missingList,
+          }),
+        });
+        const wData = await wRes.json();
+        if (wData.success && Array.isArray(wData.contractors)) {
+          for (const c of wData.contractors) {
+            createdByUpper.set(String(c.name || '').trim().toUpperCase(), {
+              id: c.id,
+              name: c.name,
             });
-          } else {
-            throw new Error(wData.error || `Failed to create employee "${empName}"`);
           }
+        } else {
+          throw new Error(wData.error || 'Failed to create missing employees');
         }
       }
 
@@ -1646,7 +1646,9 @@ export default function ProductionPage() {
         .filter((op) => op.allocations.length > 0);
 
       if (payloadOps.length === 0) {
-        showToast('Please select at least one dashboard employee & qty before assigning.');
+        const msg = 'Please select at least one dashboard employee & qty (> 0) before assigning.';
+        setTailorScanError(msg);
+        showToast(msg);
         return;
       }
 
@@ -1661,10 +1663,18 @@ export default function ProductionPage() {
       });
       const data = await res.json();
       if (!data.success) {
-        showToast(data.error || 'Could not assign tailors to lot.');
+        const msg = data.error || 'Could not assign tailors to lot.';
+        setTailorScanError(msg);
+        showToast(msg);
         return;
       }
 
+      // Immediately update the lot in local state & close modal — then sync in background
+      if (data.lot) {
+        setLots((prev) =>
+          prev.map((l) => (Number(l.lot_no) === Number(data.lot.lot_no) ? { ...l, ...data.lot } : l))
+        );
+      }
       showToast(
         createdByUpper.size > 0
           ? `Created ${createdByUpper.size} employee(s) & assigned to Lot #${tailorScanLot.lot_no}!`
@@ -1673,9 +1683,11 @@ export default function ProductionPage() {
       setShowMissingEmpPopup(false);
       setMissingEmpNames([]);
       setTailorScanLot(null);
-      await fetchData();
+      fetchData();
     } catch (err: any) {
-      showToast(err?.message || 'Error while assigning tailors to lot.');
+      const msg = err?.message || 'Error while assigning tailors to lot.';
+      setTailorScanError(msg);
+      showToast(msg);
     } finally {
       setIsAssigningTailors(false);
     }
