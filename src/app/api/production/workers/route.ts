@@ -181,6 +181,32 @@ export async function POST(req: Request) {
 export async function PATCH(req: Request) {
   try {
     const body = await req.json();
+
+    if (body.action === 'edit_contractor' && body.contractor_id) {
+      const workers = await readStore<any[]>(WORKERS_KEY, 'workers.json', []);
+      const idx = workers.findIndex((w: any) => w.id === body.contractor_id);
+      if (idx === -1) {
+        return NextResponse.json({ success: false, error: 'Employee / Contractor not found' }, { status: 404 });
+      }
+      workers[idx] = {
+        ...workers[idx],
+        name: body.name !== undefined ? String(body.name).trim() || workers[idx].name : workers[idx].name,
+        role: body.role !== undefined ? String(body.role).trim() || workers[idx].role : workers[idx].role,
+        phone: body.phone !== undefined ? String(body.phone).trim() : workers[idx].phone,
+        hindi_name: body.hindi_name !== undefined ? String(body.hindi_name).trim() : workers[idx].hindi_name,
+        tailor_count: body.tailor_count !== undefined ? Math.max(1, Number(body.tailor_count) || 1) : workers[idx].tailor_count,
+      };
+      await writeStore(WORKERS_KEY, 'workers.json', workers);
+      await logAudit(req, {
+        action: 'EDIT',
+        entity_type: 'worker',
+        entity_id: workers[idx].id,
+        label: `Edited Employee: ${workers[idx].name}`,
+        details: `${workers[idx].role} · ${workers[idx].phone || 'no phone'}`,
+      });
+      return NextResponse.json({ success: true, contractor: workers[idx] });
+    }
+
     if (!body.payment_id) {
       return NextResponse.json({ success: false, error: 'Missing payment_id' }, { status: 400 });
     }

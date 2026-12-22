@@ -152,6 +152,8 @@ interface WorkerStat {
   name: string;
   hindi_name: string;
   role: string;
+  phone?: string;
+  tailor_count?: number;
   total_pieces: number;
   gross_earned: number;
   total_paid: number;
@@ -202,6 +204,14 @@ export default function ProductionPage() {
   const [editFabricTarget, setEditFabricTarget] = useState<any | null>(null);
   const [editPaymentTarget, setEditPaymentTarget] = useState<any | null>(null);
   const [editLotTarget, setEditLotTarget] = useState<any | null>(null);
+  const [editWorkerTarget, setEditWorkerTarget] = useState<{
+    id: string;
+    name: string;
+    role: string;
+    phone: string;
+    hindi_name: string;
+    tailor_count: string;
+  } | null>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -2445,10 +2455,10 @@ export default function ProductionPage() {
                                 <div className="flex items-center gap-1">
                                   <button
                                     onClick={() => openTailorScanModal(lot)}
-                                    title="Scan Tailors / Operation Challan"
+                                    title="Scan / Edit Tailors & Operation Challan"
                                     className="px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-700 text-[10px] font-bold inline-flex items-center gap-1"
                                   >
-                                    <Camera className="w-3 h-3" /> {lot.tailor_operations && lot.tailor_operations.length > 0 ? `Tailors (${lot.tailor_names?.length || 0})` : 'Scan Tailors'}
+                                    <Camera className="w-3 h-3" /> {lot.tailor_operations && lot.tailor_operations.length > 0 ? `Edit Tailors (${lot.tailor_names?.length || 0})` : 'Scan Tailors'}
                                   </button>
                                   <button
                                     onClick={() =>
@@ -2457,6 +2467,13 @@ export default function ProductionPage() {
                                         lot_no: String(lot.lot_no),
                                         date: lot.date || '',
                                         code: lot.code || '',
+                                        brand: lot.brand || '',
+                                        style_description: lot.style_description || '',
+                                        colour: lot.colour || '',
+                                        fabric_no: lot.fabric_no || '',
+                                        fabric_batch: lot.fabric_batch || '',
+                                        roll_no: lot.roll_no || '',
+                                        avg: lot.avg || '',
                                         size: lot.size || '',
                                         worker_id: lot.worker_id || '',
                                         worker_name: lot.worker_name || '',
@@ -2468,6 +2485,7 @@ export default function ProductionPage() {
                                         stitching_rate: String(lot.stitching_rate ?? 0),
                                         status: lot.status || 'cutting',
                                         closure_note: (lot as any).closure_note || '',
+                                        _fullLot: lot,
                                       })
                                     }
                                     title="Edit Lot / Assign Worker"
@@ -3110,6 +3128,21 @@ export default function ProductionPage() {
                           style={{ borderColor: '#e5e7eb', color: '#6b7280' }}
                         >
                           <BookOpen className="w-3 h-3 inline mr-1" />Passbook
+                        </button>
+                        <button
+                          onClick={() =>
+                            setEditWorkerTarget({
+                              id: worker.id,
+                              name: worker.name || '',
+                              role: worker.role || 'Job-Work Contractor',
+                              phone: worker.phone || '',
+                              hindi_name: worker.hindi_name || '',
+                              tailor_count: String(worker.tailor_count ?? 1),
+                            })
+                          }
+                          className="px-3 py-1.5 text-xs font-semibold rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition inline-flex items-center gap-1"
+                        >
+                          <Edit3 className="w-3 h-3" /> Edit
                         </button>
                         {isPending && (
                           <button
@@ -6129,6 +6162,13 @@ export default function ProductionPage() {
                       lot_no: Number(editLotTarget.lot_no) || editLotTarget.original_lot_no,
                       date: editLotTarget.date,
                       code: editLotTarget.code,
+                      brand: editLotTarget.brand,
+                      style_description: editLotTarget.style_description,
+                      colour: editLotTarget.colour,
+                      fabric_no: editLotTarget.fabric_no,
+                      fabric_batch: editLotTarget.fabric_batch,
+                      roll_no: editLotTarget.roll_no,
+                      avg: editLotTarget.avg,
                       size: editLotTarget.size,
                       worker_id: editLotTarget.worker_id,
                       worker_name: editLotTarget.worker_name,
@@ -6165,6 +6205,38 @@ export default function ProductionPage() {
                   <div>
                     <label className="text-[11px] font-bold text-slate-600">Style / Code</label>
                     <input required value={editLotTarget.code} onChange={(e) => setEditLotTarget({ ...editLotTarget, code: e.target.value })} className="mt-1 w-full px-3 py-2 rounded-xl border font-bold" />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-600">Brand</label>
+                    <input value={editLotTarget.brand || ''} onChange={(e) => setEditLotTarget({ ...editLotTarget, brand: e.target.value })} placeholder="e.g. Weekdays" className="mt-1 w-full px-3 py-2 rounded-xl border" />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-600">Style Desc.</label>
+                    <input value={editLotTarget.style_description || ''} onChange={(e) => setEditLotTarget({ ...editLotTarget, style_description: e.target.value })} placeholder="e.g. Bottom Rib" className="mt-1 w-full px-3 py-2 rounded-xl border" />
+                  </div>
+                  <div className="col-span-2 sm:col-span-1">
+                    <label className="text-[11px] font-bold text-slate-600">Colour(s)</label>
+                    <input value={editLotTarget.colour || ''} onChange={(e) => setEditLotTarget({ ...editLotTarget, colour: e.target.value })} placeholder="e.g. Black, Olive" className="mt-1 w-full px-3 py-2 rounded-xl border" />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-600">Fabric No.</label>
+                    <input value={editLotTarget.fabric_no || ''} onChange={(e) => setEditLotTarget({ ...editLotTarget, fabric_no: e.target.value })} placeholder="e.g. 4way" className="mt-1 w-full px-3 py-2 rounded-xl border" />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-600">Fabric Batch</label>
+                    <input value={editLotTarget.fabric_batch || ''} onChange={(e) => setEditLotTarget({ ...editLotTarget, fabric_batch: e.target.value })} placeholder="#006" className="mt-1 w-full px-3 py-2 rounded-xl border" />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-600">Roll No.</label>
+                    <input value={editLotTarget.roll_no || ''} onChange={(e) => setEditLotTarget({ ...editLotTarget, roll_no: e.target.value })} placeholder="Roll #" className="mt-1 w-full px-3 py-2 rounded-xl border" />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-600">Avg.</label>
+                    <input value={editLotTarget.avg || ''} onChange={(e) => setEditLotTarget({ ...editLotTarget, avg: e.target.value })} placeholder="Avg" className="mt-1 w-full px-3 py-2 rounded-xl border" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2.5">
@@ -6230,9 +6302,90 @@ export default function ProductionPage() {
                   </div>
                 </div>
                 <input value={editLotTarget.closure_note} onChange={(e) => setEditLotTarget({ ...editLotTarget, closure_note: e.target.value })} placeholder="Notes (optional)" className="w-full px-3 py-2 rounded-xl border" />
-                <div className="flex gap-2 pt-1">
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {editLotTarget._fullLot && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const lotObj = editLotTarget._fullLot;
+                        setEditLotTarget(null);
+                        openTailorScanModal(lotObj);
+                      }}
+                      className="px-3 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold hover:bg-emerald-100 inline-flex items-center gap-1"
+                    >
+                      <Users className="w-3.5 h-3.5" /> Edit Tailors / Ops
+                    </button>
+                  )}
                   <button type="button" onClick={() => setEditLotTarget(null)} className="flex-1 py-2.5 rounded-xl border font-semibold">Cancel</button>
                   <button type="submit" className="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white font-bold">Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+
+        {/* ── Edit Employee / Tailor Profile Modal ──────────────────── */}
+        {editWorkerTarget && (
+          <div className="fixed inset-0 z-[240] flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+            <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl overflow-hidden">
+              <div className="px-5 py-3.5 bg-slate-950 text-white flex items-center justify-between">
+                <span className="text-sm font-bold">Edit Employee / Tailor</span>
+                <button type="button" onClick={() => setEditWorkerTarget(null)}><X className="w-4 h-4 text-slate-400" /></button>
+              </div>
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const res = await fetch('/api/production/workers', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      action: 'edit_contractor',
+                      contractor_id: editWorkerTarget.id,
+                      name: editWorkerTarget.name,
+                      role: editWorkerTarget.role,
+                      phone: editWorkerTarget.phone,
+                      hindi_name: editWorkerTarget.hindi_name,
+                      tailor_count: Number(editWorkerTarget.tailor_count) || 1,
+                    }),
+                  });
+                  const json = await res.json();
+                  if (json.success) {
+                    showToast(`Updated "${json.contractor.name}"!`);
+                    setEditWorkerTarget(null);
+                    fetchData();
+                  } else {
+                    showToast(json.error || 'Could not update employee');
+                  }
+                }}
+                className="p-5 space-y-3 text-xs"
+              >
+                <div>
+                  <label className="text-[11px] font-bold text-slate-600">Name *</label>
+                  <input required value={editWorkerTarget.name} onChange={(e) => setEditWorkerTarget({ ...editWorkerTarget, name: e.target.value })} className="mt-1 w-full px-3 py-2 rounded-xl border font-bold" />
+                </div>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-600">Role</label>
+                    <input value={editWorkerTarget.role} onChange={(e) => setEditWorkerTarget({ ...editWorkerTarget, role: e.target.value })} className="mt-1 w-full px-3 py-2 rounded-xl border" />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-600">Phone</label>
+                    <input value={editWorkerTarget.phone} onChange={(e) => setEditWorkerTarget({ ...editWorkerTarget, phone: e.target.value })} placeholder="Optional" className="mt-1 w-full px-3 py-2 rounded-xl border" />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-600">Notes / Line</label>
+                    <input value={editWorkerTarget.hindi_name} onChange={(e) => setEditWorkerTarget({ ...editWorkerTarget, hindi_name: e.target.value })} className="mt-1 w-full px-3 py-2 rounded-xl border" />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-600">Tailor Count</label>
+                    <input type="number" min={1} value={editWorkerTarget.tailor_count} onChange={(e) => setEditWorkerTarget({ ...editWorkerTarget, tailor_count: e.target.value })} className="mt-1 w-full px-3 py-2 rounded-xl border font-bold" />
+                  </div>
+                </div>
+                <div className="flex gap-2 pt-1">
+                  <button type="button" onClick={() => setEditWorkerTarget(null)} className="flex-1 py-2.5 rounded-xl border font-semibold">Cancel</button>
+                  <button type="submit" className="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white font-bold">Save Employee</button>
                 </div>
               </form>
             </div>

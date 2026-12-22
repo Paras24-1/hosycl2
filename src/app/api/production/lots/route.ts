@@ -419,6 +419,13 @@ export async function PUT(req: Request) {
       fabric_consumed_mtr,
       printer_name,
       printer_status,
+      brand,
+      style_description,
+      colour,
+      fabric_no,
+      fabric_batch,
+      roll_no,
+      avg,
     } = body;
 
     const lots = await readStore<any[]>(KEY, FILE, []);
@@ -478,17 +485,25 @@ export async function PUT(req: Request) {
     const rate = Math.max(0, Number(stitching_rate ?? oldLot.stitching_rate) || 0);
     const totalAccounted = recd + rej + short;
     const nextWorkerId = worker_id !== undefined ? worker_id : oldLot.worker_id;
-    const isUnassigned = status === 'cut_only' || !nextWorkerId;
-    const autoStatus =
-      isUnassigned
+    const hasExplicitStatus = ['cut_only', 'cutting', 'stitching', 'verified', 'bagged'].includes(status);
+    const isUnassigned = status === 'cut_only' || (!nextWorkerId && !(Array.isArray(oldLot.tailor_operations) && oldLot.tailor_operations.length > 0));
+    const autoStatus = hasExplicitStatus
+      ? status
+      : isUnassigned
         ? 'cut_only'
-        : status === 'bagged'
-          ? 'bagged'
-          : totalAccounted >= given
-            ? 'verified'
-            : recd > 0
-              ? 'stitching'
-              : 'cutting';
+        : totalAccounted >= given
+          ? 'verified'
+          : recd > 0
+            ? 'stitching'
+            : 'cutting';
+
+    const hasTailorOps = Array.isArray(oldLot.tailor_operations) && oldLot.tailor_operations.length > 0;
+    const computedWage =
+      recd > 0
+        ? recd * rate
+        : hasTailorOps && Number(oldLot.tailor_total_wage) > 0
+          ? Number(oldLot.tailor_total_wage)
+          : recd * rate;
 
     const updatedLot = {
       ...oldLot,
@@ -501,6 +516,13 @@ export async function PUT(req: Request) {
       worker_name: worker_name ?? oldLot.worker_name,
       worker_hindi: worker_hindi ?? oldLot.worker_hindi,
       code: code ?? oldLot.code,
+      brand: brand !== undefined ? brand : oldLot.brand,
+      style_description: style_description !== undefined ? style_description : oldLot.style_description,
+      colour: colour !== undefined ? colour : oldLot.colour,
+      fabric_no: fabric_no !== undefined ? fabric_no : oldLot.fabric_no,
+      fabric_batch: fabric_batch !== undefined ? fabric_batch : oldLot.fabric_batch,
+      roll_no: roll_no !== undefined ? roll_no : oldLot.roll_no,
+      avg: avg !== undefined ? avg : oldLot.avg,
       size: size ?? oldLot.size,
       given_qty: given,
       pieces: given,
@@ -508,7 +530,7 @@ export async function PUT(req: Request) {
       rejection_qty: rej,
       shortage_qty: short,
       stitching_rate: rate,
-      wage_earned: recd * rate,
+      wage_earned: computedWage,
       status: autoStatus,
       closure_note: closure_note ?? oldLot.closure_note,
       fabric_id: newFabId,
