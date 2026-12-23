@@ -498,6 +498,7 @@ export default function ProductionPage() {
   const [showMissingEmpPopup, setShowMissingEmpPopup] = useState(false);
   const [isAssigningTailors, setIsAssigningTailors] = useState(false);
   const [creatingEmpName, setCreatingEmpName] = useState<string | null>(null);
+  const [editingOpRowId, setEditingOpRowId] = useState<string | null>(null);
   const tailorFileInputRef = useRef<HTMLInputElement>(null);
 
   // Multi-select bulk actions across sections
@@ -6555,31 +6556,112 @@ export default function ProductionPage() {
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="text-[11px] font-black text-slate-400 w-6">#{rIdx + 1}</span>
                           <div className="flex-1 min-w-[200px]">
-                            <select
-                              value={row.op_name}
-                              onChange={(e) => {
-                                const val = e.target.value;
-                                const opDef = DASHBOARD_OPERATIONS.find((o) => o.op_name === val);
-                                setTailorRows((prev) =>
-                                  prev.map((r) =>
-                                    r.id === row.id
-                                      ? { ...r, op_name: val, rate: opDef ? String(opDef.default_rate) : r.rate }
-                                      : r
-                                  )
-                                );
-                              }}
-                              className={`w-full px-2.5 py-1.5 rounded-lg border text-xs font-semibold ${row.op_name ? 'border-slate-200 bg-slate-50 text-slate-900' : 'border-amber-300 bg-amber-50 text-amber-900'}`}
-                            >
-                              <option value="">-- Select Operation from Dashboard --</option>
-                              {DASHBOARD_OPERATIONS.map((op) => (
-                                <option key={op.id} value={op.op_name}>
-                                  {op.op_name} (₹{op.default_rate})
-                                </option>
-                              ))}
-                            </select>
-                            {!row.op_name && row.raw_op_name && (
-                              <div className="text-[10px] text-amber-700 font-semibold mt-0.5">
-                                Sheet read: &ldquo;{row.raw_op_name}&rdquo; (not matched — select from dashboard)
+                            {editingOpRowId === row.id ? (
+                              <div className="flex items-center gap-1.5">
+                                <input
+                                  type="text"
+                                  autoFocus
+                                  value={row.op_name || row.raw_op_name}
+                                  onChange={(e) => {
+                                    const v = e.target.value;
+                                    const norm = (s: string) => s.trim().replace(/\s+/g, ' ').toUpperCase();
+                                    const matched = DASHBOARD_OPERATIONS.find((o) => norm(o.op_name) === norm(v));
+                                    setTailorRows((prev) =>
+                                      prev.map((r) =>
+                                        r.id === row.id
+                                          ? {
+                                              ...r,
+                                              op_name: v,
+                                              raw_op_name: v,
+                                              rate: matched ? String(matched.default_rate) : r.rate,
+                                            }
+                                          : r
+                                      )
+                                    );
+                                  }}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === 'Escape') {
+                                      e.preventDefault();
+                                      setEditingOpRowId(null);
+                                    }
+                                  }}
+                                  placeholder="Enter operation name"
+                                  className="flex-1 px-2.5 py-1.5 rounded-lg border border-indigo-400 bg-indigo-50/40 text-xs font-semibold text-slate-900 outline-none focus:ring-1 focus:ring-indigo-500"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => setEditingOpRowId(null)}
+                                  className="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white text-[10px] font-bold hover:bg-indigo-700"
+                                >
+                                  Done
+                                </button>
+                              </div>
+                            ) : (
+                              <div className="flex items-center gap-1.5">
+                                <select
+                                  value={row.op_name}
+                                  onChange={(e) => {
+                                    const val = e.target.value;
+                                    const opDef = DASHBOARD_OPERATIONS.find((o) => o.op_name === val);
+                                    setTailorRows((prev) =>
+                                      prev.map((r) =>
+                                        r.id === row.id
+                                          ? { ...r, op_name: val, raw_op_name: val || r.raw_op_name, rate: opDef ? String(opDef.default_rate) : r.rate }
+                                          : r
+                                      )
+                                    );
+                                  }}
+                                  className={`flex-1 px-2.5 py-1.5 rounded-lg border text-xs font-semibold ${row.op_name ? 'border-slate-200 bg-slate-50 text-slate-900' : 'border-amber-300 bg-amber-50 text-amber-900'}`}
+                                >
+                                  <option value="">-- Select Operation from Dashboard --</option>
+                                  {row.op_name && !DASHBOARD_OPERATIONS.some((o) => o.op_name === row.op_name) && (
+                                    <option value={row.op_name}>{row.op_name} (Custom)</option>
+                                  )}
+                                  {DASHBOARD_OPERATIONS.map((op) => (
+                                    <option key={op.id} value={op.op_name}>
+                                      {op.op_name} (₹{op.default_rate})
+                                    </option>
+                                  ))}
+                                </select>
+                                <button
+                                  type="button"
+                                  onClick={() => setEditingOpRowId(row.id)}
+                                  title="Edit operation name"
+                                  className="p-1.5 rounded-lg border border-slate-200 bg-white text-indigo-600 hover:bg-indigo-50 flex-shrink-0"
+                                >
+                                  <Edit3 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            )}
+                            {editingOpRowId !== row.id && !row.op_name && row.raw_op_name && (
+                              <div className="text-[10px] text-amber-700 font-semibold mt-1 inline-flex flex-wrap items-center gap-1">
+                                <span>Sheet read:</span>
+                                <input
+                                  type="text"
+                                  value={row.raw_op_name}
+                                  aria-label="Edit scanned operation name"
+                                  onChange={(e) => {
+                                    const newRaw = e.target.value;
+                                    const norm = (s: string) => s.trim().replace(/\s+/g, ' ').toUpperCase();
+                                    const matched = newRaw.trim()
+                                      ? DASHBOARD_OPERATIONS.find((o) => norm(o.op_name) === norm(newRaw))
+                                      : null;
+                                    setTailorRows((prev) =>
+                                      prev.map((r) =>
+                                        r.id === row.id
+                                          ? {
+                                              ...r,
+                                              raw_op_name: newRaw,
+                                              op_name: matched ? matched.op_name : '',
+                                              rate: matched ? String(matched.default_rate) : r.rate,
+                                            }
+                                          : r
+                                      )
+                                    );
+                                  }}
+                                  className="px-1.5 py-0.5 rounded bg-white border border-amber-300 text-[10px] font-bold text-amber-900 outline-none focus:ring-1 focus:ring-amber-500 w-36 sm:w-44"
+                                />
+                                <span className="opacity-75">(not matched)</span>
                               </div>
                             )}
                           </div>
